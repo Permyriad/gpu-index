@@ -2,7 +2,7 @@
 
 Open, community-maintained specs **and real purchase prices** for AI accelerators: datacenter, workstation and consumer GPUs. Faceted filtering, multi-key sorting and value metrics (€/GB VRAM, bandwidth per €, TFLOPS per €).
 
-**Live site:** _set after first Vercel deploy_
+**Live site:** https://gpu-index-permyriad.vercel.app
 
 ## What's in it
 
