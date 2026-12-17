@@ -44,6 +44,15 @@ for (const r of await parseCsv("data/prices/community.csv")) {
   if (r.url && !/^https?:\/\//.test(r.url)) err(f, l, "url must start with http(s)://");
 }
 
+// ---- listings.csv (live offer snapshot) --------------------------------------
+for (const r of await parseCsv("data/prices/listings.csv").catch(() => [])) {
+  const f = "data/prices/listings.csv", l = r._line;
+  if (!slugs.has(r.slug)) err(f, l, `unknown slug "${r.slug}"`);
+  if (!["new", "used"].includes(r.condition)) err(f, l, "condition must be new|used");
+  if (!(Number(r.price) > 0)) err(f, l, "price must be > 0");
+  if (!/^https:\/\/www\.ebay\.[a-z.]+\/itm\/\d+$/.test(r.url)) err(f, l, "url must be a canonical eBay item link");
+}
+
 // ---- search-overrides.json ---------------------------------------------------
 const ov = JSON.parse(await readFile("data/search-overrides.json", "utf8"));
 for (const k of Object.keys(ov)) if (!k.startsWith("_") && !slugs.has(k)) err("data/search-overrides.json", k, "unknown slug");

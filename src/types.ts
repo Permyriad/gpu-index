@@ -35,7 +35,10 @@ export interface Gpu {
   tflops: Partial<Record<Precision, number | null>>;
   tflops_sparse: Partial<Record<Precision, number | null>>;
   prices: Prices;
+  offers?: { used: Offer[]; new: Offer[] };
 }
+
+export interface Offer { eur: number; url: string; title: string }
 
 export interface Dataset {
   updated: string | null;

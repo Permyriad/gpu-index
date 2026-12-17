@@ -253,7 +253,7 @@ export default function App() {
                     <td className="pick"><input type="checkbox" checked={s.cmp.includes(g.slug)} onChange={() => toggleCmp(g.slug)} /></td>
                     {cols.map((c) => (
                       <td key={c.id} className={c.numeric ? "num" : ""}>
-                        {c.id === "price" ? <PriceCell g={g} basis={s.basis} /> : cell(c, g, s.basis)}
+                        {c.id === "price" ? <PriceCell g={g} basis={s.basis} /> : c.id.startsWith("cheapest_") ? <OfferCell offers={c.id === "cheapest_used" ? g.offers?.used : g.offers?.new} /> : cell(c, g, s.basis)}
                       </td>
                     ))}
                   </tr>
@@ -283,4 +283,16 @@ function PriceCell({ g, basis }: { g: Gpu; basis: PriceBasis }) {
     p.msrp_usd != null && `MSRP $${p.msrp_usd}`,
   ].filter(Boolean).join("\n");
   return <span title={tip} className="price">{COL.price.fmt!(v as number, basis)}</span>;
+}
+
+function OfferCell({ offers }: { offers?: { eur: number; url: string; title: string }[] }) {
+  if (!offers?.length) return <span className="na">—</span>;
+  const [best, ...rest] = offers;
+  const tip = offers.map((o) => `€${o.eur}  ${o.title}`).join("\n");
+  return (
+    <span className="offers" title={tip}>
+      <a href={best.url} target="_blank" rel="noopener noreferrer">€{best.eur.toLocaleString("en-US")}</a>
+      {rest.map((o, i) => <a key={o.url} className="alt" href={o.url} target="_blank" rel="noopener noreferrer">{i + 2}</a>)}
+    </span>
+  );
 }

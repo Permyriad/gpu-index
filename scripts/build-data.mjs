@@ -19,8 +19,41 @@ for (const r of await parseCsv("data/prices/community.csv")) {
   ((community[r.slug] ??= {})[r.condition] ??= []).push(Number(r.price) / rate);
 }
 
+// Open offers: individual live listings with links (data/prices/listings.csv, latest snapshot only).
+// Robust summary: drop asks <30% or >300% of the raw median (parts, boxes, fantasy prices).
+const offers = {};
+let offersDate = null;
+for (const r of await parseCsv("data/prices/listings.csv").catch(() => [])) {
+  const rate = fx[r.currency];
+  if (!rate) continue;
+  offersDate = r.date > (offersDate ?? "") ? r.date : offersDate;
+  ((offers[r.slug] ??= {})[r.condition] ??= []).push({ eur: Number(r.price) / rate, url: r.url, title: r.title });
+}
+function summariseOffers(list, m0) {
+  if (!list?.length || !m0) return null;
+  const ok = list.filter((x) => x.eur >= m0 * 0.3 && x.eur <= m0 * 3).sort((a, b) => a.eur - b.eur);
+  if (!ok.length) return null;
+  return {
+    n: ok.length,
+    median: Math.round(median(ok.map((x) => x.eur))),
+    cheapest: ok.slice(0, 3).map((x) => ({ eur: Math.round(x.eur), url: x.url, title: x.title })),
+  };
+}
+
 const out = gpus.map((g) => {
-  const e = ebay.gpus[g.slug] || {};
+  // A listing whose title states a different memory size is a different SKU, a mod or a scam.
+  const memOk = (x) => {
+    const sizes = [...x.title.matchAll(/(\d+)\s*gb/gi)].map((m) => Number(m[1]));
+    return !sizes.length || g.memory_gb == null || sizes.includes(g.memory_gb);
+  };
+  const o = Object.fromEntries(Object.entries(offers[g.slug] || {}).map(([k, v]) => [k, v.filter(memOk)]));
+  // Reference median across new+used, so a lone junk listing can't define a price.
+  const ref = median([...(o.used || []), ...(o.new || [])].map((x) => x.eur));
+  const ou = summariseOffers(o.used, ref), on = summariseOffers(o.new, ref);
+  const e = { ...(ebay.gpus[g.slug] || {}) };
+  // Live listing snapshot fills in until (or alongside) the API feed.
+  if (!e.used && ou) e.used = { n: ou.n, median: ou.median, min: ou.cheapest[0].eur };
+  if (!e.new && on) e.new = { n: on.n, median: on.median, min: on.cheapest[0].eur };
   const c = community[g.slug] || {};
   const m = msrp[g.slug];
   const prices = {
@@ -38,8 +71,8 @@ const out = gpus.map((g) => {
   };
   // "Best" street price for ratio columns: sold > used ask > community used > new > community new.
   prices.street_eur = prices.sold_eur ?? prices.used_eur ?? prices.community_used_eur ?? prices.new_eur ?? prices.community_new_eur ?? null;
-  return { ...g, prices };
+  return { ...g, prices, offers: { used: ou?.cheapest ?? [], new: on?.cheapest ?? [] } };
 });
 
-await writeFile("public/data.json", JSON.stringify({ updated: ebay.date ?? null, soldWindowDays: ebay.soldWindowDays ?? null, gpus: out }));
+await writeFile("public/data.json", JSON.stringify({ updated: ebay.date ?? offersDate ?? null, soldWindowDays: ebay.soldWindowDays ?? null, gpus: out }));
 console.log(`public/data.json: ${out.length} GPUs, ${out.filter((g) => g.prices.street_eur).length} with prices`);

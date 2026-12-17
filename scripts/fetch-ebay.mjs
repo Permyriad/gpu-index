@@ -66,7 +66,11 @@ async function activeFor(gpu, q, tok, fx) {
         for (const it of j.itemSummaries || []) {
           if (!titleMatches(it.title, q)) continue;
           const eur = toEur(Number(it.price?.value), it.price?.currency, fx);
-          if (eur) prices.push(eur);
+          if (!eur) continue;
+          prices.push(eur);
+          const url = (it.itemWebUrl || "").split("?")[0];
+          if (/^https:\/\/www\.ebay\.[a-z.]+\/itm\/\d+$/.test(url))
+            listings.push([date, gpu.slug, cond, eur.toFixed(2), "EUR", it.seller?.sellerAccountType === "BUSINESS" ? "shop" : "private", mp, url, `"${it.title.replace(/[",\n]/g, " ").slice(0, 140)}"`].join(","));
         }
       } catch (e) { console.warn(`[active ${cond} ${mp}] ${gpu.slug}: ${e.message}`); }
       await sleep(250);
@@ -116,6 +120,7 @@ const only = process.env.ONLY?.split(",");
 const date = new Date().toISOString().slice(0, 10);
 const snapshot = { date, currency: "EUR", marketplaces: MARKETPLACES, soldWindowDays: tokSold ? 90 : null, gpus: {} };
 const rows = [];
+const listings = []; // individual live offers with links -> data/prices/listings.csv
 for (const gpu of gpus) {
   if (only && !only.includes(gpu.slug)) continue;
   const q = buildQuery(gpu, overrides[gpu.slug], ambiguous(gpu));
@@ -129,6 +134,7 @@ for (const gpu of gpus) {
   console.log(gpu.slug, JSON.stringify(entry));
 }
 
+if (!only) await writeFile("data/prices/listings.csv", "date,slug,condition,price,currency,seller_type,source,url,title\n" + listings.join("\n") + "\n");
 await writeFile("data/prices/ebay.json", JSON.stringify(snapshot, null, 1) + "\n");
 const hist = "data/prices/history.csv";
 try { await access(hist); } catch { await writeFile(hist, "date,slug,source,n,min_eur,median_eur\n"); }

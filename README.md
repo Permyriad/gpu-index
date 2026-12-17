@@ -11,10 +11,13 @@ Open, community-maintained specs **and real purchase prices** for AI accelerator
 | Specs (memory, bandwidth, TFLOPS by precision, TDP, form factor…) | `data/gpus.json` | Pull requests |
 | Launch MSRP (USD) | `data/msrp.csv` | Pull requests |
 | eBay prices: active new/used asks + sold (90 days) | `data/prices/ebay.json` | Weekly GitHub Action |
+| Live open offers, one row per listing with a direct link | `data/prices/listings.csv` | Weekly GitHub Action (latest snapshot) |
 | Weekly price history | `data/prices/history.csv` | Weekly GitHub Action |
 | Community price observations (shops, classifieds) | `data/prices/community.csv` | Pull requests |
 | eBay search tuning per GPU | `data/search-overrides.json` | Pull requests |
 | FX rates (ECB reference, EUR base) | `data/prices/fx.json` | Weekly GitHub Action |
+
+The **Cheapest used / Cheapest new** columns link straight to the listing, and the small numbered links are the 2nd and 3rd cheapest. Listings whose title states a different memory size than the card (mods, mislabels) are rejected.
 
 All prices are shown in EUR (MSRP stays in USD). eBay figures are medians after dropping outliers (<30% or >300% of the raw median), so parts-only listings, empty boxes and fantasy asks don't skew them.
 

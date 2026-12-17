@@ -26,7 +26,7 @@ export function toEur(value, currency, fx) {
 const VARIANT_WORDS = ["ti", "super", "xt", "xtx", "gre", "d", "laptop", "mobile", "max-q", "nvl", "sxm", "sxm2", "sxm4", "sxm5", "pcie"];
 const JUNK = ["defekt", "defect", "defective", "broken", "parts", "for parts", "faulty", "box only", "empty box", "leerkarton", "ovp only",
   "waterblock", "water block", "wasserkühler", "kühler", "cooler only", "heatsink", "backplate", "bracket", "fan", "riser", "cable",
-  "mining rig", "rig", "x2", "x4", "2x", "4x", "lot", "bundle", "pc", "desktop", "notebook", "scatola", "guasta", "dissipatore"];
+  "mining rig", "lot", "bundle", "notebook", "scatola", "guasta", "dissipatore", "nvlink", "bridge", "ghetto-mod", "lüfter"];
 
 const norm = (s) => ` ${s.toLowerCase().replace(/[^a-z0-9.+-]+/g, " ").trim()} `;
 
@@ -46,12 +46,18 @@ export function buildQuery(gpu, override = {}, memoryAmbiguous = false) {
   // Required: every token containing a digit (model number, and memory size when ambiguous), e.g. "4090", "a100".
   const require = override.require || norm(base).trim().split(" ").filter((t) => /\d/.test(t) && (memoryAmbiguous || !memTok.test(t)));
   const exclude = [...VARIANT_WORDS.filter((w) => !nameN.includes(` ${w} `)), ...JUNK, ...(override.exclude || [])];
-  return { q, require, exclude, category: override.category };
+  return { q, require, exclude, category: override.category, memoryGb: gpu.memory_gb };
 }
 
 export function titleMatches(title, spec) {
   const t = norm(title || "");
   const compact = t.replace(/\s+/g, "");
   if (!spec.require.every((r) => t.includes(` ${r} `) || compact.includes(r.replace(/\s+/g, "")))) return false;
-  return !spec.exclude.some((w) => t.includes(` ${w} `));
+  if (spec.exclude.some((w) => t.includes(` ${w} `))) return false;
+  // Stated memory must match the card's (rejects mods, mislabels and scams).
+  if (spec.memoryGb) {
+    const sizes = [...t.matchAll(/ (\d+) ?gb /g)].map((m) => Number(m[1]));
+    if (sizes.length && !sizes.includes(spec.memoryGb)) return false;
+  }
+  return true;
 }

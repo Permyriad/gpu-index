@@ -73,3 +73,5 @@ footer { padding: 12px 20px; color: var(--muted); font-size: 12px; border-top: 1
   .layout { grid-template-columns: 1fr; }
   aside { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); }
 }
+.offers a { text-decoration: none; border-bottom: 1px solid var(--accent); }
+.offers a.alt { margin-left: 5px; font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0 3px; }
