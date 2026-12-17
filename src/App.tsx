@@ -288,7 +288,8 @@ function PriceCell({ g, basis }: { g: Gpu; basis: PriceBasis }) {
 function OfferCell({ offers }: { offers?: { eur: number; url: string; title: string }[] }) {
   if (!offers?.length) return <span className="na">—</span>;
   const [best, ...rest] = offers;
-  const tip = offers.map((o) => `€${o.eur}  ${o.title}`).join("\n");
+  const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+  const tip = offers.map((o) => `€${o.eur}  [${host(o.url)}]  ${o.title}`).join("\n");
   return (
     <span className="offers" title={tip}>
       <a href={best.url} target="_blank" rel="noopener noreferrer">€{best.eur.toLocaleString("en-US")}</a>

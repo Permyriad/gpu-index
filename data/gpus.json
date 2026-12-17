@@ -9,7 +9,7 @@
   "launch_year": 2020,
   "memory_gb": 32,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 1228.8,
   "form_factor": "PCIe",
   "tdp_w": 300,
@@ -33,7 +33,10 @@
    "int4": 185
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-instinct-mi210-pcie",
@@ -115,8 +118,8 @@
   "process_nm": 5,
   "launch_year": 2023,
   "memory_gb": 128,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM3",
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 5300,
   "form_factor": "APU SH5 socket",
   "tdp_w": 760,
@@ -145,7 +148,11 @@
    "fp8": 3922,
    "int8": 3922
   },
-  "datasheet": "https://amd.com/en/products/accelerators/instinct/mi300/mi300a.html"
+  "datasheet": "https://amd.com/en/products/accelerators/instinct/mi300/mi300a.html",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-mi300x-192gb",
@@ -156,8 +163,8 @@
   "process_nm": 5,
   "launch_year": 2023,
   "memory_gb": 192,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM3",
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 5300,
   "form_factor": "OAM",
   "tdp_w": 750,
@@ -186,7 +193,11 @@
    "fp8": 5230,
    "int8": 5230
   },
-  "datasheet": "https://amd.com/en/products/accelerators/instinct/mi300/mi300x.html"
+  "datasheet": "https://amd.com/en/products/accelerators/instinct/mi300/mi300x.html",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-instinct-mi325x-oam",
@@ -574,7 +585,7 @@
   "vendor": "AMD",
   "family": "AMD Radeon AI PRO R9600D",
   "architecture": "RDNA 4",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 32,
   "memory_type": "GDDR6",
@@ -590,7 +601,7 @@
   "power_connector": "12V-2x6",
   "cooling": "Passive",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.39,
    "fp32": 25,
    "tf32": null,
    "bf16": null,
@@ -607,7 +618,11 @@
    "int8": 397,
    "int4": 794
   },
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9600d.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9600d.html",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-ai-pro-r9700-32gb",
@@ -615,7 +630,7 @@
   "vendor": "AMD",
   "family": "AMD Radeon AI PRO R9700",
   "architecture": "RDNA 4",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 32,
   "memory_type": "GDDR6",
@@ -631,7 +646,7 @@
   "power_connector": "12V-2x6",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.75,
    "fp32": 48,
    "tf32": null,
    "bf16": null,
@@ -648,7 +663,11 @@
    "int8": 766,
    "int4": 1531
   },
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-pro-v710-28gb",
@@ -672,7 +691,7 @@
   "power_connector": "1x8-Pin",
   "cooling": "Passive",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.73,
    "fp32": 28,
    "tf32": null,
    "bf16": null,
@@ -684,7 +703,10 @@
    "int4": 111
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/accelerators/radeon-pro/amd-radeon-pro-v710.html"
+  "datasheet": "https://amd.com/en/products/accelerators/radeon-pro/amd-radeon-pro-v710.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-pro-w6600-8gb",
@@ -708,7 +730,7 @@
   "power_connector": "1x6-Pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.65,
    "fp32": 10,
    "tf32": null,
    "bf16": null,
@@ -719,7 +741,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w6600.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w6600.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-pro-w6800-32gb",
@@ -778,7 +803,7 @@
   "power_connector": "PCIe Powered",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.38,
    "fp32": 12,
    "tf32": null,
    "bf16": null,
@@ -790,7 +815,10 @@
    "int4": 49
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7500.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7500.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-pro-w7600-8gb",
@@ -814,7 +842,7 @@
   "power_connector": "1x6-Pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.63,
    "fp32": 20,
    "tf32": null,
    "bf16": null,
@@ -826,7 +854,10 @@
    "int4": 80
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7600.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7600.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-pro-w7700-16gb",
@@ -850,7 +881,7 @@
   "power_connector": "1x8-Pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.88,
    "fp32": 28,
    "tf32": null,
    "bf16": null,
@@ -862,7 +893,10 @@
    "int4": 113
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7700.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7700.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-pro-w7800-32gb",
@@ -886,7 +920,7 @@
   "power_connector": "2x8-Pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.41,
    "fp32": 45,
    "tf32": null,
    "bf16": null,
@@ -898,7 +932,10 @@
    "int4": 181
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7800.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7800.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-pro-w7800-48gb",
@@ -922,7 +959,7 @@
   "power_connector": "2x8-Pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.41,
    "fp32": 45,
    "tf32": null,
    "bf16": null,
@@ -934,7 +971,10 @@
    "int4": 181
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7800-48gb.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7800-48gb.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-pro-w7900-48gb",
@@ -958,7 +998,7 @@
   "power_connector": "2x8-Pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.92,
    "fp32": 61,
    "tf32": null,
    "bf16": null,
@@ -970,7 +1010,10 @@
    "int4": 245
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7900.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7900.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-pro-w7900-dual-slot-48gb",
@@ -994,7 +1037,7 @@
   "power_connector": "2x8-Pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.92,
    "fp32": 61,
    "tf32": null,
    "bf16": null,
@@ -1006,7 +1049,10 @@
    "int4": 245
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7900-dual-slot.html"
+  "datasheet": "https://amd.com/en/products/graphics/workstations/radeon-pro/w7900-dual-slot.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6600-8gb",
@@ -1030,7 +1076,7 @@
   "power_connector": "1x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.56,
    "fp32": 8.9,
    "tf32": null,
    "bf16": null,
@@ -1041,7 +1087,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6600-xt-8gb",
@@ -1065,7 +1114,7 @@
   "power_connector": "1x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.66,
    "fp32": 11,
    "tf32": null,
    "bf16": null,
@@ -1076,7 +1125,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6600-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6650-xt-8gb",
@@ -1100,7 +1152,7 @@
   "power_connector": "1x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.67,
    "fp32": 11,
    "tf32": null,
    "bf16": null,
@@ -1111,7 +1163,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6650-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6650-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6700-10gb",
@@ -1135,7 +1190,7 @@
   "power_connector": "1x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.71,
    "fp32": 11,
    "tf32": null,
    "bf16": null,
@@ -1146,7 +1201,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6700-xt-12gb",
@@ -1170,7 +1228,7 @@
   "power_connector": "1x8-Pin + 1x6-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.83,
    "fp32": 13,
    "tf32": null,
    "bf16": null,
@@ -1181,7 +1239,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6700-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6750-xt-12gb",
@@ -1205,7 +1266,7 @@
   "power_connector": "1x8-Pin + 1x6-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.83,
    "fp32": 13,
    "tf32": null,
    "bf16": null,
@@ -1216,7 +1277,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6750-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6750-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6800-16gb",
@@ -1240,7 +1304,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 1.01,
    "fp32": 16,
    "tf32": null,
    "bf16": null,
@@ -1251,7 +1315,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6800-xt-16gb",
@@ -1275,7 +1342,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 1.3,
    "fp32": 21,
    "tf32": null,
    "bf16": null,
@@ -1286,7 +1353,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6800-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6900-xt-16gb",
@@ -1310,7 +1380,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 1.44,
    "fp32": 23,
    "tf32": null,
    "bf16": null,
@@ -1321,7 +1391,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6900-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6900-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-6950-xt-16gb",
@@ -1345,7 +1418,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 1.48,
    "fp32": 24,
    "tf32": null,
    "bf16": null,
@@ -1356,7 +1429,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6950-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/6000-series/amd-radeon-rx-6950-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-7600-8gb",
@@ -1380,7 +1456,7 @@
   "power_connector": "1x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.34,
    "fp32": 22,
    "tf32": null,
    "bf16": null,
@@ -1392,7 +1468,10 @@
    "int4": 87
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-7600-xt-16gb",
@@ -1416,7 +1495,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.35,
    "fp32": 23,
    "tf32": null,
    "bf16": null,
@@ -1428,7 +1507,10 @@
    "int4": 90
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7600-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-7700-xt-12gb",
@@ -1452,7 +1534,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.55,
    "fp32": 35,
    "tf32": null,
    "bf16": null,
@@ -1464,7 +1546,10 @@
    "int4": 141
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7700-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-7800-xt-16gb",
@@ -1488,7 +1573,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.58,
    "fp32": 37,
    "tf32": null,
    "bf16": null,
@@ -1500,7 +1585,10 @@
    "int4": 149
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-7900-gre-16gb",
@@ -1524,7 +1612,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.72,
    "fp32": 46,
    "tf32": null,
    "bf16": null,
@@ -1536,7 +1624,10 @@
    "int4": 184
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900-gre.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900-gre.html",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-7900-xt-20gb",
@@ -1547,8 +1638,8 @@
   "process_nm": 5,
   "launch_year": 2022,
   "memory_gb": 20,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 320,
   "bandwidth_gbs": 800,
   "form_factor": "PCIe",
   "tdp_w": 315,
@@ -1560,7 +1651,7 @@
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.81,
    "fp32": 52,
    "tf32": null,
    "bf16": null,
@@ -1572,7 +1663,12 @@
    "int4": 206
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/amd-radeon-rx-7900xt"
+  "datasheet": "https://amd.com/en/products/graphics/amd-radeon-rx-7900xt",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-7900-xtx-24gb",
@@ -1583,8 +1679,8 @@
   "process_nm": 5,
   "launch_year": 2022,
   "memory_gb": 24,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 384,
   "bandwidth_gbs": 960,
   "form_factor": "PCIe",
   "tdp_w": 355,
@@ -1596,7 +1692,7 @@
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.96,
    "fp32": 61,
    "tf32": null,
    "bf16": null,
@@ -1608,7 +1704,12 @@
    "int4": 246
   },
   "tflops_sparse": {},
-  "datasheet": "https://amd.com/en/products/graphics/amd-radeon-rx-7900xtx"
+  "datasheet": "https://amd.com/en/products/graphics/amd-radeon-rx-7900xtx",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-9060-8gb",
@@ -1616,7 +1717,7 @@
   "vendor": "AMD",
   "family": "AMD Radeon RX 9060",
   "architecture": "RDNA 4",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 8,
   "memory_type": "GDDR6",
@@ -1632,7 +1733,7 @@
   "power_connector": "1x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.34,
    "fp32": 21,
    "tf32": null,
    "bf16": null,
@@ -1649,7 +1750,11 @@
    "int8": 343,
    "int4": 686
   },
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060.html",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-9060-xt-16gb",
@@ -1657,7 +1762,7 @@
   "vendor": "AMD",
   "family": "AMD Radeon RX 9060 XT",
   "architecture": "RDNA 4",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 16,
   "memory_type": "GDDR6",
@@ -1673,7 +1778,7 @@
   "power_connector": "1x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.4,
    "fp32": 26,
    "tf32": null,
    "bf16": null,
@@ -1690,7 +1795,11 @@
    "int8": 410,
    "int4": 821
   },
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-9060-xt-8gb",
@@ -1698,7 +1807,7 @@
   "vendor": "AMD",
   "family": "AMD Radeon RX 9060 XT",
   "architecture": "RDNA 4",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 8,
   "memory_type": "GDDR6",
@@ -1714,7 +1823,7 @@
   "power_connector": "1x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.4,
    "fp32": 26,
    "tf32": null,
    "bf16": null,
@@ -1731,7 +1840,11 @@
    "int8": 410,
    "int4": 821
   },
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt-8gb.html",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-9070-16gb",
@@ -1739,7 +1852,7 @@
   "vendor": "AMD",
   "family": "AMD Radeon RX 9070",
   "architecture": "RDNA 4",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 16,
   "memory_type": "GDDR6",
@@ -1755,7 +1868,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.56,
    "fp32": 36,
    "tf32": null,
    "bf16": null,
@@ -1772,7 +1885,11 @@
    "int8": 578,
    "int4": 1156
   },
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-9070-gre-12gb",
@@ -1780,7 +1897,7 @@
   "vendor": "AMD",
   "family": "AMD Radeon RX 9070 GRE",
   "architecture": "RDNA 4",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 12,
   "memory_type": "GDDR6",
@@ -1796,7 +1913,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.54,
    "fp32": 34,
    "tf32": null,
    "bf16": null,
@@ -1813,7 +1930,11 @@
    "int8": 549,
    "int4": 1097
   },
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070-gre.html",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-9070-xt-16gb",
@@ -1821,7 +1942,7 @@
   "vendor": "AMD",
   "family": "AMD Radeon RX 9070 XT",
   "architecture": "RDNA 4",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 16,
   "memory_type": "GDDR6",
@@ -1837,7 +1958,7 @@
   "power_connector": "2x8-Pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.76,
    "fp32": 49,
    "tf32": null,
    "bf16": null,
@@ -1854,7 +1975,11 @@
    "int8": 779,
    "int4": 1557
   },
-  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
+  "datasheet": "https://amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-vega-56-8gb",
@@ -1878,7 +2003,7 @@
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.66,
    "fp32": 11,
    "tf32": null,
    "bf16": null,
@@ -1889,7 +2014,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://web.archive.org/web/20181109221608/https://www.amd.com/en/products/graphics/radeon-rx-vega-56"
+  "datasheet": "https://web.archive.org/web/20181109221608/https://www.amd.com/en/products/graphics/radeon-rx-vega-56",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-rx-vega-64-8gb",
@@ -1913,7 +2041,7 @@
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.79,
    "fp32": 13,
    "tf32": null,
    "bf16": null,
@@ -1924,7 +2052,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://web.archive.org/web/20181109221640/https://www.amd.com/en/products/graphics/radeon-rx-vega-64"
+  "datasheet": "https://web.archive.org/web/20181109221640/https://www.amd.com/en/products/graphics/radeon-rx-vega-64",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+  }
  },
  {
   "slug": "amd-radeon-vii-16gb",
@@ -5062,7 +5193,7 @@
   "launch_year": 2023,
   "memory_gb": 48,
   "memory_type": "HBM2e",
-  "bus_width_bits": null,
+  "bus_width_bits": 3072,
   "bandwidth_gbs": 1228.8,
   "form_factor": "PCIe",
   "tdp_w": 300,
@@ -5085,7 +5216,10 @@
    "int8": 839
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units"
+  }
  },
  {
   "slug": "intel-data-center-gpu-max-1550-128gb",
@@ -6157,8 +6291,8 @@
   "process_nm": 7,
   "launch_year": 2020,
   "memory_gb": 40,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM2",
+  "bus_width_bits": 5120,
   "bandwidth_gbs": 1555,
   "form_factor": "PCIe",
   "tdp_w": 250,
@@ -6188,7 +6322,11 @@
    "int8": 1248,
    "int4": 2496
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/a100"
+  "datasheet": "https://nvidia.com/en-us/data-center/a100",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-a100-pcie-80gb",
@@ -7019,7 +7157,7 @@
   "power_connector": "8-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.2,
    "fp32": 6.5,
    "tf32": null,
    "bf16": null,
@@ -7030,7 +7168,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://web.archive.org/web/20161003083524id_/http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-1070/specifications"
+  "datasheet": "https://web.archive.org/web/20161003083524id_/http://www.geforce.com/hardware/desktop-gpus/geforce-gtx-1070/specifications",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-gtx-1070-ti-8gb",
@@ -7054,7 +7195,7 @@
   "power_connector": "8-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.26,
    "fp32": 8.2,
    "tf32": null,
    "bf16": null,
@@ -7065,7 +7206,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://web.archive.org/web/20171027024554id_/https://www.nvidia.com/en-us/geforce/products/10series/geforce-gtx-1070-ti"
+  "datasheet": "https://web.archive.org/web/20171027024554id_/https://www.nvidia.com/en-us/geforce/products/10series/geforce-gtx-1070-ti",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-gtx-1080-8gb",
@@ -7089,7 +7233,7 @@
   "power_connector": "8-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.28,
    "fp32": 8.9,
    "tf32": null,
    "bf16": null,
@@ -7100,7 +7244,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://international.download.nvidia.com/geforce-com/international/pdfs/GeForce_GTX_1080_Whitepaper_FINAL.pdf"
+  "datasheet": "https://international.download.nvidia.com/geforce-com/international/pdfs/GeForce_GTX_1080_Whitepaper_FINAL.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-gtx-1080-ti-11gb",
@@ -7124,7 +7271,7 @@
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.35,
    "fp32": 11,
    "tf32": null,
    "bf16": null,
@@ -7135,7 +7282,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf"
+  "datasheet": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-gtx-1650-ti",
@@ -7299,7 +7449,7 @@
   "power_connector": "6-pin + 8-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.21,
    "fp32": 6.6,
    "tf32": null,
    "bf16": null,
@@ -7310,7 +7460,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/geforce-gtx-titan-x/specifications",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-2060-12gb",
@@ -7323,7 +7476,7 @@
   "memory_gb": 12,
   "memory_type": "GDDR6",
   "bus_width_bits": 192,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 336,
   "form_factor": "PCIe",
   "tdp_w": 185,
   "segment": "consumer",
@@ -7346,7 +7499,10 @@
    "int4": 230
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/compare"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/compare",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-2060-6gb",
@@ -7611,7 +7767,7 @@
   "memory_gb": 8,
   "memory_type": "GDDR6",
   "bus_width_bits": 128,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 224,
   "form_factor": "PCIe",
   "tdp_w": 130,
   "segment": "consumer",
@@ -7640,7 +7796,10 @@
    "int8": 146,
    "int4": 291
   },
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3050",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-3050-ti-laptop-gpu-4gb",
@@ -7689,7 +7848,7 @@
   "memory_gb": 12,
   "memory_type": "GDDR6",
   "bus_width_bits": 192,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 336,
   "form_factor": "PCIe",
   "tdp_w": 170,
   "segment": "consumer",
@@ -7718,7 +7877,10 @@
    "int8": 204,
    "int4": 408
   },
-  "datasheet": "https://nvidianews.nvidia.com/news/nvidia-introduces-geforce-rtx-3060-next-generation-of-the-worlds-most-popular-gpu"
+  "datasheet": "https://nvidianews.nvidia.com/news/nvidia-introduces-geforce-rtx-3060-next-generation-of-the-worlds-most-popular-gpu",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-3060-8gb",
@@ -7731,7 +7893,7 @@
   "memory_gb": 8,
   "memory_type": "GDDR6",
   "bus_width_bits": 128,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 224,
   "form_factor": "PCIe",
   "tdp_w": 170,
   "segment": "consumer",
@@ -7760,7 +7922,10 @@
    "int8": 204,
    "int4": 408
   },
-  "datasheet": "https://us.download.nvidia.com/Windows/526.47/526.47-win11-win10-release-notes.pdf"
+  "datasheet": "https://us.download.nvidia.com/Windows/526.47/526.47-win11-win10-release-notes.pdf",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-3060-ti-8gb",
@@ -7773,7 +7938,7 @@
   "memory_gb": 8,
   "memory_type": "GDDR6",
   "bus_width_bits": 256,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 448,
   "form_factor": "PCIe",
   "tdp_w": 200,
   "segment": "consumer",
@@ -7802,7 +7967,10 @@
    "int8": 259,
    "int4": 518
   },
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-3070-8gb",
@@ -7857,7 +8025,7 @@
   "memory_gb": 8,
   "memory_type": "GDDR6X",
   "bus_width_bits": 256,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 608.3,
   "form_factor": "PCIe",
   "tdp_w": 290,
   "segment": "consumer",
@@ -7886,7 +8054,10 @@
    "int8": 348,
    "int4": 696
   },
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3070-3070ti"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3070-3070ti",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-3080-10gb",
@@ -7941,7 +8112,7 @@
   "memory_gb": 12,
   "memory_type": "GDDR6X",
   "bus_width_bits": 384,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 912.4,
   "form_factor": "PCIe",
   "tdp_w": 350,
   "segment": "consumer",
@@ -7970,7 +8141,10 @@
    "int8": 490,
    "int4": 981
   },
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-3080-ti-12gb",
@@ -8023,8 +8197,8 @@
   "process_nm": 8,
   "launch_year": 2020,
   "memory_gb": 24,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6X",
+  "bus_width_bits": 384,
   "bandwidth_gbs": 936,
   "form_factor": "PCIe",
   "tdp_w": 350,
@@ -8054,7 +8228,11 @@
    "int8": 568,
    "int4": 1136
   },
-  "datasheet": "https://techpowerup.com/gpu-specs/geforce-rtx-3090.c3622"
+  "datasheet": "https://techpowerup.com/gpu-specs/geforce-rtx-3090.c3622",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-3090-ti-24gb",
@@ -8065,8 +8243,8 @@
   "process_nm": 8,
   "launch_year": 2022,
   "memory_gb": 24,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6X",
+  "bus_width_bits": 384,
   "bandwidth_gbs": 1008,
   "form_factor": "PCIe",
   "tdp_w": 450,
@@ -8089,7 +8267,11 @@
    "int8": 80
   },
   "tflops_sparse": {},
-  "datasheet": "https://techpowerup.com/gpu-specs/geforce-rtx-3090-ti.c3829"
+  "datasheet": "https://techpowerup.com/gpu-specs/geforce-rtx-3090-ti.c3829",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4050-laptop-gpu-6gb",
@@ -8137,7 +8319,7 @@
   "memory_gb": 8,
   "memory_type": "GDDR6",
   "bus_width_bits": 128,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 272,
   "form_factor": "PCIe",
   "tdp_w": 115,
   "segment": "consumer",
@@ -8159,7 +8341,10 @@
    "int8": 121
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4060-ti-16gb",
@@ -8172,7 +8357,7 @@
   "memory_gb": 16,
   "memory_type": "GDDR6",
   "bus_width_bits": 128,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 288,
   "form_factor": "PCIe",
   "tdp_w": 165,
   "segment": "consumer",
@@ -8194,7 +8379,10 @@
    "int8": 177
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4060-ti-8gb",
@@ -8207,7 +8395,7 @@
   "memory_gb": 8,
   "memory_type": "GDDR6",
   "bus_width_bits": 128,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 288,
   "form_factor": "PCIe",
   "tdp_w": 160,
   "segment": "consumer",
@@ -8229,7 +8417,10 @@
    "int8": 177
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4070-12gb",
@@ -8283,7 +8474,7 @@
   "memory_gb": 12,
   "memory_type": "GDDR6X",
   "bus_width_bits": 192,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 504.2,
   "form_factor": "PCIe",
   "tdp_w": 220,
   "segment": "consumer",
@@ -8305,7 +8496,10 @@
    "int8": 284
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4070-ti-12gb",
@@ -8316,8 +8510,8 @@
   "process_nm": 4,
   "launch_year": 2023,
   "memory_gb": 12,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6X",
+  "bus_width_bits": 192,
   "bandwidth_gbs": 504,
   "form_factor": "PCIe",
   "tdp_w": 285,
@@ -8342,7 +8536,11 @@
   "tflops_sparse": {
    "int8": 641
   },
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-ti"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-ti",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4070-ti-super-16gb",
@@ -8355,7 +8553,7 @@
   "memory_gb": 16,
   "memory_type": "GDDR6X",
   "bus_width_bits": 256,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 672.3,
   "form_factor": "PCIe",
   "tdp_w": 285,
   "segment": "consumer",
@@ -8377,7 +8575,10 @@
    "int8": 353
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4080-16gb",
@@ -8388,8 +8589,8 @@
   "process_nm": 4,
   "launch_year": 2022,
   "memory_gb": 16,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6X",
+  "bus_width_bits": 256,
   "bandwidth_gbs": 717,
   "form_factor": "PCIe",
   "tdp_w": 320,
@@ -8414,7 +8615,11 @@
   "tflops_sparse": {
    "int8": 780
   },
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4080-super-16gb",
@@ -8425,8 +8630,8 @@
   "process_nm": 4,
   "launch_year": 2024,
   "memory_gb": 16,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6X",
+  "bus_width_bits": 256,
   "bandwidth_gbs": 736,
   "form_factor": "PCIe",
   "tdp_w": 320,
@@ -8449,7 +8654,11 @@
    "int8": 418
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-super"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-super",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4090-24gb",
@@ -8460,8 +8669,8 @@
   "process_nm": 4,
   "launch_year": 2022,
   "memory_gb": 24,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6X",
+  "bus_width_bits": 384,
   "bandwidth_gbs": 1008,
   "form_factor": "PCIe",
   "tdp_w": 450,
@@ -8486,7 +8695,11 @@
   "tflops_sparse": {
    "int8": 1321
   },
-  "datasheet": "https://techpowerup.com/gpu-specs/geforce-rtx-4090.c3889"
+  "datasheet": "https://techpowerup.com/gpu-specs/geforce-rtx-4090.c3889",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-4090-d-24gb",
@@ -8499,7 +8712,7 @@
   "memory_gb": 24,
   "memory_type": "GDDR6X",
   "bus_width_bits": 384,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 1008,
   "form_factor": "PCIe",
   "tdp_w": 425,
   "segment": "consumer",
@@ -8521,7 +8734,10 @@
    "int8": 588
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d"
+  "datasheet": "https://nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-5050-8gb",
@@ -8842,7 +9058,7 @@
   "memory_gb": 32,
   "memory_type": "GDDR7",
   "bus_width_bits": 512,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 1792,
   "form_factor": "PCIe",
   "tdp_w": 575,
   "segment": "consumer",
@@ -8866,7 +9082,10 @@
   "tflops_sparse": {
    "fp4": 2375
   },
-  "datasheet": "https://web.archive.org/web/20250420200909/https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d"
+  "datasheet": "https://web.archive.org/web/20250420200909/https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d",
+  "spec_sources": {
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-5090-d-v2-24gb",
@@ -9075,8 +9294,8 @@
   "process_nm": 4,
   "launch_year": 2022,
   "memory_gb": 80,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM2e",
+  "bus_width_bits": 5120,
   "bandwidth_gbs": 2000,
   "form_factor": "PCIe",
   "tdp_w": 350,
@@ -9099,7 +9318,11 @@
    "int8": 1513
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/data-center/h100"
+  "datasheet": "https://nvidia.com/en-us/data-center/h100",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-h100-sxm5-80gb",
@@ -9110,8 +9333,8 @@
   "process_nm": 4,
   "launch_year": 2022,
   "memory_gb": 80,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM3",
+  "bus_width_bits": 5120,
   "bandwidth_gbs": 3350,
   "form_factor": "SXM",
   "tdp_w": 700,
@@ -9141,7 +9364,11 @@
    "fp8": 3958,
    "int8": 3958
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/h100"
+  "datasheet": "https://nvidia.com/en-us/data-center/h100",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-h20-141gb",
@@ -9268,8 +9495,8 @@
   "process_nm": 4,
   "launch_year": 2024,
   "memory_gb": 141,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM3e",
+  "bus_width_bits": 5120,
   "bandwidth_gbs": 4800,
   "form_factor": "SXM",
   "tdp_w": 700,
@@ -9298,7 +9525,11 @@
    "fp8": 3958,
    "int8": 3958
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/h200"
+  "datasheet": "https://nvidia.com/en-us/data-center/h200",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-h800-pcie-80gb",
@@ -9641,8 +9872,8 @@
   "process_nm": 4,
   "launch_year": 2023,
   "memory_gb": 24,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 192,
   "bandwidth_gbs": 300,
   "form_factor": "PCIe",
   "tdp_w": 72,
@@ -9671,7 +9902,11 @@
    "fp8": 485,
    "int8": 485
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/l4"
+  "datasheet": "https://nvidia.com/en-us/data-center/l4",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-l40-48gb",
@@ -9683,7 +9918,7 @@
   "launch_year": 2023,
   "memory_gb": 48,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 384,
   "bandwidth_gbs": 864,
   "form_factor": "PCIe",
   "tdp_w": 300,
@@ -9695,7 +9930,7 @@
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 1.41,
    "fp32": 91,
    "tf32": 91,
    "bf16": 181,
@@ -9714,7 +9949,11 @@
    "int8": 724,
    "int4": 1448
   },
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-l40s-48gb",
@@ -9725,8 +9964,8 @@
   "process_nm": 4,
   "launch_year": 2023,
   "memory_gb": 48,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 384,
   "bandwidth_gbs": 864,
   "form_factor": "PCIe",
   "tdp_w": 350,
@@ -9757,7 +9996,11 @@
    "int8": 1466,
    "int4": 1466
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/l40s"
+  "datasheet": "https://nvidia.com/en-us/data-center/l40s",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-p100-pcie-16gb",
@@ -9804,7 +10047,7 @@
   "launch_year": 2016,
   "memory_gb": 16,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 732,
   "form_factor": "SXM",
   "tdp_w": 300,
@@ -9827,7 +10070,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-quadro-p1000-4gb",
@@ -9835,7 +10081,7 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Quadro P1000",
   "architecture": "Pascal",
-  "process_nm": null,
+  "process_nm": 14,
   "launch_year": 2017,
   "memory_gb": 4,
   "memory_type": "GDDR5",
@@ -9851,7 +10097,7 @@
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.06,
    "fp32": 1.9,
    "tf32": null,
    "bf16": null,
@@ -9862,7 +10108,11 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p1000-data-sheet-us-nv-704475-r1.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p1000-data-sheet-us-nv-704475-r1.pdf",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-quadro-p2000-5gb",
@@ -9886,7 +10136,7 @@
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.09,
    "fp32": 3,
    "tf32": null,
    "bf16": null,
@@ -9897,7 +10147,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p2000-data-sheet-us-nvidia-704443-r2-web.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p2000-data-sheet-us-nvidia-704443-r2-web.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-quadro-p4000-8gb",
@@ -9921,7 +10174,7 @@
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.17,
    "fp32": 5.3,
    "tf32": null,
    "bf16": null,
@@ -9932,7 +10185,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p4000-data-sheet-us-nvidia-704358-r2-web.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p4000-data-sheet-us-nvidia-704358-r2-web.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-quadro-p600-2gb",
@@ -9940,7 +10196,7 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Quadro P600",
   "architecture": "Pascal",
-  "process_nm": null,
+  "process_nm": 14,
   "launch_year": 2017,
   "memory_gb": 2,
   "memory_type": "GDDR5",
@@ -9956,7 +10212,7 @@
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.04,
    "fp32": 1.2,
    "tf32": null,
    "bf16": null,
@@ -9967,7 +10223,11 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p600-data-sheet-us-nv-704532-r1.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p600-data-sheet-us-nv-704532-r1.pdf",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-quadro-rtx-3000",
@@ -10623,8 +10883,8 @@
   "process_nm": 8,
   "launch_year": 2021,
   "memory_gb": 24,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 384,
   "bandwidth_gbs": 768,
   "form_factor": "PCIe",
   "tdp_w": 230,
@@ -10647,7 +10907,11 @@
    "int8": 56
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/design-visualization/rtx-a5000"
+  "datasheet": "https://nvidia.com/en-us/design-visualization/rtx-a5000",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-rtx-a5500-24gb",
@@ -10695,8 +10959,8 @@
   "process_nm": 8,
   "launch_year": 2020,
   "memory_gb": 48,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 384,
   "bandwidth_gbs": 768,
   "form_factor": "PCIe",
   "tdp_w": 300,
@@ -10726,7 +10990,11 @@
    "int8": 619,
    "int4": 1239
   },
-  "datasheet": "https://techpowerup.com/gpu-specs/rtx-a6000.c3686"
+  "datasheet": "https://techpowerup.com/gpu-specs/rtx-a6000.c3686",
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-2000-blackwell-16gb",
@@ -10750,7 +11018,7 @@
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.27,
    "fp32": 17,
    "tf32": null,
    "bf16": null,
@@ -10763,7 +11031,10 @@
   "tflops_sparse": {
    "fp4": 545
   },
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-2000/workstation-datasheet-blackwell-rtx-pro-2000-nvidia-us-4016661.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-2000/workstation-datasheet-blackwell-rtx-pro-2000-nvidia-us-4016661.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-4000-blackwell-24gb",
@@ -10787,7 +11058,7 @@
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.73,
    "fp32": 37,
    "tf32": null,
    "bf16": null,
@@ -10800,7 +11071,10 @@
   "tflops_sparse": {
    "fp4": 1178
   },
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000/workstation-datasheet-rtx-pro-4000-nvidia-us-web.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000/workstation-datasheet-rtx-pro-4000-nvidia-us-web.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-4000-blackwell-sff-24gb",
@@ -10824,7 +11098,7 @@
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.38,
    "fp32": 24,
    "tf32": null,
    "bf16": null,
@@ -10837,7 +11111,10 @@
   "tflops_sparse": {
    "fp4": 770
   },
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000-sff/workstation-datasheet-blackwell-rtx-pro-4000-sff-nvidia-us-4016700.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000-sff/workstation-datasheet-blackwell-rtx-pro-4000-sff-nvidia-us-4016700.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-4500-blackwell-32gb",
@@ -10861,7 +11138,7 @@
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.86,
    "fp32": 51,
    "tf32": 102,
    "bf16": 203,
@@ -10878,7 +11155,10 @@
    "fp8": 811,
    "fp4": 1617
   },
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-4500-blackwell/workstation-datasheet-blackwell-rtx-pro-4500-we-nvidia-us-5108623-web.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-4500-blackwell/workstation-datasheet-blackwell-rtx-pro-4500-we-nvidia-us-5108623-web.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-4500-blackwell-server-edition",
@@ -10943,7 +11223,7 @@
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.15,
    "fp32": 65,
    "tf32": null,
    "bf16": null,
@@ -10956,7 +11236,10 @@
   "tflops_sparse": {
    "fp4": 2064
   },
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-gtc25-spring-nvidia-3658700.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-gtc25-spring-nvidia-3658700.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-5000-blackwell-72gb",
@@ -10980,7 +11263,7 @@
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.15,
    "fp32": 65,
    "tf32": null,
    "bf16": null,
@@ -10993,7 +11276,10 @@
   "tflops_sparse": {
    "fp4": 2064
   },
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-gtc25-spring-nvidia-3658700.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-gtc25-spring-nvidia-3658700.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-5500-blackwell-workstation-edition",
@@ -11458,7 +11744,7 @@
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.03,
    "fp32": 1.1,
    "tf32": null,
    "bf16": null,
@@ -11469,7 +11755,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-t400-4gb",
@@ -11493,7 +11782,7 @@
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.03,
    "fp32": 1.1,
    "tf32": null,
    "bf16": null,
@@ -11504,7 +11793,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t400-datasheet-1987150-r3.pdf",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-t500",
@@ -11621,7 +11913,7 @@
   "launch_year": 2016,
   "memory_gb": 8,
   "memory_type": "GDDR5",
-  "bus_width_bits": null,
+  "bus_width_bits": 256,
   "bandwidth_gbs": 192,
   "form_factor": "PCIe",
   "tdp_w": 75,
@@ -11644,7 +11936,10 @@
    "int8": 22
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-tesla-p40-24gb",
@@ -11656,7 +11951,7 @@
   "launch_year": 2016,
   "memory_gb": 24,
   "memory_type": "GDDR5",
-  "bus_width_bits": null,
+  "bus_width_bits": 384,
   "bandwidth_gbs": 346,
   "form_factor": "PCIe",
   "tdp_w": 250,
@@ -11679,7 +11974,10 @@
    "int8": 47
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-titan-rtx-24gb",
@@ -11774,7 +12072,7 @@
   "power_connector": "One 8-pin and One 6-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.38,
    "fp32": 12,
    "tf32": null,
    "bf16": null,
@@ -11785,7 +12083,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://web.archive.org/web/20180215210825if_/https://www.nvidia.com/en-us/titan/titan-xp"
+  "datasheet": "https://web.archive.org/web/20180215210825if_/https://www.nvidia.com/en-us/titan/titan-xp",
+  "spec_sources": {
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-v100-pcie-16gb",
@@ -11797,7 +12098,7 @@
   "launch_year": 2017,
   "memory_gb": 16,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 900,
   "form_factor": "PCIe",
   "tdp_w": 250,
@@ -11820,7 +12121,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-v100-pcie-32gb",
@@ -11832,7 +12136,7 @@
   "launch_year": 2018,
   "memory_gb": 32,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 900,
   "form_factor": "PCIe",
   "tdp_w": 250,
@@ -11855,7 +12159,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-v100-sxm2-16gb",
@@ -11867,7 +12174,7 @@
   "launch_year": 2017,
   "memory_gb": 16,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 900,
   "form_factor": "SXM",
   "tdp_w": 300,
@@ -11890,7 +12197,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-v100-sxm2-32gb",
@@ -11902,7 +12212,7 @@
   "launch_year": 2018,
   "memory_gb": 32,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 900,
   "form_factor": "SXM",
   "tdp_w": 300,
@@ -11925,7 +12235,10 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  }
  },
  {
   "slug": "nvidia-v100s-pcie-32gb",

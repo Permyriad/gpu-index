@@ -1,1 +1,6 @@
-{"date":null,"base":"EUR","source":"ECB","rates":{"EUR":1}}
+{
+ "date": "2026-12-15",
+ "base": "EUR",
+ "source": "ECB",
+ "rates": {"EUR": 1, "CHF": 0.9321, "USD": 1.0733, "GBP": 0.83685, "CNY": 7.1896, "JPY": 173.92, "PLN": 4.4655, "SEK": 11.3465, "CZK": 24.494}
+}

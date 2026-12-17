@@ -11,7 +11,7 @@ Open, community-maintained specs **and real purchase prices** for AI accelerator
 | Specs (memory, bandwidth, TFLOPS by precision, TDP, form factor…) | `data/gpus.json` | Pull requests |
 | Launch MSRP (USD) | `data/msrp.csv` | Pull requests |
 | eBay prices: active new/used asks + sold (90 days) | `data/prices/ebay.json` | Weekly GitHub Action |
-| Live open offers, one row per listing with a direct link | `data/prices/listings.csv` | Weekly GitHub Action (latest snapshot) |
+| Live open offers, one row per listing with a direct link (eBay, Ricardo.ch) | `data/prices/listings.csv` | Weekly GitHub Action (latest snapshot) |
 | Weekly price history | `data/prices/history.csv` | Weekly GitHub Action |
 | Community price observations (shops, classifieds) | `data/prices/community.csv` | Pull requests |
 | eBay search tuning per GPU | `data/search-overrides.json` | Pull requests |
@@ -67,7 +67,7 @@ node scripts/fetch-ebay.mjs                                     # all
 
 ## Credits
 
-Initial spec dataset seeded from [flopper.io](https://flopper.io), an excellent AI hardware database. Specs are vendor-published figures. Corrections welcome.
+Initial spec dataset seeded from [flopper.io](https://flopper.io), an excellent AI hardware database. Missing memory type, bus width, bandwidth, process node and FP64 values were filled from Wikipedia's GPU list tables ([NVIDIA](https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units), [AMD](https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units), [Intel](https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units)). Each filled value records its source in the GPU's `spec_sources` field. Specs are vendor-published figures. Corrections welcome.
 
 ## License
 
