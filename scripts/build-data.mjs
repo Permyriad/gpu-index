@@ -1,6 +1,6 @@
 // Merge specs + all price sources into one file the site loads: public/data.json
 // Runs before every build (npm run build) so Vercel always ships current data.
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { parseCsv, median } from "./csv.mjs";
 
 const gpus = JSON.parse(await readFile("data/gpus.json", "utf8"));
@@ -74,5 +74,6 @@ const out = gpus.map((g) => {
   return { ...g, prices, offers: { used: ou?.cheapest ?? [], new: on?.cheapest ?? [] } };
 });
 
+await mkdir("public", { recursive: true });
 await writeFile("public/data.json", JSON.stringify({ updated: ebay.date ?? offersDate ?? null, soldWindowDays: ebay.soldWindowDays ?? null, gpus: out }));
 console.log(`public/data.json: ${out.length} GPUs, ${out.filter((g) => g.prices.street_eur).length} with prices`);
