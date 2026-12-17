@@ -1,0 +1,71 @@
+# GPU Index
+
+Open, community-maintained specs **and real purchase prices** for AI accelerators: datacenter, workstation and consumer GPUs. Faceted filtering, multi-key sorting and value metrics (€/GB VRAM, bandwidth per €, TFLOPS per €).
+
+**Live site:** _set after first Vercel deploy_
+
+## What's in it
+
+| Data | File | Updated by |
+|---|---|---|
+| Specs (memory, bandwidth, TFLOPS by precision, TDP, form factor…) | `data/gpus.json` | Pull requests |
+| Launch MSRP (USD) | `data/msrp.csv` | Pull requests |
+| eBay prices: active new/used asks + sold (90 days) | `data/prices/ebay.json` | Weekly GitHub Action |
+| Weekly price history | `data/prices/history.csv` | Weekly GitHub Action |
+| Community price observations (shops, classifieds) | `data/prices/community.csv` | Pull requests |
+| eBay search tuning per GPU | `data/search-overrides.json` | Pull requests |
+| FX rates (ECB reference, EUR base) | `data/prices/fx.json` | Weekly GitHub Action |
+
+All prices are shown in EUR (MSRP stays in USD). eBay figures are medians after dropping outliers (<30% or >300% of the raw median), so parts-only listings, empty boxes and fantasy asks don't skew them.
+
+### Price basis
+
+The **Price** column and the value ratios use a selectable basis:
+
+- **Best available**: eBay sold median → eBay used ask → community used → new → community new
+- **eBay sold (90d)**: median of completed sales (needs Marketplace Insights access, see below)
+- **eBay used ask**, **New**, **MSRP (USD)**
+
+## Using the site
+
+- **Filters**: free-text search, facets (vendor, segment, form factor, memory type, architecture) with live counts, numeric min/max ranges on any key metric.
+- **Sorting**: click a header to sort. Shift-click adds a secondary/tertiary key. Missing values always sort last.
+- **Presets**: one-click views like "Local LLM bang-for-buck" (≥24 GB, sorted by GB/s per €1k).
+- **Compare**: tick up to 4 rows for a side-by-side view with the best value per row highlighted.
+- **Share**: the full view state lives in the URL. **Export CSV** downloads exactly what you're looking at.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: edit a data file, open a PR, and CI validates it.
+
+## Running locally
+
+```bash
+npm install
+npm run dev            # site at http://localhost:5173
+npm run validate       # check data files
+```
+
+Refresh prices locally (needs eBay API keys):
+
+```bash
+export EBAY_CLIENT_ID=... EBAY_CLIENT_SECRET=...
+node scripts/fetch-fx.mjs
+ONLY=nvidia-geforce-rtx-3090-24gb node scripts/fetch-ebay.mjs   # one GPU
+node scripts/fetch-ebay.mjs                                     # all
+```
+
+## Setup for maintainers
+
+1. **eBay keys**: create an app at [developer.ebay.com](https://developer.ebay.com/my/keys) (Production keyset). Add `EBAY_CLIENT_ID` and `EBAY_CLIENT_SECRET` as repository secrets.
+2. **Sold prices**: the Browse API only returns active listings. Sold-price data needs eBay's *Marketplace Insights API*, which is restricted. Request it via the eBay developer portal (Application Growth Check). The weekly job detects the scope automatically and starts filling `sold` once it's granted.
+3. **Vercel**: import the repo. The framework preset is Vite and no settings are needed. Every data commit (including the weekly bot) triggers a redeploy.
+4. Optional: set the `VITE_REPO_URL` env var in Vercel to show GitHub links in the header.
+
+## Credits
+
+Initial spec dataset seeded from [flopper.io](https://flopper.io), an excellent AI hardware database. Specs are vendor-published figures. Corrections welcome.
+
+## License
+
+Code: MIT. Data: CC BY 4.0.

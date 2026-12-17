@@ -1,0 +1,3 @@
+{
+ "_readme": "Per-GPU eBay search tuning. Keys are slugs. Fields: q (search string), require (tokens that must be in the title), exclude (extra reject words), category (eBay category id, or false for none), disabled (true to skip)."
+}
