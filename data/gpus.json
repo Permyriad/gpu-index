@@ -4900,9 +4900,9 @@
   "memory_gb": 96,
   "memory_type": "GDDR6",
   "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 2400,
   "form_factor": "OAM",
-  "tdp_w": null,
+  "tdp_w": 400,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
@@ -4914,12 +4914,12 @@
    "fp64": null,
    "fp32": null,
    "tf32": null,
-   "bf16": null,
+   "bf16": 345,
    "fp16": 345,
-   "fp8": null,
+   "fp8": 690,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 690
   },
   "tflops_sparse": {},
   "datasheet": "https://techinsights.com/blog/baidu-kunlunxin-p800-ai-accelerator-processor-floorplan-analysis",
@@ -4928,19 +4928,33 @@
    "form_factor": "https://www.aol.com/news/baidu-launches-ai-model-amid-021731770.html",
    "tflops.fp64": "https://www.techinsights.com/node/61526",
    "tflops.tf32": "https://tech.ifeng.com/c/8uuTJBkdnE5",
-   "tflops.fp4": "https://tech.ifeng.com/c/8uuTJBkdnE5"
+   "tflops.fp4": "https://tech.ifeng.com/c/8uuTJBkdnE5",
+   "bandwidth_gbs": "https://damodev.csdn.net/6a435ad410ee7a33f2848e88.html",
+   "tdp_w": "https://damodev.csdn.net/6a435ad410ee7a33f2848e88.html",
+   "tflops.bf16": "https://damodev.csdn.net/6a435ad410ee7a33f2848e88.html",
+   "tflops.int8": "https://tech.ifeng.com/c/8uuTJBkdnE5",
+   "tflops.fp8": "https://tech.ifeng.com/c/8uuTJBkdnE5"
   },
   "spec_notes": {
    "memory_gb": "ifeng coverage states 96GB HBM; HBM3e marketing claim disputed, but TechInsights die analysis and press agree on the 96GB figure",
    "form_factor": "Deployed in 8-card accelerator boxes/clusters consistent with OAM baseboard design; no vendor form-factor spec sheet published",
    "tflops.fp64": "3rd-gen XPU-P is an AI training/inference accelerator; no FP64 units reported in any coverage",
    "tflops.tf32": "ifeng coverage lists only FP8, FP16 and FP32 support; no TF32 mode reported",
-   "tflops.fp4": "Not among the precisions (FP8/FP16/FP32) Baidu has disclosed for P800"
+   "tflops.fp4": "Not among the precisions (FP8/FP16/FP32) Baidu has disclosed for P800",
+   "bandwidth_gbs": "2.4 TB/s HBM3 per CSDN article; secondary source, medium-low confidence",
+   "tdp_w": "about 400W per card per CSDN article; secondary source, low confidence (article also contradicts itself)",
+   "tflops.bf16": "CSDN states FP16/BF16 peak 345; same tensor unit",
+   "tflops.int8": "estimate: 2x the 345 TFLOPS FP16 figure (typical INT8:FP16 ratio); Baidu has not published it",
+   "tflops.fp8": "estimate: ifeng confirms FP8 support; assumed 2x FP16 345; not published"
   },
   "na": [
    "tflops.fp64",
    "tflops.tf32",
    "tflops.fp4"
+  ],
+  "est": [
+   "tflops.int8",
+   "tflops.fp8"
   ]
  },
  {
@@ -4960,7 +4974,7 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1000,
   "pcie": "PCIe 5.0 x16",
   "power_connector": "Board power via OAM socket",
   "cooling": null,
@@ -4969,7 +4983,7 @@
    "fp32": 256,
    "tf32": 512,
    "bf16": 1024,
-   "fp16": null,
+   "fp16": 1024,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -4982,18 +4996,28 @@
    "pcie": "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf",
    "power_connector": "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf",
    "tflops.fp8": "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf",
-   "tflops.fp4": "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf"
+   "tflops.fp4": "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf",
+   "boost_clock_mhz": "https://chipsandcheese.com/p/hot-chips-34-birens-br100-a-machine-learning-gpu-from-china",
+   "tflops.fp64": "https://chipsandcheese.com/p/hot-chips-34-birens-br100-a-machine-learning-gpu-from-china",
+   "tflops.fp16": "https://hc34.hotchips.org/assets/program/conference/day1/GPU%20HPC/HC2022.BirenTech.MikeHong.LingjieXu.v01.pdf"
   },
   "spec_notes": {
    "bus_width_bits": "4096-bit HBM2E interface",
    "pcie": "PCIe Gen5 x16 with CXL; BLink 8-way",
    "power_connector": "OAM module, 550W max TDP",
    "tflops.fp8": "Hot Chips precision list shows TF32+/FP32/FP16/BF16/INT8/INT16/INT32; no FP8",
-   "tflops.fp4": "No FP4 support listed"
+   "tflops.fp4": "No FP4 support listed",
+   "boost_clock_mhz": "Chips and Cheese: BR100 runs at 1 GHz",
+   "tflops.fp64": "BR100 has no FP64 support",
+   "tflops.fp16": "derived estimate: Biren publishes BF16 1024 TFLOPS and lists FP16 as supported on the same tensor unit; fp16 = bf16"
   },
   "na": [
    "tflops.fp8",
-   "tflops.fp4"
+   "tflops.fp4",
+   "tflops.fp64"
+  ],
+  "est": [
+   "tflops.fp16"
   ]
  },
  {
@@ -5041,7 +5065,7 @@
   "launch_year": 2021,
   "memory_gb": 32,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 1230,
   "form_factor": "OAM",
   "tdp_w": 350,
@@ -5086,7 +5110,8 @@
    "tflops.tf32": "MLU02 architecture (2019-era) predates Cambricon's TF32-equivalent support; not listed among its precisions",
    "tflops.bf16": "MLU02/MLU290 generation does not list BF16 support; BF16 support begins with MLU370 (MLUarch03)",
    "tflops.fp8": "MLU02 architecture predates FP8 tensor support in Cambricon's lineup",
-   "tflops.fp4": "Not supported by this generation"
+   "tflops.fp4": "Not supported by this generation",
+   "bus_width_bits": "derived estimate: 32GB HBM2 at 1.2 TB/s = 4 stacks x 1024 bit (~2.34 Gbps/pin)"
   },
   "na": [
    "tflops.fp64",
@@ -5094,6 +5119,9 @@
    "tflops.bf16",
    "tflops.fp8",
    "tflops.fp4"
+  ],
+  "est": [
+   "bus_width_bits"
   ]
  },
  {
@@ -5106,7 +5134,7 @@
   "launch_year": 2022,
   "memory_gb": 48,
   "memory_type": "LPDDR5",
-  "bus_width_bits": null,
+  "bus_width_bits": 768,
   "bandwidth_gbs": 614.4,
   "form_factor": "PCIe",
   "tdp_w": 250,
@@ -5140,7 +5168,8 @@
    "pcie": "PCIe 4.0 x16, FHFL dual-slot",
    "tflops.fp8": "MLU370 supports FP32/FP16/BF16/INT16/INT8/INT4 only",
    "tflops.fp4": "No FP4 support",
-   "tflops.fp64": "No FP64 listed"
+   "tflops.fp64": "No FP64 listed",
+   "bus_width_bits": "derived: 614.4 GB/s LPDDR5 at 6400 Mbps/pin = 768 bit (2 dies x 384)"
   },
   "na": [
    "tflops.fp8",
@@ -5158,8 +5187,8 @@
   "launch_year": 2023,
   "memory_gb": 80,
   "memory_type": "HBM2e",
-  "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "bus_width_bits": 5120,
+  "bandwidth_gbs": 2048,
   "form_factor": "PCIe",
   "tdp_w": null,
   "segment": "datacenter",
@@ -5187,19 +5216,24 @@
    "memory_gb": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html",
    "memory_type": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html",
    "form_factor": "https://awesomeagents.ai/hardware/cambricon-mlu590/",
-   "pcie": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html"
+   "pcie": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html",
+   "bandwidth_gbs": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html",
+   "bus_width_bits": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html"
   },
   "spec_notes": {
    "process_nm": "Listed as TSMC 7nm (third-party estimate; Cambricon has not published an official datasheet)",
    "memory_gb": "MLU-X2000 8-card system coverage states 80GB HBM2e per card; awesomeagents.ai (unverified/estimated) gives 192GB — the 80GB figure is corroborated by Chinese tech press and used here",
    "form_factor": "Reported as dual-slot PCIe card with passive cooling (third-party estimate, unverified by vendor)",
    "pcie": "MLU-X2000 system coverage states PCIe 5.0",
-   "tflops.fp64": "MLUarch05 is an AI accelerator architecture; no FP64 units reported in any source"
+   "tflops.fp64": "MLUarch05 is an AI accelerator architecture; no FP64 units reported in any source",
+   "bandwidth_gbs": "derived: MLU-X2000 8-card server lists >=16384 GB/s memory bandwidth -> 2048 GB/s per card (stated as minimum)",
+   "bus_width_bits": "derived estimate: 80GB HBM2e = 5 stacks x 16GB x 1024 bit; 5120 bit x 3.2 Gbps = 2048 GB/s matches"
   },
   "est": [
    "process_nm",
    "memory_gb",
-   "form_factor"
+   "form_factor",
+   "bus_width_bits"
   ],
   "na": [
    "tflops.fp64"
@@ -5333,7 +5367,7 @@
   "launch_year": 2021,
   "memory_gb": 16,
   "memory_type": "HBM2e",
-  "bus_width_bits": null,
+  "bus_width_bits": 2048,
   "bandwidth_gbs": 819,
   "form_factor": "PCIe",
   "tdp_w": 150,
@@ -5365,12 +5399,14 @@
   "spec_sources": {
    "tflops.fp64": "https://www.donews.com/news/detail/8/3184987.html",
    "tflops.fp8": "https://www.donews.com/news/detail/8/3184987.html",
-   "tflops.fp4": "https://www.donews.com/news/detail/8/3184987.html"
+   "tflops.fp4": "https://www.donews.com/news/detail/8/3184987.html",
+   "bus_width_bits": "https://www.donews.com/news/detail/8/3184987.html"
   },
   "spec_notes": {
    "tflops.fp64": "GCU/DTU 2.5 inference accelerator; no FP64 units reported in vendor launch coverage",
    "tflops.fp8": "Not listed among supported precisions (FP32/TF32/BF16/FP16/INT8) for this 2021-era part",
-   "tflops.fp4": "Not supported on this generation"
+   "tflops.fp4": "Not supported on this generation",
+   "bus_width_bits": "derived: 819 GB/s HBM2E at 3.2 Gbps/pin = 2048 bit (2 stacks)"
   }
  },
  {
@@ -5383,7 +5419,7 @@
   "launch_year": 2021,
   "memory_gb": 32,
   "memory_type": "HBM2e",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": null,
   "form_factor": "PCIe",
   "tdp_w": 300,
@@ -5415,13 +5451,18 @@
   "spec_sources": {
    "tflops.fp64": "https://tech.ifeng.com/c/7sK5IJHO7TG",
    "tflops.fp8": "https://tech.ifeng.com/c/7sK5IJHO7TG",
-   "tflops.fp4": "https://tech.ifeng.com/c/7sK5IJHO7TG"
+   "tflops.fp4": "https://tech.ifeng.com/c/7sK5IJHO7TG",
+   "bus_width_bits": "https://www.donews.com/news/detail/1/3160645.html"
   },
   "spec_notes": {
    "tflops.fp64": "GCU/DTU 2.0 inference accelerator; no FP64 units reported",
    "tflops.fp8": "Not among supported precisions (FP32/TF32/BF16/FP16/INT8) for this 2021-era part",
-   "tflops.fp4": "Not supported on this generation"
-  }
+   "tflops.fp4": "Not supported on this generation",
+   "bus_width_bits": "derived estimate: 32GB HBM2E, 4 stacks x 1024 bit x 3.2 Gbps = 1.6 TB/s"
+  },
+  "est": [
+   "bus_width_bits"
+  ]
  },
  {
   "slug": "furiosa-rngd",
@@ -5887,10 +5928,10 @@
   "architecture": "Da Vinci",
   "process_nm": 12,
   "launch_year": 2018,
-  "memory_gb": null,
+  "memory_gb": 8,
   "memory_type": "LPDDR4X",
   "bus_width_bits": 128,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 51.2,
   "form_factor": "SoC",
   "tdp_w": 8,
   "segment": "datacenter",
@@ -5927,7 +5968,9 @@
    "tflops.tf32": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
    "tflops.bf16": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
    "tflops.fp8": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
-   "tflops.fp4": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf"
+   "tflops.fp4": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "memory_gb": "https://www.eaiib.agh.edu.pl/wp-content/uploads/2021/02/Atlas-AI-Computing-Solution-Data-.pdf",
+   "bandwidth_gbs": "https://www.eaiib.agh.edu.pl/wp-content/uploads/2021/02/Atlas-AI-Computing-Solution-Data-.pdf"
   },
   "spec_notes": {
    "power_connector": "Ascend 310 is a bare SoC (form_factor: SoC) rated at 8W total package power; it has no discrete power connector of its own.",
@@ -5935,7 +5978,9 @@
    "tflops.tf32": "TF32 is an NVIDIA-specific tensor format; Huawei's Da Vinci architecture does not implement it.",
    "tflops.bf16": "The Ascend 310 (2018, Da Vinci v1) predates bf16 support in Huawei's Da Vinci AI core ISA; no bf16 path is documented.",
    "tflops.fp8": "No FP8 format exists on this 2018-era Da Vinci v1 architecture; only FP16/INT8 are documented.",
-   "tflops.fp4": "No FP4 format exists on this 2018-era Da Vinci v1 architecture; only FP16/INT8 are documented."
+   "tflops.fp4": "No FP4 format exists on this 2018-era Da Vinci v1 architecture; only FP16/INT8 are documented.",
+   "memory_gb": "Atlas 200 AI module (single Ascend 310) ships with 8 GB or 4 GB LPDDR4X; 8 GB is the max per chip. Atlas 300I (4 chips) has 32 GB = 8 GB/chip, consistent.",
+   "bandwidth_gbs": "Per-chip 51.2 GB/s stated for Atlas 200 module; Atlas 300I 204.8 GB/s / 4 chips = 51.2, matching. Also consistent with 128-bit LPDDR4X-3200 (derived)."
   }
  },
  {
@@ -6752,7 +6797,7 @@
   "launch_year": 2021,
   "memory_gb": 32,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 1200,
   "form_factor": "PCIe",
   "tdp_w": 250,
@@ -6761,30 +6806,47 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": "PCIe 4.0 x16",
-  "power_connector": null,
+  "power_connector": "8-pin",
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 37,
    "tf32": null,
    "bf16": 147,
    "fp16": 147,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 295
   },
   "tflops_sparse": {},
   "datasheet": "https://iluvatar.com/productDetails",
   "spec_sources": {
-   "pcie": "https://evokernel-specs.pages.dev/en/hardware/iluvatar-bi/"
+   "pcie": "https://evokernel-specs.pages.dev/en/hardware/iluvatar-bi/",
+   "tflops.fp32": "https://pc.watch.impress.co.jp/docs/news/1316485.html",
+   "tflops.int8": "https://pc.watch.impress.co.jp/docs/news/1316485.html",
+   "power_connector": "https://pc.watch.impress.co.jp/docs/news/1316485.html",
+   "bus_width_bits": "https://pc.watch.impress.co.jp/docs/news/1316485.html",
+   "tflops.fp8": "https://pc.watch.impress.co.jp/docs/news/1316485.html",
+   "tflops.fp4": "https://pc.watch.impress.co.jp/docs/news/1316485.html"
   },
   "spec_notes": {
    "pcie": "Iluvatar BI-V100/Tiangai 100 product specs give PCIe Gen4 x16",
-   "tflops.tf32": "Non-NVIDIA architecture; TF32 is an NVIDIA-specific tensor format, not listed among Iluvatar's supported precisions (FP16/BF16/INT8)"
+   "tflops.tf32": "Non-NVIDIA architecture; TF32 is an NVIDIA-specific tensor format, not listed among Iluvatar's supported precisions (FP16/BF16/INT8)",
+   "tflops.fp32": "37 TFLOPS FP32 per launch coverage",
+   "tflops.int8": "295 TOPS INT8 per launch coverage",
+   "power_connector": "300W board power with an 8-pin auxiliary connector",
+   "bus_width_bits": "derived: 1.2 TB/s HBM2 at ~2.4 Gbps/pin = 4096 bit (4 stacks x 1024, 32GB); estimate of stack count",
+   "tflops.fp8": "7nm 2021 design; precisions listed are FP32/FP16/BF16/INT8/INT16/INT32, no FP8",
+   "tflops.fp4": "no FP4 support; listed precisions stop at INT8/FP16"
   },
   "na": [
-   "tflops.tf32"
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "est": [
+   "bus_width_bits"
   ]
  },
  {
@@ -8080,10 +8142,10 @@
   "family": "Kunlunxin K100",
   "architecture": "XPU-K",
   "process_nm": 14,
-  "launch_year": null,
+  "launch_year": 2018,
   "memory_gb": 8,
   "memory_type": "HBM",
-  "bus_width_bits": null,
+  "bus_width_bits": 1024,
   "bandwidth_gbs": 256,
   "form_factor": "PCIe",
   "tdp_w": 75,
@@ -8119,7 +8181,16 @@
    "tflops.tf32": "Non-NVIDIA XPU-K architecture; Kunlunxin lists only FP32/FP16/INT16/INT8, no TF32 mode",
    "tflops.bf16": "Not among Kunlunxin's published precisions (FP32/FP16/INT16/INT8) for XPU-K",
    "tflops.fp8": "Not supported on XPU-K (14nm, 2021-era) generation",
-   "tflops.fp4": "Not supported on this generation"
+   "tflops.fp4": "Not supported on this generation",
+   "launch_year": "Kunlun 1 generation (14nm), 2018",
+   "bus_width_bits": "estimate: 8GB HBM = 1 stack x 1024-bit, derived from half of K200 configuration"
+  },
+  "est": [
+   "launch_year",
+   "bus_width_bits"
+  ],
+  "spec_sources": {
+   "launch_year": "https://gitcode.csdn.net/6aa0e0361a35784c842094c2.html"
   }
  },
  {
@@ -8129,10 +8200,10 @@
   "family": "Kunlunxin K200",
   "architecture": "XPU-K",
   "process_nm": 14,
-  "launch_year": null,
+  "launch_year": 2018,
   "memory_gb": 16,
   "memory_type": "HBM",
-  "bus_width_bits": null,
+  "bus_width_bits": 2048,
   "bandwidth_gbs": 512,
   "form_factor": "PCIe",
   "tdp_w": 150,
@@ -8168,7 +8239,16 @@
    "tflops.tf32": "Non-NVIDIA XPU-K architecture; Kunlunxin lists only FP32/FP16/INT16/INT8, no TF32 mode",
    "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-K",
    "tflops.fp8": "Not supported on this generation",
-   "tflops.fp4": "Not supported on this generation"
+   "tflops.fp4": "Not supported on this generation",
+   "launch_year": "Kunlun 1 generation (14nm), announced 2018; estimate for K200 shipping",
+   "bus_width_bits": "estimate: Kunlun 1 K200 16GB HBM at 512 GB/s = 2 stacks x 1024-bit at 2 Gbps, derived"
+  },
+  "est": [
+   "launch_year",
+   "bus_width_bits"
+  ],
+  "spec_sources": {
+   "launch_year": "https://gitcode.csdn.net/6aa0e0361a35784c842094c2.html"
   }
  },
  {
@@ -8177,11 +8257,11 @@
   "vendor": "Kunlunxin",
   "family": "Kunlunxin R100",
   "architecture": "XPU-R",
-  "process_nm": null,
-  "launch_year": null,
+  "process_nm": 7,
+  "launch_year": 2021,
   "memory_gb": 12,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 192,
   "bandwidth_gbs": 384,
   "form_factor": "PCIe",
   "tdp_w": 100,
@@ -8194,7 +8274,7 @@
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 21.25,
    "tf32": null,
    "bf16": null,
    "fp16": 85,
@@ -8217,7 +8297,19 @@
    "tflops.tf32": "Non-NVIDIA XPU-R architecture; not among published precisions",
    "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-R",
    "tflops.fp8": "Not supported on this generation",
-   "tflops.fp4": "Not supported on this generation"
+   "tflops.fp4": "Not supported on this generation",
+   "launch_year": "estimate: Kunlun 2 (R-series) entered mass production in 2021",
+   "process_nm": "Kunlun 2 is 7nm per CSDN article",
+   "bus_width_bits": "estimate: 12GB GDDR6 = 6 x 32-bit chips, derived",
+   "tflops.fp32": "derived estimate: R200 FP32:FP16 ratio 32:128 applied to R100 FP16 85"
+  },
+  "est": [
+   "launch_year",
+   "bus_width_bits",
+   "tflops.fp32"
+  ],
+  "spec_sources": {
+   "process_nm": "https://gitcode.csdn.net/6aa0e0361a35784c842094c2.html"
   }
  },
  {
@@ -8227,10 +8319,10 @@
   "family": "Kunlunxin R200",
   "architecture": "XPU-R",
   "process_nm": 7,
-  "launch_year": null,
+  "launch_year": 2021,
   "memory_gb": 16,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 256,
   "bandwidth_gbs": 512,
   "form_factor": "PCIe",
   "tdp_w": 150,
@@ -8266,8 +8358,14 @@
    "tflops.tf32": "Non-NVIDIA XPU-R architecture; not among published precisions (FP32/FP16/INT16/INT8)",
    "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-R",
    "tflops.fp8": "Not supported on this generation",
-   "tflops.fp4": "Not supported on this generation"
-  }
+   "tflops.fp4": "Not supported on this generation",
+   "launch_year": "estimate: Kunlun 2 (R-series) entered mass production in 2021",
+   "bus_width_bits": "estimate: 16GB GDDR6 = 8 x 32-bit chips, derived"
+  },
+  "est": [
+   "launch_year",
+   "bus_width_bits"
+  ]
  },
  {
   "slug": "kunlunxin-r200-8f",
@@ -8276,10 +8374,10 @@
   "family": "Kunlunxin R200-8F",
   "architecture": "XPU-R",
   "process_nm": 7,
-  "launch_year": null,
+  "launch_year": 2021,
   "memory_gb": 32,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 256,
   "bandwidth_gbs": 512,
   "form_factor": "PCIe",
   "tdp_w": 160,
@@ -8315,8 +8413,14 @@
    "tflops.tf32": "Non-NVIDIA XPU-R architecture; not among published precisions",
    "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-R",
    "tflops.fp8": "Not supported on this generation",
-   "tflops.fp4": "Not supported on this generation"
-  }
+   "tflops.fp4": "Not supported on this generation",
+   "launch_year": "estimate: Kunlun 2 generation, 2021-2022",
+   "bus_width_bits": "estimate: 32GB GDDR6 on 256-bit clamshell, derived"
+  },
+  "est": [
+   "launch_year",
+   "bus_width_bits"
+  ]
  },
  {
   "slug": "kunlunxin-rg800",
@@ -8324,11 +8428,11 @@
   "vendor": "Kunlunxin",
   "family": "Kunlunxin RG800",
   "architecture": "XPU-R",
-  "process_nm": null,
+  "process_nm": 7,
   "launch_year": 2022,
   "memory_gb": 32,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 256,
   "bandwidth_gbs": 512,
   "form_factor": "PCIe",
   "tdp_w": 130,
@@ -8364,8 +8468,16 @@
    "tflops.tf32": "Non-NVIDIA XPU-R architecture; not among published precisions (FP32/FP16/INT16/INT8)",
    "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-R",
    "tflops.fp8": "Not supported on this generation",
-   "tflops.fp4": "Not supported on this generation"
-  }
+   "tflops.fp4": "Not supported on this generation",
+   "process_nm": "RG800 uses Kunlun 2 (R200) silicon, 7nm",
+   "bus_width_bits": "estimate: 32GB GDDR6 on 256-bit clamshell (same R200 silicon), derived"
+  },
+  "spec_sources": {
+   "process_nm": "https://gitcode.csdn.net/6aa0e0361a35784c842094c2.html"
+  },
+  "est": [
+   "bus_width_bits"
+  ]
  },
  {
   "slug": "meta-mtia-100",
@@ -8940,8 +9052,8 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 1900,
+  "pcie": "5.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -8965,7 +9077,13 @@
   "spec_notes": {
    "tflops.fp64": "MUSA ChunXiao is a graphics/AI architecture; no FP64 units reported",
    "tflops.tf32": "Non-NVIDIA MUSA architecture; not among published precisions",
-   "tflops.fp4": "Not supported on this generation (2023 GDDR6 part)"
+   "tflops.fp4": "Not supported on this generation (2023 GDDR6 part)",
+   "boost_clock_mhz": "vendor lists GPU clock 1.9GHz (not labeled boost)",
+   "pcie": "vendor page: PCIe Gen5 x16"
+  },
+  "spec_sources": {
+   "boost_clock_mhz": "https://en.mthreads.com/product/S3000",
+   "pcie": "https://en.mthreads.com/product/S3000"
   }
  },
  {
@@ -8977,11 +9095,11 @@
   "process_nm": null,
   "launch_year": 2024,
   "memory_gb": 48,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 384,
   "bandwidth_gbs": 768,
   "form_factor": "PCIe",
-  "tdp_w": null,
+  "tdp_w": 450,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
@@ -9008,8 +9126,20 @@
   ],
   "spec_notes": {
    "tflops.fp64": "MUSA 3rd Gen targets AI training/inference; no FP64 units reported",
-   "tflops.fp4": "Not among Moore Threads' listed supported precisions (FP32/TF32/FP16/INT8 Tensor) for MUSA 3rd Gen"
-  }
+   "tflops.fp4": "Not among Moore Threads' listed supported precisions (FP32/TF32/FP16/INT8 Tensor) for MUSA 3rd Gen",
+   "tdp_w": "vendor page: Max TGP 450W",
+   "bus_width_bits": "derived: 768 GB/s with 48GB; 384-bit x 16 Gbps / 8 = 768 GB/s; estimate (vendor does not state bus width)",
+   "memory_type": "estimate: 768 GB/s at 384-bit implies 16 Gbps GDDR6; vendor page does not name the type"
+  },
+  "spec_sources": {
+   "tdp_w": "https://en.mthreads.com/product/S4000",
+   "bus_width_bits": "https://en.mthreads.com/product/S4000",
+   "memory_type": "https://en.mthreads.com/product/S4000"
+  },
+  "est": [
+   "bus_width_bits",
+   "memory_type"
+  ]
  },
  {
   "slug": "moore-threads-mtt-s5000",
@@ -9066,12 +9196,12 @@
   "bus_width_bits": 256,
   "bandwidth_gbs": 448,
   "form_factor": "PCIe",
-  "tdp_w": null,
+  "tdp_w": 255,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 1800,
+  "pcie": "5.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -9095,7 +9225,15 @@
   "spec_notes": {
    "tflops.fp64": "MUSA ChunXiao is a graphics/AI architecture; no FP64 units reported",
    "tflops.tf32": "Non-NVIDIA MUSA architecture; not among published precisions",
-   "tflops.fp4": "Not supported on this generation (2024 GDDR6 part)"
+   "tflops.fp4": "Not supported on this generation (2024 GDDR6 part)",
+   "tdp_w": "vendor page: Max TGP 255W",
+   "boost_clock_mhz": "vendor lists GPU clock 1.8GHz (no separate boost figure)",
+   "pcie": "vendor page: PCIe Gen5 x16"
+  },
+  "spec_sources": {
+   "tdp_w": "https://en.mthreads.com/product/S80",
+   "boost_clock_mhz": "https://en.mthreads.com/product/S80",
+   "pcie": "https://en.mthreads.com/product/S80"
   }
  },
  {
@@ -18771,7 +18909,7 @@
   "bus_width_bits": null,
   "bandwidth_gbs": 1100,
   "form_factor": "PCIe",
-  "tdp_w": null,
+  "tdp_w": 300,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
@@ -18798,7 +18936,8 @@
   ],
   "spec_notes": {
    "tflops.fp64": "Not listed among SOPHGO's supported precisions (FP8/FP16/BF16/FP32/TF32/INT8) for the SC11 FP300",
-   "tflops.fp4": "Not listed among SOPHGO's supported precisions"
+   "tflops.fp4": "Not listed among SOPHGO's supported precisions",
+   "tdp_w": "listed max power 300 W"
   }
  },
  {

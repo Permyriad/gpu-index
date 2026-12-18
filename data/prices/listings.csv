@@ -2284,3 +2284,12 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,intel-arc-a310-4gb,new,249,AUD,shop,scorptec.com.au,https://www.scorptec.com.au/product/graphics-cards/intel/127632-a310-lp-4g,ASRock Intel Arc A310 Low Profile 4GB
 2026-12-18,intel-arc-a380-6gb,new,289,AUD,shop,scorptec.com.au,https://www.scorptec.com.au/product/graphics-cards/intel/116990-a380-cli-6go,ASRock Arc A380 Challenger ITX 6GB OC
 2026-12-18,intel-arc-pro-b70-32gb,new,2999,AUD,shop,scorptec.com.au,https://www.scorptec.com.au/product/graphics-cards/intel/129856-ugen-arc-pro-b70-32g,ASUS UGen Intel Arc Pro B70 32GB
+2026-12-18,nvidia-geforce-rtx-5060-ti-8gb,new,749,AUD,shop,scorptec.com.au,https://www.scorptec.com.au/product/graphics-cards/nvidia/117192-ne7506t019p1-gb2062d,Palit GeForce RTX 5060 Ti Dual 8G
+2026-12-18,nvidia-geforce-rtx-5060-8gb,new,699,AUD,shop,scorptec.com.au,https://www.scorptec.com.au/product/graphics-cards/nvidia/122878-ne75060v19p1-gb2063l,"Palit GeForce RTX 5060 Infinity 2 OC, 8GB"
+2026-12-18,nvidia-geforce-rtx-5060-8gb,new,729,AUD,shop,scorptec.com.au,https://www.scorptec.com.au/product/graphics-cards/nvidia/128970-geforce-rtx-5060-8g-ventus-2x-oc-v1,MSI GeForce RTX 5060 8G VENTUS 2X OC V1
+2026-12-18,nvidia-geforce-rtx-5070-ti-16gb,new,2249,AUD,shop,scorptec.com.au,https://www.scorptec.com.au/product/graphics-cards/nvidia/116175-prime-rtx5070ti-o16g,"ASUS PRIME GeForce RTX 5070 Ti OC Edition, 16GB"
+2026-12-18,nvidia-geforce-rtx-5080-16gb,new,3049,AUD,shop,scorptec.com.au,https://www.scorptec.com.au/product/graphics-cards/nvidia/126954-ne75080019t2-gb2035s,"Palit GeForce RTX 5080 Infinity 3, 16GB"
+2026-12-18,nvidia-geforce-rtx-3090-ti-24gb,new,3599,AUD,shop,scorptec.com.au,https://www.scorptec.com.au/product/graphics-cards/nvidia/96435-rog-strix-lc-rtx3090ti-o24g-gaming,"ASUS GeForce RTX 3090 Ti 24GB ROG STRIX LC OC, 24GB"
+2026-12-18,nvidia-rtx-pro-5000-blackwell-72gb,new,11000,USD,shop,serversupply.com,https://www.serversupply.com/GPU/GDDR7/72GB/NVIDIA/900-5G153-2270-000-01_427076.htm,NVIDIA 900-5G153-2270-000-01 RTX PRO 5000 Blackwell 72GB GDDR7 Professional GPU
+2026-12-18,nvidia-rtx-pro-5000-blackwell-48gb,new,9100,USD,shop,serversupply.com,https://www.serversupply.com/GPU/GDDR7/48GB/NVIDIA/900-5G153-2250-000-01_412385.htm,NVIDIA 900-5G153-2250-000-01 RTX PRO 5000 Blackwell 48GB GDDR7
+2026-12-18,nvidia-a40-48gb,used,9400,USD,shop,serversupply.com,https://www.serversupply.com/GPU/GDDR6/48GB/HPE/P54743-001_404973.htm,HPE P54743-001 NVIDIA A40 48GB PCIe Non-CEC Accelerator
