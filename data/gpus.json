@@ -6473,7 +6473,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": "4.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -6487,7 +6487,21 @@
    "int8": 280
   },
   "tflops_sparse": {},
-  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300i-duo"
+  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300i-duo",
+  "spec_sources": {
+   "power_connector": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/5ce71eff/power-management",
+   "tflops.fp64": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
+   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
+  },
+  "spec_notes": {
+   "power_connector": "Huawei's user guide describes an 8-pin auxiliary power connector (pins 1-4: 12V, pins 5-8: ground), matching the standard 8-pin PCIe auxiliary power connector pinout.",
+   "tflops.fp64": "Ascend 310P (Da Vinci) inference chips have no FP64 compute units.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "huawei-atlas-300i-duo-96gb",
@@ -6508,7 +6522,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": "4.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -6522,7 +6536,21 @@
    "int8": 280
   },
   "tflops_sparse": {},
-  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300i-duo"
+  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300i-duo",
+  "spec_sources": {
+   "power_connector": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/5ce71eff/power-management",
+   "tflops.fp64": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
+   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
+  },
+  "spec_notes": {
+   "power_connector": "Huawei's user guide describes an 8-pin auxiliary power connector (pins 1-4: 12V, pins 5-8: ground), matching the standard 8-pin PCIe auxiliary power connector pinout.",
+   "tflops.fp64": "Ascend 310P (Da Vinci) inference chips have no FP64 compute units.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "huawei-atlas-300i-pro",
@@ -6735,7 +6763,7 @@
    "fp32": 3.07,
    "tf32": null,
    "bf16": 26,
-   "fp16": 6.14,
+   "fp16": 26,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -6745,7 +6773,7 @@
   "datasheet": "https://intel.com/content/www/us/en/products/sku/227958/intel-arc-a310-graphics/specifications.html",
   "spec_sources": {
    "tflops.fp32": "https://www.tomshardware.com/news/intel-arc-a310-quietly-goes-official",
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
    "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
@@ -6755,7 +6783,7 @@
   },
   "spec_notes": {
    "tflops.fp32": "768 shaders x 2 x 2.0 GHz = 3.07 TFLOPS (Tom's lists 3.1; Wikipedia 3.072)",
-   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 6.14",
    "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 52/2. Vector units have no native BF16.",
    "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
    "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
@@ -6796,7 +6824,7 @@
    "fp32": 5.02,
    "tf32": null,
    "bf16": 33,
-   "fp16": 10.04,
+   "fp16": 33,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -6806,7 +6834,7 @@
   "datasheet": "https://intel.com/content/www/us/en/products/sku/227959/intel-arc-a380-graphics/specifications.html",
   "spec_sources": {
    "tflops.fp32": "https://www.tomshardware.com/reviews/intel-arc-a380-review",
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
    "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
@@ -6816,7 +6844,7 @@
   },
   "spec_notes": {
    "tflops.fp32": "1024 shaders x 2 x 2.45 GHz boost = 5.02 TFLOPS (Tom's review states 5 TFLOPS at 2450 MHz boost; Wikipedia lists 4.2 at 2050 MHz)",
-   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 10.04",
    "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 66/2. Vector units have no native BF16.",
    "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
    "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
@@ -6857,7 +6885,7 @@
    "fp32": 12.29,
    "tf32": null,
    "bf16": 98.5,
-   "fp16": 24.58,
+   "fp16": 98.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -6867,7 +6895,7 @@
   "datasheet": "https://intel.com/content/www/us/en/products/sku/227961/intel-arc-a580-graphics/specifications.html",
   "spec_sources": {
    "tflops.fp32": "https://www.techspot.com/specs/gpu/254285-intel-arc-a580.html",
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
    "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
@@ -6877,7 +6905,7 @@
   },
   "spec_notes": {
    "tflops.fp32": "3072 shaders x 2 x 2.0 GHz boost = 12.29 TFLOPS (TechSpot 12.3; Wikipedia 10.445 at 1.7 GHz graphics clock)",
-   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 24.58",
    "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 197/2. Vector units have no native BF16.",
    "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
    "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
@@ -6918,7 +6946,7 @@
    "fp32": 17.2,
    "tf32": null,
    "bf16": 114.5,
-   "fp16": 34.4,
+   "fp16": 114.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -6928,7 +6956,7 @@
   "datasheet": "https://intel.com/content/www/us/en/products/sku/227954/intel-arc-a750-graphics/specifications.html",
   "spec_sources": {
    "tflops.fp32": "https://www.techspot.com/specs/gpu/254286-intel-arc-a750.html",
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
    "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
@@ -6938,7 +6966,7 @@
   },
   "spec_notes": {
    "tflops.fp32": "TechSpot 17.2 TFLOPS at 2.4 GHz boost (Wikipedia 17.2032)",
-   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 34.4",
    "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 229/2. Vector units have no native BF16.",
    "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
    "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
@@ -6979,7 +7007,7 @@
    "fp32": 20,
    "tf32": null,
    "bf16": 131,
-   "fp16": 39,
+   "fp16": 131,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -6997,7 +7025,8 @@
    "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
    "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
    "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html",
-   "power_connector": "https://www.techspot.com/specs/gpu/258615-intel-arc-a770-16gb.html"
+   "power_connector": "https://www.techspot.com/specs/gpu/258615-intel-arc-a770-16gb.html",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html"
   },
   "spec_notes": {
    "boost_clock_mhz": "Intel lists 2100 MHz graphics clock; 2.4 GHz is boost per TechSpot/Wikipedia",
@@ -7006,7 +7035,8 @@
    "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
    "tflops.fp8": "No FP8 support on Xe-HPG XMX",
    "tflops.fp4": "No floating-point FP4; XMX only supports INT4/INT2",
-   "power_connector": "Tom's LE review also: one 8-pin and one 6-pin PEG"
+   "power_connector": "Tom's LE review also: one 8-pin and one 6-pin PEG",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 39"
   },
   "na": [
    "tflops.fp64",
@@ -7041,7 +7071,7 @@
    "fp32": 19.66,
    "tf32": null,
    "bf16": 131,
-   "fp16": 39.32,
+   "fp16": 131,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -7051,7 +7081,7 @@
   "datasheet": "https://intel.com/content/www/us/en/products/sku/227955/intel-arc-a770-graphics-8gb/specifications.html",
   "spec_sources": {
    "tflops.fp32": "https://www.techspot.com/specs/gpu/258615-intel-arc-a770-16gb.html",
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
    "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
@@ -7061,7 +7091,7 @@
   },
   "spec_notes": {
    "tflops.fp32": "TechSpot 19.66 TFLOPS at 2.4 GHz boost (Wikipedia 19.6608)",
-   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 39.32",
    "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 262/2. Vector units have no native BF16.",
    "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
    "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
@@ -7102,7 +7132,7 @@
    "fp32": 11.52,
    "tf32": null,
    "bf16": 101.5,
-   "fp16": 23.04,
+   "fp16": 101.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -7112,7 +7142,7 @@
   "datasheet": "https://intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html",
   "spec_sources": {
    "tflops.fp32": "https://en.wikipedia.org/wiki/Intel_Arc",
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
    "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
@@ -7120,7 +7150,7 @@
    "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming"
   },
   "spec_notes": {
-   "tflops.fp16": "Vector FP16 = 2x FP32 rate; XMX matrix FP16/BF16 is higher (see bf16)",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 23.04",
    "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (XMX BF16 and FP16 equal; INT8 2x); computed 203/2. Xe-HPG doc used as rate reference; Xe2 keeps same XMX ratio.",
    "tflops.fp64": "Wikipedia lists 1.44 TFLOPS FP64",
    "tflops.tf32": "Battlemage XMX supports FP16/INT8 (and BF16) only; no TF32",
@@ -7162,7 +7192,7 @@
    "fp32": 13.67,
    "tf32": null,
    "bf16": 116.5,
-   "fp16": 27.34,
+   "fp16": 116.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -7172,7 +7202,7 @@
   "datasheet": "https://intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html",
   "spec_sources": {
    "tflops.fp32": "https://en.wikipedia.org/wiki/Intel_Arc",
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
    "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
@@ -7180,7 +7210,7 @@
    "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming"
   },
   "spec_notes": {
-   "tflops.fp16": "Vector FP16 = 2x FP32 rate; XMX matrix FP16/BF16 is higher (see bf16)",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 27.34",
    "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (XMX BF16 and FP16 equal; INT8 2x); computed 233/2. Xe-HPG doc used as rate reference; Xe2 keeps same XMX ratio.",
    "tflops.fp64": "Wikipedia lists 1.709 TFLOPS FP64",
    "tflops.tf32": "Battlemage XMX supports FP16/INT8 (and BF16) only; no TF32",
@@ -7222,7 +7252,7 @@
    "fp32": 5,
    "tf32": null,
    "bf16": 34.5,
-   "fp16": 10.04,
+   "fp16": 34.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -7231,7 +7261,7 @@
   "tflops_sparse": {},
   "datasheet": "https://intel.com/content/www/us/en/products/sku/230317/intel-arc-pro-a40-graphics/specifications.html",
   "spec_sources": {
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
    "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
@@ -7239,7 +7269,7 @@
    "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html"
   },
   "spec_notes": {
-   "tflops.fp16": "Vector FP16 = 2x FP32 rate (Intel Arc FP16 column pattern); computed 2 x 5.02",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 10.04",
    "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 69/2",
    "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
    "tflops.tf32": "No TF32 on XMX",
@@ -7279,7 +7309,7 @@
    "fp32": 10,
    "tf32": null,
    "bf16": 75.5,
-   "fp16": 20.08,
+   "fp16": 75.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -7288,7 +7318,7 @@
   "tflops_sparse": {},
   "datasheet": "https://intel.com/content/www/us/en/products/sku/235979/intel-arc-pro-a60-graphics/specifications.html",
   "spec_sources": {
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
    "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
@@ -7297,7 +7327,7 @@
    "power_connector": "https://colfax-intl.com/downloads/Intel-Arc-Pro-A60-Graphics-Datasheet.pdf"
   },
   "spec_notes": {
-   "tflops.fp16": "Vector FP16 = 2x FP32 rate (Intel Arc FP16 column pattern); computed 2 x 10.04",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 20.08",
    "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 151/2",
    "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
    "tflops.tf32": "No TF32 on XMX",
@@ -7338,7 +7368,7 @@
    "fp32": 11,
    "tf32": null,
    "bf16": 85,
-   "fp16": 21.3,
+   "fp16": 85,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -7347,7 +7377,7 @@
   "tflops_sparse": {},
   "datasheet": "https://intel.com/content/www/us/en/products/sku/242615/intel-arc-pro-b50-graphics/specifications.html",
   "spec_sources": {
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
    "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
@@ -7355,7 +7385,7 @@
    "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming"
   },
   "spec_notes": {
-   "tflops.fp16": "Wikipedia vector FP16 (2x FP32)",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 21.3",
    "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 170/2",
    "tflops.fp64": "Wikipedia lists 1.33 TFLOPS FP64",
    "tflops.tf32": "Battlemage XMX: FP16/INT8 (BF16) only",
@@ -7394,7 +7424,7 @@
    "fp32": 12,
    "tf32": null,
    "bf16": 98.5,
-   "fp16": 24.5,
+   "fp16": 98.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -7403,7 +7433,7 @@
   "tflops_sparse": {},
   "datasheet": "https://intel.com/content/www/us/en/products/sku/243916/intel-arc-pro-b60-graphics/specifications.html",
   "spec_sources": {
-   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
    "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
@@ -7412,7 +7442,7 @@
    "power_connector": "https://www.igorslab.de/en/intel-arc-pro-b60-workstation-test-with-technical-analysis-and-teardown-battle-of-the-small-workhorses-under-1000-euros/1/"
   },
   "spec_notes": {
-   "tflops.fp16": "Wikipedia vector FP16 (2x FP32)",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 24.5",
    "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 197/2",
    "tflops.fp64": "Wikipedia lists 1.54 TFLOPS FP64",
    "tflops.tf32": "Battlemage XMX: FP16/INT8 (BF16) only",
@@ -7452,7 +7482,7 @@
    "fp32": 12,
    "tf32": null,
    "bf16": 98.5,
-   "fp16": 24.58,
+   "fp16": 98.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -7461,7 +7491,7 @@
   "tflops_sparse": {},
   "datasheet": "https://intel.com/content/www/us/en/products/sku/245796/intel-arc-pro-b65-graphics/specifications.html",
   "spec_sources": {
-   "tflops.fp16": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-03/datasheet-b60-gpu.pdf",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
    "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
@@ -7470,7 +7500,7 @@
    "power_connector": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20Pro%20B65%20Creator%2032GB/index.asp"
   },
   "spec_notes": {
-   "tflops.fp16": "Computed 2 x 12.29 TFLOPS FP32 (B65 = 20 Xe-cores @ 2400 MHz, same as B60 which Intel rates 12.28 TFLOPS FP32)",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 24.58",
    "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 197/2",
    "tflops.fp64": "Computed 12.29/8 = 1.54; same Xe2 20-core config and 1/8 FP64:FP32 ratio as B60 (Wikipedia B60 1.54)",
    "tflops.tf32": "Battlemage XMX: FP16/INT8 (BF16) only",
@@ -7513,7 +7543,7 @@
    "fp32": 23,
    "tf32": null,
    "bf16": 183.5,
-   "fp16": 45.88,
+   "fp16": 183.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -7522,7 +7552,7 @@
   "tflops_sparse": {},
   "datasheet": "https://intel.com/content/www/us/en/products/sku/245797/intel-arc-pro-b70-graphics/specifications.html",
   "spec_sources": {
-   "tflops.fp16": "https://www.storagereview.com/review/intel-arc-pro-b70-review",
+   "tflops.fp16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
    "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
    "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
@@ -7531,7 +7561,7 @@
    "power_connector": "https://www.storagereview.com/review/intel-arc-pro-b70-review"
   },
   "spec_notes": {
-   "tflops.fp16": "Computed 2 x 22.94 TFLOPS FP32 (StorageReview); Wikipedia row lists 45.8",
+   "tflops.fp16": "XMX matrix FP16 rate (= INT8/2, same as BF16); vector FP16 is 45.88",
    "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 367/2",
    "tflops.fp64": "Computed 22.94/8 = 2.87 using the 1/8 FP64:FP32 ratio seen on B570/B580/B50 (Wikipedia 1.44/1.709/1.33); not directly published",
    "tflops.tf32": "Battlemage XMX: FP16/INT8 (BF16) only",
