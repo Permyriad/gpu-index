@@ -2525,3 +2525,7 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,nvidia-titan-v-12gb,used,404.79,USD,private,ebay.com,https://www.ebay.com/itm/198260153628,"NVIDIA TITAN V Volta 12GB HBM2 GPU - 5120 CUDA Cores, 640 Tensor Cores"
 2026-12-18,nvidia-titan-v-12gb,used,424.56,USD,private,ebay.com,https://www.ebay.com/itm/820400603404,NVIDIA Titan V 12GB HBM2 CUDA Professional Graphics Card GPU 900-1G500-0000-RF2
 2026-12-18,nvidia-titan-v-12gb,used,425,USD,private,ebay.com,https://www.ebay.com/itm/820454692355,NVIDIA TITAN V Volta 12GB Mining Rig Video Graphic Card passive cooling
+2026-12-18,nvidia-titan-xp-12gb,used,209,USD,private,ebay.com,https://www.ebay.com/itm/407438966122,NVIDIA TITAN Xp 12GB GDDR5X Graphics Card 900-1G611-2530-000 Pascal PCIe GPU
+2026-12-18,nvidia-titan-xp-12gb,used,239.99,USD,private,ebay.com,https://www.ebay.com/itm/236012455488,NVIDIA GeForce GTX Titan XP 12GB GDDR5 PCIe 3.0 x16 High-End Graphics Card
+2026-12-18,nvidia-titan-xp-12gb,used,256,USD,private,ebay.com,https://www.ebay.com/itm/820292005639,Nvidia GeForce Titan XP 12GB GPU 900-1G611-2530-000 GDDR5X Graphics Card PG611
+2026-12-18,tenstorrent-wormhole-n300s,new,1179.64,USD,private,ebay.com,https://www.ebay.com/itm/407436089417,Tenstorrent Wormhole n300s
