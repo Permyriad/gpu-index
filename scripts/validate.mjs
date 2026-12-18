@@ -9,7 +9,7 @@ const err = (file, line, msg) => errors.push(`${file}:${line}: ${msg}`);
 const gpus = JSON.parse(await readFile("data/gpus.json", "utf8"));
 const slugs = new Set();
 const NUM = ["memory_gb", "bandwidth_gbs", "tdp_w", "launch_year", "process_nm", "bus_width_bits"];
-const SEGMENTS = ["consumer", "workstation", "datacenter", "edge"];
+const SEGMENTS = ["consumer", "workstation", "datacenter", "edge", "mining"];
 gpus.forEach((g, i) => {
   const at = `#${i} ${g.slug}`;
   if (!/^[a-z0-9]+(-[a-z0-9.]+)*$/.test(g.slug || "")) err("data/gpus.json", at, "slug must be lowercase-kebab");
@@ -50,7 +50,8 @@ for (const r of await parseCsv("data/prices/listings.csv").catch(() => [])) {
   if (!slugs.has(r.slug)) err(f, l, `unknown slug "${r.slug}"`);
   if (!["new", "used"].includes(r.condition)) err(f, l, "condition must be new|used");
   if (!(Number(r.price) > 0)) err(f, l, "price must be > 0");
-  if (!/^https:\/\/(www\.ebay\.[a-z.]+\/itm\/\d+|www\.ricardo\.ch\/[a-z]{2}\/a\/[a-z0-9()-]+\/?)$/.test(r.url)) err(f, l, "url must be a canonical eBay or Ricardo listing link");
+  const SHOPS = /^https:\/\/(www\.)?(ebay\.[a-z.]+|ricardo\.ch|servermall\.com|gekko-computer\.de|serverpartdeals\.com|item\.taobao\.com|detail\.tmall\.com)\//;
+  if (!SHOPS.test(r.url)) err(f, l, "url must be a listing on a supported marketplace/reseller (see SHOPS in validate.mjs)");
   if (!fx[r.currency]) err(f, l, `unsupported currency "${r.currency}"`);
 }
 

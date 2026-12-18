@@ -46,6 +46,7 @@ export const COLUMNS: Column[] = [
   { id: "architecture", label: "Arch", group: "Identity", get: (g) => g.architecture, defaultOn: true },
   { id: "form_factor", label: "Form", group: "Identity", get: (g) => g.form_factor, defaultOn: true },
   { id: "launch_year", label: "Year", group: "Identity", numeric: true, get: (g) => g.launch_year, fmt: String, defaultOn: true },
+  { id: "pcie", label: "PCIe link", group: "Identity", get: (g) => g.pcie ?? null, title: "Host link; mining cards are often fused to Gen1 x1/x4" },
   { id: "process_nm", label: "Node", group: "Identity", numeric: true, get: (g) => g.process_nm, fmt: (v) => `${v}nm` },
 
   { id: "memory_gb", label: "VRAM", group: "Memory", numeric: true, get: (g) => g.memory_gb, fmt: (v) => `${dec(0)(v)} GB`, defaultOn: true },

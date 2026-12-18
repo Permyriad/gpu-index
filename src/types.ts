@@ -29,7 +29,10 @@ export interface Gpu {
   bandwidth_gbs: number | null;
   form_factor: string | null;
   tdp_w: number | null;
-  segment: "consumer" | "workstation" | "datacenter" | "edge" | null;
+  segment: "consumer" | "workstation" | "datacenter" | "edge" | "mining" | null;
+  pcie?: string | null;
+  mod?: { method: string; stock_state: string; unlocked_state: string; caveats: string };
+  spec_sources?: Record<string, string>;
   availability: string | null;
   sparsity: boolean | null;
   tflops: Partial<Record<Precision, number | null>>;

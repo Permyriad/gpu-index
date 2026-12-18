@@ -253,7 +253,7 @@ export default function App() {
                     <td className="pick"><input type="checkbox" checked={s.cmp.includes(g.slug)} onChange={() => toggleCmp(g.slug)} /></td>
                     {cols.map((c) => (
                       <td key={c.id} className={c.numeric ? "num" : ""}>
-                        {c.id === "price" ? <PriceCell g={g} basis={s.basis} /> : c.id.startsWith("cheapest_") ? <OfferCell offers={c.id === "cheapest_used" ? g.offers?.used : g.offers?.new} /> : cell(c, g, s.basis)}
+                        {c.id === "name" ? <NameCell g={g} /> : c.id === "price" ? <PriceCell g={g} basis={s.basis} /> : c.id.startsWith("cheapest_") ? <OfferCell offers={c.id === "cheapest_used" ? g.offers?.used : g.offers?.new} /> : cell(c, g, s.basis)}
                       </td>
                     ))}
                   </tr>
@@ -296,4 +296,10 @@ function OfferCell({ offers }: { offers?: { eur: number; url: string; title: str
       {rest.map((o, i) => <a key={o.url} className="alt" href={o.url} target="_blank" rel="noopener noreferrer">{i + 2}</a>)}
     </span>
   );
+}
+
+function NameCell({ g }: { g: Gpu }) {
+  if (!g.mod) return <>{g.name}</>;
+  const tip = `Method: ${g.mod.method}\nStock: ${g.mod.stock_state}\nUnlocked: ${g.mod.unlocked_state}\nCaveats: ${g.mod.caveats}`;
+  return <>{g.name} <span className="badge" title={tip}>mod</span></>;
 }
