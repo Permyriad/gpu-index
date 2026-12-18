@@ -2293,3 +2293,22 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,nvidia-rtx-pro-5000-blackwell-72gb,new,11000,USD,shop,serversupply.com,https://www.serversupply.com/GPU/GDDR7/72GB/NVIDIA/900-5G153-2270-000-01_427076.htm,NVIDIA 900-5G153-2270-000-01 RTX PRO 5000 Blackwell 72GB GDDR7 Professional GPU
 2026-12-18,nvidia-rtx-pro-5000-blackwell-48gb,new,9100,USD,shop,serversupply.com,https://www.serversupply.com/GPU/GDDR7/48GB/NVIDIA/900-5G153-2250-000-01_412385.htm,NVIDIA 900-5G153-2250-000-01 RTX PRO 5000 Blackwell 48GB GDDR7
 2026-12-18,nvidia-a40-48gb,used,9400,USD,shop,serversupply.com,https://www.serversupply.com/GPU/GDDR6/48GB/HPE/P54743-001_404973.htm,HPE P54743-001 NVIDIA A40 48GB PCIe Non-CEC Accelerator
+2026-12-18,amd-instinct-mi210-pcie,used,4299,USD,private,ebay.com,https://www.ebay.com/itm/147698235805,AMD 102D6730600 INSTINCT MI210 64GB PCIE GPU ACCELERATOR
+2026-12-18,amd-instinct-mi210-pcie,used,4349,USD,private,ebay.com,https://www.ebay.com/itm/960271139024,1PC FOR AMD 102D6730600 INSTINCT MI210 64GB PCIE GPU ACCELERATOR FAAST SHIPPING-
+2026-12-18,amd-instinct-mi210-pcie,used,4369,USD,private,ebay.com,https://www.ebay.com/itm/178440201865,AMD 102D6730600 INSTINCT MI210 64GB PCIE GPU ACCELERATOR (Read Description)
+2026-12-18,amd-instinct-mi250-128gb,used,4995,USD,private,ebay.com,https://www.ebay.com/itm/168720820330,AMD 102D6521000 000002 INSTINCT MI250 128GB OAM GPU
+2026-12-18,amd-instinct-mi250-128gb,used,5650,USD,private,ebay.com,https://www.ebay.com/itm/227593695712,1pcs AMD Instinct MI250 OAM 128GB HBM2E GPU Accelerator D652 AI HPC Compute Card
+2026-12-18,amd-mi250x-128gb,used,4010,USD,private,ebay.com,https://www.ebay.com/itm/287592068746,AMD Instinct MI250X AI GPU 128GB HBM2e CDNA2 (HPE)
+2026-12-18,amd-mi300x-192gb,new,29000,USD,private,ebay.com,https://www.ebay.com/itm/336852339902,AMD Instinct MI300X 192GB HBM3 256MB PCIe Gen 5.0 OAM 750W GPU Accelerator Card
+2026-12-18,amd-mi300x-192gb,used,31999,USD,private,ebay.com,https://www.ebay.com/itm/227465165752,** AMD Instinct MI300X 192GB 256MB HBM3 PCIe Gen5 OAM 750W GPU Accelerator **
+2026-12-18,amd-mi300x-192gb,used,34999.99,USD,private,ebay.com,https://www.ebay.com/itm/188872325132,AMD Instinct MI300X 192GB 256MB HBM3 PCIe Gen5 OAM GPU Accelerator 102G3021300
+2026-12-18,amd-mi250x-128gb,used,7999.99,USD,private,ebay.com,https://www.ebay.com/itm/336896114678,AMD Instinct MI250X 128GB HBM2e OAM HPE P41858-001 ML GPU Graphics Card CDNA2 AI
+2026-12-18,amd-radeon-pro-v710-28gb,used,1349.2,USD,private,ebay.com,https://www.ebay.com/itm/147628837103,AMD Radeon Pro V710 28GB GDDR6 PCIe x16 Accelerator Card GPU Graphic Card AI
+2026-12-18,amd-radeon-pro-v710-28gb,new,1592.68,USD,private,ebay.com,https://www.ebay.com/itm/137033557206,AMD Radeon Pro V710 28 GB GDDR6 PCI Express x16 Accelerator Card GPU-Fast Ship
+2026-12-18,amd-radeon-pro-v710-28gb,new,1592.68,USD,private,ebay.com,https://www.ebay.com/itm/366849772148,AMD Radeon Pro V710 28 GB GDDR6 PCI Express x16 Accelerator Card
+2026-12-18,amd-radeon-pro-w6600-8gb,used,179,USD,private,ebay.com,https://www.ebay.com/itm/138001040159,AMD Radeon Pro W6600 8GB GDDR6 Graphics Card [Grade A]
+2026-12-18,amd-radeon-pro-w6600-8gb,used,199,USD,private,ebay.com,https://www.ebay.com/itm/257893458821,Dell AMD Radeon Pro W6600 8GB GDDR6 PCIe 4.0 x8 GPU K5X8J DP/N XCV9V Grade B
+2026-12-18,amd-radeon-rx-6750-xt-12gb,used,350,USD,private,ebay.com,https://www.ebay.com/itm/117569247657,Local Pickup Only! Gigabyte RX 6750 XT 12GB Gaming OC Desktop Graphics Card
+2026-12-18,amd-radeon-rx-6750-xt-12gb,used,449.99,USD,private,ebay.com,https://www.ebay.com/itm/287803450353,XFX Speedster MERC 319 Radeon RX 6750 XT 12GB - Graphics Card - Excellent
+2026-12-18,amd-radeon-rx-6750-xt-12gb,used,449.99,USD,private,ebay.com,https://www.ebay.com/itm/840224682087,ASRock AMD Radeon RX 6750 XT Challenger Pro OC 12GB GDDR6 Graphics Card
+2026-12-18,huawei-atlas-300i-duo-96gb,new,2988.9,USD,private,ebay.com,https://www.ebay.com/itm/307060540303,1 Pcs 02314SGH IT21PD2G11 New Atlas 300I Duo Inference Card Free shipping
