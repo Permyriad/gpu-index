@@ -10561,7 +10561,9 @@
   "na": [
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "card_memory_gb": 64,
+  "sold_as": "Sold as a 4-GPU board (4x16GB = 64GB); prices are per board"
  },
  {
   "slug": "nvidia-a2-16gb",
