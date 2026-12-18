@@ -12048,12 +12048,12 @@
    "fp64": 0.6,
    "fp32": 40,
    "tf32": 40,
-   "bf16": 40,
-   "fp16": 40,
+   "bf16": 80,
+   "fp16": 80,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": 80
+   "int8": 320
   },
   "tflops_sparse": {},
   "datasheet": "https://techpowerup.com/gpu-specs/geforce-rtx-3090-ti.c3829",
@@ -12072,8 +12072,18 @@
   ],
   "spec_notes": {
    "tflops.fp8": "Ampere 3rd-gen Tensor cores: FP16, BF16, TF32, INT8/4/1 only; no FP8/FP4.",
-   "tflops.fp4": "Ampere 3rd-gen Tensor cores: FP16, BF16, TF32, INT8/4/1 only; no FP8/FP4."
-  }
+   "tflops.fp4": "Ampere 3rd-gen Tensor cores: FP16, BF16, TF32, INT8/4/1 only; no FP8/FP4.",
+   "tflops.tf32": "Dense tensor rate = 1x FP32 (GeForce Ampere ratio, as RTX 3090); previous value was the shader rate",
+   "tflops.fp16": "Dense tensor rate = 2x FP32 (GeForce Ampere ratio, as RTX 3090); previous value was the shader rate",
+   "tflops.bf16": "Dense tensor rate = 2x FP32 (GeForce Ampere ratio, as RTX 3090); previous value was the shader rate",
+   "tflops.int8": "Dense tensor rate = 8x FP32 (GeForce Ampere ratio, as RTX 3090); previous value was the shader rate"
+  },
+  "est": [
+   "tflops.tf32",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4050-laptop-gpu-6gb",
@@ -15634,13 +15644,13 @@
   "tflops": {
    "fp64": 0.1,
    "fp32": 8,
-   "tf32": 8,
-   "bf16": 8,
-   "fp16": 8,
+   "tf32": 16,
+   "bf16": 32,
+   "fp16": 32,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": 16
+   "int8": 64
   },
   "tflops_sparse": {},
   "datasheet": null,
@@ -15653,11 +15663,21 @@
   "spec_notes": {
    "power_connector": "Board power 70 W <= 75 W slot limit; datasheet lists no aux connector",
    "tflops.fp8": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)",
-   "tflops.fp4": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)"
+   "tflops.fp4": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)",
+   "tflops.tf32": "Dense tensor rate = 2x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.fp16": "Dense tensor rate = 4x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.bf16": "Dense tensor rate = 4x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.int8": "Dense tensor rate = 8x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate"
   },
   "na": [
    "tflops.fp8",
    "tflops.fp4"
+  ],
+  "est": [
+   "tflops.tf32",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.int8"
   ]
  },
  {
@@ -15821,13 +15841,13 @@
   "tflops": {
    "fp64": 0.3,
    "fp32": 19,
-   "tf32": 19,
-   "bf16": 19,
-   "fp16": 19,
+   "tf32": 38,
+   "bf16": 76,
+   "fp16": 76,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": 38
+   "int8": 152
   },
   "tflops_sparse": {},
   "datasheet": null,
@@ -15843,8 +15863,18 @@
   ],
   "spec_notes": {
    "tflops.fp8": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)",
-   "tflops.fp4": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)"
-  }
+   "tflops.fp4": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)",
+   "tflops.tf32": "Dense tensor rate = 2x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.fp16": "Dense tensor rate = 4x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.bf16": "Dense tensor rate = 4x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.int8": "Dense tensor rate = 8x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate"
+  },
+  "est": [
+   "tflops.tf32",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-rtx-a4500-20gb",
@@ -15870,13 +15900,13 @@
   "tflops": {
    "fp64": 0.4,
    "fp32": 24,
-   "tf32": 24,
-   "bf16": 24,
-   "fp16": 24,
+   "tf32": 48,
+   "bf16": 96,
+   "fp16": 96,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": 47
+   "int8": 192
   },
   "tflops_sparse": {},
   "datasheet": null,
@@ -15892,8 +15922,18 @@
   ],
   "spec_notes": {
    "tflops.fp8": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)",
-   "tflops.fp4": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)"
-  }
+   "tflops.fp4": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)",
+   "tflops.tf32": "Dense tensor rate = 2x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.fp16": "Dense tensor rate = 4x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.bf16": "Dense tensor rate = 4x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.int8": "Dense tensor rate = 8x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate"
+  },
+  "est": [
+   "tflops.tf32",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-rtx-a5000-24gb",
@@ -15919,13 +15959,13 @@
   "tflops": {
    "fp64": 0.4,
    "fp32": 28,
-   "tf32": 28,
-   "bf16": 28,
-   "fp16": 28,
+   "tf32": 56,
+   "bf16": 112,
+   "fp16": 112,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": 56
+   "int8": 224
   },
   "tflops_sparse": {},
   "datasheet": "https://nvidia.com/en-us/design-visualization/rtx-a5000",
@@ -15941,11 +15981,21 @@
   "spec_notes": {
    "boost_clock_mhz": "Derived: datasheet sparse tensor 222.2 TFLOPS / 2 = 111.1 dense = 64 SMs x 1024 FLOP/clk x boost GHz -> boost ~1695 MHz (SM = cores/128)",
    "tflops.fp8": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)",
-   "tflops.fp4": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)"
+   "tflops.fp4": "Ampere tensor cores support FP16/BF16/TF32/INT8/INT4 only; no FP8/FP4 (introduced Ada/Hopper, FP4 Blackwell)",
+   "tflops.tf32": "Dense tensor rate = 2x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.fp16": "Dense tensor rate = 4x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.bf16": "Dense tensor rate = 4x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate",
+   "tflops.int8": "Dense tensor rate = 8x FP32 (pro Ampere ratio from RTX A6000/A5500/A2000 datasheets); previous value was the shader rate"
   },
   "na": [
    "tflops.fp8",
    "tflops.fp4"
+  ],
+  "est": [
+   "tflops.tf32",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.int8"
   ]
  },
  {
