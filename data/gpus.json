@@ -13711,16 +13711,16 @@
   "launch_year": 2022,
   "memory_gb": 80,
   "memory_type": "HBM3",
-  "bus_width_bits": null,
+  "bus_width_bits": 5120,
   "bandwidth_gbs": 2000,
   "form_factor": "PCIe",
   "tdp_w": 350,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1755,
+  "pcie": "PCIe 5.0 x16",
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": null,
   "tflops": {
    "fp64": 0.8,
@@ -13734,7 +13734,21 @@
    "int8": 1513
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://techpowerup.com/gpu-specs/h800-pcie-80-gb.c4181",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/h800-pcie-80-gb.c4181",
+   "pcie": "https://lenovopress.lenovo.com/lp1814-thinksystem-nvidia-h800-pcie-gen5-gpu",
+   "power_connector": "https://techpowerup.com/gpu-specs/h800-pcie-80-gb.c4181",
+   "tflops.fp4": "https://lenovopress.lenovo.com/lp1814-thinksystem-nvidia-h800-pcie-gen5-gpu"
+  },
+  "spec_notes": {
+   "power_connector": "TechPowerUp lists 1x 16-pin; Lenovo guide confirms 350 W TDP",
+   "tflops.fp4": "Hopper has no FP4 hardware; Lenovo spec table lists FP8 as lowest float precision"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-jetson-agx-orin-64gb",
@@ -14137,11 +14151,11 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA L2",
   "architecture": "Ada Lovelace",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2024,
   "memory_gb": 24,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 192,
   "bandwidth_gbs": 300,
   "form_factor": "PCIe",
   "tdp_w": null,
@@ -14149,22 +14163,39 @@
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 4.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.375,
    "fp32": 24,
    "tf32": 48,
    "bf16": 97,
    "fp16": 97,
-   "fp8": null,
+   "fp8": 193,
    "fp6": null,
    "fp4": null,
    "int8": 193
   },
   "tflops_sparse": {},
-  "datasheet": "https://viperatech.com/product/nvidia-l2-enterprise-24gb"
+  "datasheet": "https://viperatech.com/product/nvidia-l2-enterprise-24gb",
+  "spec_sources": {
+   "bus_width_bits": "https://www.viperatech.com/product/nvidia-l2-pcie/",
+   "pcie": "https://www.viperatech.com/product/nvidia-l2-pcie/",
+   "tflops.fp64": "https://hmc-tech.com/gpus/nvidia-l4",
+   "tflops.fp8": "https://www.viperatech.com/product/nvidia-l2-pcie/",
+   "tflops.fp4": "https://www.nvidia.com/en-eu/data-center/l40s.md"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Derived: 24 GB GDDR6 at 300 GB/s equals L4's 192-bit x 12.5 Gbps config (hmc-tech L4: 192-bit); not directly published",
+   "pcie": "Listed as PCIe Gen4 x16 64 GB/s, 1-slot low profile",
+   "tflops.fp64": "Computed: Ada FP64 is 1:64 of FP32 (hmc-tech L4: 489.6 GFLOPS); 24 TFLOPS FP32 / 64 = 0.375",
+   "tflops.fp8": "Dense FP8 equals INT8 rate on Ada (L40: FP8 362 = INT8 362 per Lenovo L40 guide); ViperaTech lists 193 for INT8 tensor",
+   "tflops.fp4": "Ada Lovelace has no FP4 hardware (FP8 is lowest float format)"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-l20-48gb",
@@ -14172,23 +14203,23 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA L20",
   "architecture": "Ada Lovelace",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2024,
   "memory_gb": 48,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 384,
   "bandwidth_gbs": 864,
   "form_factor": "PCIe",
   "tdp_w": 275,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2520,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 16-pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.93,
    "fp32": 60,
    "tf32": 60,
    "bf16": 120,
@@ -14199,7 +14230,25 @@
    "int8": 239
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "process_nm": "https://hmc-tech.com/gpus/nvidia-l4",
+   "bus_width_bits": "https://techpowerup.com/gpu-specs/l20.c4206",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/l20.c4206",
+   "pcie": "https://techpowerup.com/gpu-specs/l20.c4206",
+   "power_connector": "https://techpowerup.com/gpu-specs/l20.c4206",
+   "tflops.fp64": "https://technical.city/en/gpu/L20",
+   "tflops.fp4": "https://www.nvidia.com/en-eu/data-center/l40s.md"
+  },
+  "spec_notes": {
+   "process_nm": "Ada is TSMC 4N (custom 4nm class); TechPowerUp/technical.city list it as '5 nm'",
+   "power_connector": "275 W card; technical.city agrees (https://technical.city/en/gpu/L20)",
+   "tflops.fp64": "Computed: Ada AD102 FP64 is 1:64 of FP32; 60 TFLOPS / 64 = 0.94 (rounded 0.93 using 59.35 TFLOPS listed there)",
+   "tflops.fp4": "Ada Lovelace has no FP4 hardware"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-l4-24gb",
@@ -14218,8 +14267,8 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 2040,
+  "pcie": "PCIe 4.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -14243,8 +14292,21 @@
   "datasheet": "https://nvidia.com/en-us/data-center/l4",
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://hmc-tech.com/gpus/nvidia-l4",
+   "pcie": "https://www.nvidia.com/en-us/data-center/l4/",
+   "power_connector": "https://www.nvidia.com/en-us/data-center/l4/",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/l4/"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "Matches Wikipedia Nvidia Tesla table (2040 MHz)",
+   "power_connector": "72 W max TDP, 1-slot low-profile card powered from PCIe slot; NVIDIA lists no aux connector (hmc-tech's '1x 16-pin' looks erroneous)",
+   "tflops.fp4": "Ada has no FP4 hardware; NVIDIA L4 table lists FP8 as lowest"
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-l40-48gb",
@@ -14263,9 +14325,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2490,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 16-pin",
   "cooling": null,
   "tflops": {
    "fp64": 1.41,
@@ -14290,8 +14352,19 @@
   "datasheet": null,
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/l40.c3959",
+   "pcie": "https://lenovopress.lenovo.com/lp1718-nvidia-l40-48gb-pcie-gen4-passive-gpu",
+   "power_connector": "https://techpowerup.com/gpu-specs/l40.c3959",
+   "tflops.fp4": "https://lenovopress.lenovo.com/lp1718-nvidia-l40-48gb-pcie-gen4-passive-gpu"
+  },
+  "spec_notes": {
+   "power_connector": "Lenovo guide also lists 16-pin (2x6+4) aux cables",
+   "tflops.fp4": "Ada has no FP4 hardware"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-l40s-48gb",
@@ -14310,9 +14383,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2520,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 16-pin",
   "cooling": null,
   "tflops": {
    "fp64": 1.4,
@@ -14337,8 +14410,19 @@
   "datasheet": "https://nvidia.com/en-us/data-center/l40s",
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://www.pny.com/File%20Library/Company/Support/product-briefs/data-center-gpus/NVIDIA-L40S-Product-Brief.pdf",
+   "pcie": "https://www.pny.com/File%20Library/Company/Support/product-briefs/data-center-gpus/NVIDIA-L40S-Product-Brief.pdf",
+   "power_connector": "https://www.pny.com/File%20Library/Company/Support/product-briefs/data-center-gpus/NVIDIA-L40S-Product-Brief.pdf",
+   "tflops.fp4": "https://www.nvidia.com/en-eu/data-center/l40s.md"
+  },
+  "spec_notes": {
+   "power_connector": "One PCIe 16-pin aux connector, 350 W",
+   "tflops.fp4": "Ada has no FP4 hardware"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-p100-pcie-16gb",
@@ -14346,7 +14430,7 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA P100",
   "architecture": "Pascal",
-  "process_nm": null,
+  "process_nm": 16,
   "launch_year": 2016,
   "memory_gb": 16,
   "memory_type": "HBM2",
@@ -14357,9 +14441,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1328,
+  "pcie": "PCIe 3.0 x16",
+  "power_connector": "1x 8-pin CPU (EPS12V)",
   "cooling": null,
   "tflops": {
    "fp64": 4.7,
@@ -14373,7 +14457,34 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "process_nm": "https://techpowerup.com/gpu-specs/tesla-p100-pcie-16-gb.c2888",
+   "boost_clock_mhz": "https://images.nvidia.com/content/tesla/pdf/NV-tesla-p100-pcie-PB-08248-001-v01.pdf",
+   "pcie": "https://images.nvidia.com/content/tesla/pdf/NV-tesla-p100-pcie-PB-08248-001-v01.pdf",
+   "power_connector": "https://images.nvidia.com/content/tesla/pdf/NV-tesla-p100-pcie-PB-08248-001-v01.pdf",
+   "tflops.tf32": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.bf16": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.int8": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "TechPowerUp lists 1329",
+   "power_connector": "NVIDIA ships CPU 8-pin; adapters to 2x PCIe 8-pin possible",
+   "tflops.tf32": "Pascal has no tensor cores / this format",
+   "tflops.bf16": "Pascal has no tensor cores / this format",
+   "tflops.fp8": "Pascal has no tensor cores / this format",
+   "tflops.fp4": "Pascal has no tensor cores / this format",
+   "tflops.int8": "GP100 has no DP4A/INT8 path (Wikipedia Pascal comparison table lists INT8 N/A for P100)"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-p100-sxm2-16gb",
@@ -14392,9 +14503,9 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1480,
+  "pcie": "SXM2 (NVLink 1.0)",
+  "power_connector": "Board power via SXM2 socket",
   "cooling": null,
   "tflops": {
    "fp64": 5.3,
@@ -14410,8 +14521,36 @@
   "tflops_sparse": {},
   "datasheet": null,
   "spec_sources": {
-   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/Tesla-P100-SXM2",
+   "pcie": "https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-p100/pdf/nvidia-tesla-p100-datasheet.pdf",
+   "power_connector": "https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-p100/pdf/nvidia-tesla-p100-datasheet.pdf",
+   "tflops.tf32": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.bf16": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.int8": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "Matches Wikipedia Nvidia Tesla table (1480 MHz)",
+   "pcie": "NVIDIA datasheet lists NVLink; first-generation NVLink on Pascal",
+   "power_connector": "300 W max via mezzanine socket",
+   "tflops.tf32": "Pascal has no tensor cores / this format",
+   "tflops.bf16": "Pascal has no tensor cores / this format",
+   "tflops.fp8": "Pascal has no tensor cores / this format",
+   "tflops.fp4": "Pascal has no tensor cores / this format",
+   "tflops.int8": "GP100 has no DP4A/INT8 path"
+  },
+  "est": [
+   "pcie"
+  ],
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-quadro-p1000-4gb",
@@ -16618,15 +16757,15 @@
   "launch_year": 2026,
   "memory_gb": 128,
   "memory_type": "GDDR7",
-  "bus_width_bits": null,
-  "bandwidth_gbs": null,
-  "form_factor": null,
-  "tdp_w": null,
+  "bus_width_bits": 512,
+  "bandwidth_gbs": 2000,
+  "form_factor": "Module",
+  "tdp_w": 800,
   "segment": "datacenter",
   "availability": "Announced",
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 6.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -16637,18 +16776,44 @@
    "fp16": null,
    "fp8": null,
    "fp6": null,
-   "fp4": null,
+   "fp4": 20000,
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference"
+  "datasheet": "https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference",
+  "est": [
+   "bus_width_bits",
+   "bandwidth_gbs",
+   "tdp_w"
+  ],
+  "spec_sources": {
+   "bus_width_bits": "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack",
+   "bandwidth_gbs": "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack",
+   "form_factor": "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack",
+   "tdp_w": "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack",
+   "pcie": "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack",
+   "power_connector": "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack",
+   "tflops.fp4": "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack"
+  },
+  "spec_notes": {
+   "bus_width_bits": "SemiAnalysis estimate (512-bit GDDR7); NVIDIA has not published",
+   "bandwidth_gbs": "SemiAnalysis estimate 2 TB/s from 32 Gbps GDDR7; not an NVIDIA figure",
+   "form_factor": "Monolithic BGA die on a daughter card in the VR NVL144 CPX compute tray, shared liquid cold plate",
+   "tdp_w": "SemiAnalysis estimate: ~800 W chip, ~880 W with GDDR7; NVIDIA has not published",
+   "pcie": "Per SemiAnalysis: PCIe Gen6, 16 lanes; no NVLink SerDes",
+   "power_connector": "Tray-mounted liquid-cooled module on daughter card; no discrete connector",
+   "tflops.fp4": "SemiAnalysis: 20 PFLOPS dense FP4 (30 PFLOPS sparse). NVIDIA headline is 30 PFLOPS NVFP4: https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-in"
+  },
+  "na": [
+   "power_connector"
+  ]
  },
  {
   "slug": "nvidia-rubin-hpc",
   "name": "NVIDIA Rubin HPC",
   "vendor": "NVIDIA",
   "family": "NVIDIA Rubin HPC",
-  "architecture": null,
+  "architecture": "Rubin",
   "process_nm": null,
   "launch_year": 2026,
   "memory_gb": null,
@@ -16661,7 +16826,7 @@
   "availability": "Announced",
   "sparsity": null,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "NVLink 7",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -16676,7 +16841,15 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://blogs.nvidia.com/blog/rubin-hpc"
+  "datasheet": "https://blogs.nvidia.com/blog/rubin-hpc",
+  "spec_sources": {
+   "architecture": "https://www.servethehome.com/nvidia-announces-rubin-hpc-science-focused-server-gpu-to-arrive-in-2028/",
+   "pcie": "https://www.servethehome.com/nvidia-announces-rubin-hpc-science-focused-server-gpu-to-arrive-in-2028/"
+  },
+  "spec_notes": {
+   "architecture": "HPC-optimized Rubin variant; note ServeTheHome and The Register say it ships in 2028 (DB has launch_year 2026)",
+   "pcie": "ServeTheHome lists NVLink 7 interconnect; unconfirmed by NVIDIA"
+  }
  },
  {
   "slug": "nvidia-rubin-sxm",
@@ -16684,20 +16857,20 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Rubin SXM",
   "architecture": "Rubin",
-  "process_nm": null,
+  "process_nm": 3,
   "launch_year": 2026,
   "memory_gb": 288,
   "memory_type": "HBM4",
-  "bus_width_bits": null,
+  "bus_width_bits": 16384,
   "bandwidth_gbs": 22000,
   "form_factor": "SXM",
-  "tdp_w": null,
+  "tdp_w": 1800,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "NVLink 6",
+  "power_connector": "Board power via compute-tray module",
   "cooling": null,
   "tflops": {
    "fp64": 33,
@@ -16708,11 +16881,27 @@
    "fp16": 4000,
    "fp8": 17500,
    "fp6": 17500,
-   "fp4": null,
+   "fp4": 35000,
    "int8": 250
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/data-center/vera-rubin-nvl72"
+  "datasheet": "https://nvidia.com/en-us/data-center/vera-rubin-nvl72",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Rubin_(microarchitecture)",
+   "bus_width_bits": "https://servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives",
+   "tdp_w": "https://tomshardware.com/pc-components/gpus/nvidias-vera-rubin-platform-in-depth-inside-nvidias-most-complex-ai-and-hpc-platform-to-date",
+   "pcie": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72",
+   "power_connector": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72"
+  },
+  "spec_notes": {
+   "process_nm": "TSMC 3nm-class (3NP/N3P)",
+   "bus_width_bits": "8 HBM4 stacks x 2048-bit",
+   "tdp_w": "About 1.8 kW per GPU per Tom's Hardware guidance; reports of increase to 2300 W exist, not NVIDIA-confirmed",
+   "pcie": "NVLink 6 at 3 TB/s per GPU (NVL72 page); NVIDIA blog lists PCIe Gen6 host link",
+   "power_connector": "Rack-scale liquid-cooled tray module, no discrete connector",
+   "tflops.fp4": "NVFP4 training dense 35 PFLOPS per GPU; inference figure 50 PFLOPS uses NVIDIA's adaptive-compression convention"
+  }
  },
  {
   "slug": "nvidia-t1000-4gb",
@@ -17251,16 +17440,16 @@
   "launch_year": 2014,
   "memory_gb": 24,
   "memory_type": "GDDR5",
-  "bus_width_bits": null,
+  "bus_width_bits": 384,
   "bandwidth_gbs": 480,
   "form_factor": "PCIe",
   "tdp_w": 300,
   "segment": "datacenter",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 875,
+  "pcie": "PCIe 3.0 x16",
+  "power_connector": "1x 8-pin CPU (EPS12V)",
   "cooling": null,
   "tflops": {
    "fp64": 1.9,
@@ -17274,7 +17463,38 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-K80-BoardSpec-07317-001-v05.pdf",
+   "boost_clock_mhz": "https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-K80-BoardSpec-07317-001-v05.pdf",
+   "pcie": "https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-K80-BoardSpec-07317-001-v05.pdf",
+   "power_connector": "https://nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-K80-BoardSpec-07317-001-v05.pdf",
+   "tflops.tf32": "https://www.nvidia.com/en-gb/data-center/tesla-k80",
+   "tflops.bf16": "https://www.nvidia.com/en-gb/data-center/tesla-k80",
+   "tflops.fp8": "https://www.nvidia.com/en-gb/data-center/tesla-k80",
+   "tflops.fp4": "https://www.nvidia.com/en-gb/data-center/tesla-k80",
+   "tflops.int8": "https://www.nvidia.com/en-gb/data-center/tesla-k80",
+   "tflops.fp16": "https://www.nvidia.com/en-gb/data-center/tesla-k80"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Per GPU; K80 carries two GK210 GPUs with 384-bit each (768 aggregate)",
+   "boost_clock_mhz": "Boost range 562-875 MHz, base 560",
+   "power_connector": "Dongle to 2x PCIe 8-pin supplied",
+   "tflops.tf32": "Kepler (compute 3.7) has no tensor cores or this format; NVIDIA lists only SP/DP",
+   "tflops.bf16": "Kepler (compute 3.7) has no tensor cores or this format; NVIDIA lists only SP/DP",
+   "tflops.fp8": "Kepler (compute 3.7) has no tensor cores or this format; NVIDIA lists only SP/DP",
+   "tflops.fp4": "Kepler (compute 3.7) has no tensor cores or this format; NVIDIA lists only SP/DP",
+   "tflops.int8": "Kepler (compute 3.7) has no tensor cores or this format; NVIDIA lists only SP/DP",
+   "tflops.fp16": "Kepler has no native FP16 arithmetic; NVIDIA lists only SP/DP (Wikipedia Kepler and sysrqmts also list no FP16)"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4",
+   "tflops.int8",
+   "tflops.fp16"
+  ]
  },
  {
   "slug": "nvidia-tesla-p4-8gb",
@@ -17293,16 +17513,16 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 1114,
+  "pcie": "PCIe 3.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.178,
    "fp32": 5.5,
    "tf32": null,
    "bf16": null,
-   "fp16": null,
+   "fp16": 0.089,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -17311,8 +17531,34 @@
   "tflops_sparse": {},
   "datasheet": null,
   "spec_sources": {
-   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://sysrqmts.com/gpus/nvidia/tesla/p4",
+   "pcie": "https://sysrqmts.com/gpus/nvidia/tesla/p4",
+   "power_connector": "https://techpowerup.com/gpudb/2879/tesla-p4",
+   "tflops.fp64": "https://sysrqmts.com/gpus/nvidia/tesla/p4",
+   "tflops.fp16": "https://sysrqmts.com/gpus/nvidia/tesla/p4",
+   "tflops.tf32": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.bf16": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "TechPowerUp also 1114; Wikipedia lists 1063",
+   "power_connector": "Low-profile 75 W card powered from PCIe slot, no aux connector",
+   "tflops.fp64": "178.2 GFLOPS at 1:32 of FP32 (Pascal GP104: 1/32 per Wikipedia Pascal)",
+   "tflops.fp16": "89.12 GFLOPS at 1:64 (Wikipedia Pascal: 1/64 on GP104)",
+   "tflops.tf32": "Pascal has no tensor cores / this format",
+   "tflops.bf16": "Pascal has no tensor cores / this format",
+   "tflops.fp8": "Pascal has no tensor cores / this format",
+   "tflops.fp4": "Pascal has no tensor cores / this format"
+  },
+  "na": [
+   "power_connector",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-tesla-p40-24gb",
@@ -17331,16 +17577,16 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1531,
+  "pcie": "PCIe 3.0 x16",
+  "power_connector": "1x 8-pin CPU (EPS12V)",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.367,
    "fp32": 12,
    "tf32": null,
    "bf16": null,
-   "fp16": null,
+   "fp16": 0.184,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -17349,8 +17595,33 @@
   "tflops_sparse": {},
   "datasheet": null,
   "spec_sources": {
-   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://images.nvidia.com/content/pdf/tesla/Tesla-P40-Product-Brief.pdf",
+   "pcie": "https://images.nvidia.com/content/pdf/tesla/Tesla-P40-Product-Brief.pdf",
+   "power_connector": "https://images.nvidia.com/content/pdf/tesla/Tesla-P40-Product-Brief.pdf",
+   "tflops.fp64": "https://sysrqmts.com/gpus/nvidia/tesla/p40",
+   "tflops.fp16": "https://sysrqmts.com/gpus/nvidia/tesla/p40",
+   "tflops.tf32": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.bf16": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "Base 1303",
+   "power_connector": "NVIDIA ships CPU 8-pin; sysrqmts lists 6+8-pin (adapter variants)",
+   "tflops.fp64": "367.4 GFLOPS at 1:32 of FP32",
+   "tflops.fp16": "183.7 GFLOPS at 1:64 of FP32",
+   "tflops.tf32": "Pascal has no tensor cores / this format",
+   "tflops.bf16": "Pascal has no tensor cores / this format",
+   "tflops.fp8": "Pascal has no tensor cores / this format",
+   "tflops.fp4": "Pascal has no tensor cores / this format"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-titan-rtx-24gb",
@@ -17540,9 +17811,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1380,
+  "pcie": "PCIe 3.0 x16",
+  "power_connector": "1x 8-pin CPU (EPS12V)",
   "cooling": null,
   "tflops": {
    "fp64": 7,
@@ -17553,13 +17824,35 @@
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 56
   },
   "tflops_sparse": {},
   "datasheet": null,
   "spec_sources": {
-   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/Tesla-V100-PCIe-16-GB",
+   "pcie": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "power_connector": "https://bargainhardware.co.uk/media/quick-specs/gpu/Nvidia-Tesla-V100-Specifications.pdf",
+   "tflops.tf32": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.bf16": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp8": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp4": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.int8": "https://forums.developer.nvidia.com/t/titan-v-white-paper-and-int8-tops/72776"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA PCIe brief: one CPU 8-pin; TechPowerUp lists 2x 8-pin",
+   "tflops.tf32": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.bf16": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp8": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp4": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.int8": "Derived: INT8 via DP4A on CUDA cores = 4x FP32 (14 TFLOPS); matches AnandTech Titan V 55.2 TOPS = 4x13.8. No NVIDIA-published V100 INT8 TOPS; Volta tensor cores have no INT8"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-v100-pcie-32gb",
@@ -17578,9 +17871,9 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1380,
+  "pcie": "PCIe 3.0 x16",
+  "power_connector": "1x 8-pin CPU (EPS12V)",
   "cooling": null,
   "tflops": {
    "fp64": 7,
@@ -17591,13 +17884,35 @@
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 56
   },
   "tflops_sparse": {},
   "datasheet": null,
   "spec_sources": {
-   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/Tesla-V100-PCIe-32-GB",
+   "pcie": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "power_connector": "https://bargainhardware.co.uk/media/quick-specs/gpu/Nvidia-Tesla-V100-Specifications.pdf",
+   "tflops.tf32": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.bf16": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp8": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp4": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.int8": "https://forums.developer.nvidia.com/t/titan-v-white-paper-and-int8-tops/72776"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA PCIe brief: one CPU 8-pin; technical.city lists 2x 8-pin",
+   "tflops.tf32": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.bf16": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp8": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp4": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.int8": "Derived: INT8 via DP4A on CUDA cores = 4x FP32 (14 TFLOPS); matches AnandTech Titan V 55.2 TOPS = 4x13.8. No NVIDIA-published V100 INT8 TOPS; Volta tensor cores have no INT8"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-v100-sxm2-16gb",
@@ -17616,9 +17931,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1530,
+  "pcie": "SXM2 (NVLink 2.0)",
+  "power_connector": "Board power via SXM2 socket",
   "cooling": null,
   "tflops": {
    "fp64": 7.8,
@@ -17629,13 +17944,35 @@
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 62.8
   },
   "tflops_sparse": {},
   "datasheet": null,
   "spec_sources": {
-   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/Tesla-V100-SXM2-32-GB",
+   "pcie": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "power_connector": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.tf32": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.bf16": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp8": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp4": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.int8": "https://forums.developer.nvidia.com/t/titan-v-white-paper-and-int8-tops/72776"
+  },
+  "spec_notes": {
+   "power_connector": "300 W max via mezzanine socket (NVIDIA datasheet)",
+   "tflops.tf32": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.bf16": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp8": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp4": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.int8": "Derived: INT8 via DP4A on CUDA cores = 4x FP32 (15.7 TFLOPS); matches AnandTech Titan V 55.2 TOPS = 4x13.8. No NVIDIA-published V100 INT8 TOPS; Volta tensor cores have no INT8"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-v100-sxm2-32gb",
@@ -17654,9 +17991,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1530,
+  "pcie": "SXM2 (NVLink 2.0)",
+  "power_connector": "Board power via SXM2 socket",
   "cooling": null,
   "tflops": {
    "fp64": 7.8,
@@ -17667,13 +18004,35 @@
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 62.8
   },
   "tflops_sparse": {},
   "datasheet": null,
   "spec_sources": {
-   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/Tesla-V100-SXM2-32-GB",
+   "pcie": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "power_connector": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.tf32": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.bf16": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp8": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp4": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.int8": "https://forums.developer.nvidia.com/t/titan-v-white-paper-and-int8-tops/72776"
+  },
+  "spec_notes": {
+   "power_connector": "300 W max via mezzanine socket (NVIDIA datasheet)",
+   "tflops.tf32": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.bf16": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp8": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp4": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.int8": "Derived: INT8 via DP4A on CUDA cores = 4x FP32 (15.7 TFLOPS); matches AnandTech Titan V 55.2 TOPS = 4x13.8. No NVIDIA-published V100 INT8 TOPS; Volta tensor cores have no INT8"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-v100s-pcie-32gb",
@@ -17685,16 +18044,16 @@
   "launch_year": 2020,
   "memory_gb": 32,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 1134,
   "form_factor": "PCIe",
   "tdp_w": 250,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1597,
+  "pcie": "PCIe 3.0 x16",
+  "power_connector": "1x 8-pin CPU (EPS12V)",
   "cooling": null,
   "tflops": {
    "fp64": 8.2,
@@ -17705,10 +18064,39 @@
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 65.6
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "boost_clock_mhz": "https://technical.city/en/video/Tesla-V100S-PCIe-32-GB",
+   "pcie": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "power_connector": "https://bargainhardware.co.uk/media/quick-specs/gpu/Nvidia-Tesla-V100-Specifications.pdf",
+   "tflops.tf32": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.bf16": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp8": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp4": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.int8": "https://forums.developer.nvidia.com/t/titan-v-white-paper-and-int8-tops/72776",
+   "bus_width_bits": "https://sysrqmts.com/gpus/nvidia/tesla/v100s-pcie-32-gb"
+  },
+  "est": [
+   "power_connector"
+  ],
+  "spec_notes": {
+   "power_connector": "Assumed same board design as V100 PCIe (NVIDIA brief: CPU 8-pin); technical.city/sysrqmts list 2x 8-pin",
+   "tflops.tf32": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.bf16": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp8": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.fp4": "Volta tensor cores support FP16 only; no TF32/BF16/FP8/FP4",
+   "tflops.int8": "Derived: INT8 via DP4A on CUDA cores = 4x FP32 (16.4 TFLOPS); matches AnandTech Titan V 55.2 TOPS = 4x13.8. No NVIDIA-published V100 INT8 TOPS; Volta tensor cores have no INT8",
+   "bus_width_bits": "HBM2, 1134 GB/s"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-vera-rubin-superchip",
@@ -17716,11 +18104,11 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Vera Rubin Superchip",
   "architecture": "Rubin",
-  "process_nm": null,
+  "process_nm": 3,
   "launch_year": 2026,
   "memory_gb": 576,
   "memory_type": "HBM4",
-  "bus_width_bits": null,
+  "bus_width_bits": 32768,
   "bandwidth_gbs": 44000,
   "form_factor": "Superchip",
   "tdp_w": null,
@@ -17728,8 +18116,8 @@
   "availability": "Available",
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "NVLink 6 / NVLink-C2C",
+  "power_connector": "Board power via compute-tray module",
   "cooling": null,
   "tflops": {
    "fp64": 67,
@@ -17740,11 +18128,25 @@
    "fp16": 8000,
    "fp8": 35000,
    "fp6": 35000,
-   "fp4": null,
+   "fp4": 70000,
    "int8": 500
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/data-center/vera-rubin-nvl72"
+  "datasheet": "https://nvidia.com/en-us/data-center/vera-rubin-nvl72",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Rubin_(microarchitecture)",
+   "bus_width_bits": "https://servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives",
+   "pcie": "https://developer.nvidia.com/blog/inside-the-NVIDIA-rubin-platform-six-new-chips-one-ai-supercomputer",
+   "power_connector": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72"
+  },
+  "spec_notes": {
+   "process_nm": "TSMC 3nm-class (3NP)",
+   "bus_width_bits": "2 Rubin GPUs x 8 HBM4 stacks x 2048-bit (aggregate)",
+   "pcie": "2 Rubin GPUs + Vera CPU linked via NVLink-C2C; NVLink 6 scale-up",
+   "power_connector": "Rack-scale liquid-cooled tray, no discrete connector",
+   "tflops.fp4": "2 GPUs x 35 PFLOPS NVFP4 training dense (NVIDIA headline 100 PFLOPS NVFP4 inference per superchip)"
+  }
  },
  {
   "slug": "openai-jalapeno",
@@ -18681,8 +19083,8 @@
   "form_factor": "PCIe",
   "availability": "Used only",
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1410,
+  "power_connector": "2x 8-pin",
   "cooling": "Passive",
   "tflops_sparse": {},
   "datasheet": null,
@@ -18717,8 +19119,24 @@
    "bandwidth_gbs": "https://www.lttlabs.com/articles/2026/09/12/cmp-170hx-cmpunlocker",
    "tflops": "https://forums.developer.nvidia.com/t/cheaper-way-to-go-1t-vram-170hx-4-sparks/378348",
    "pcie": "https://forums.developer.nvidia.com/t/cheaper-way-to-go-1t-vram-170hx-4-sparks/378348",
-   "mod.caveats": "https://wccftech.com/nvidia-cmp-170hx-8-10-gb-prices-explode-over-1000-usd-as-tool-unlocks-hidden-64-80gb-vram/"
-  }
+   "mod.caveats": "https://wccftech.com/nvidia-cmp-170hx-8-10-gb-prices-explode-over-1000-usd-as-tool-unlocks-hidden-64-80gb-vram/",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/cmp-170hx.c3830",
+   "power_connector": "https://techpowerup.com/gpu-specs/cmp-170hx.c3830",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)"
+  },
+  "est": [
+   "power_connector"
+  ],
+  "spec_notes": {
+   "power_connector": "Listed on the 8 GB page; the 10 GB variant page does not state it, same board assumed",
+   "tflops.fp8": "GA100 (Ampere) has no FP8 support",
+   "tflops.fp4": "GA100 (Ampere) has no FP4 support"
+  },
+  "na": [
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "vendor": "NVIDIA",
@@ -18726,8 +19144,8 @@
   "form_factor": "PCIe",
   "availability": "Used only",
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1410,
+  "power_connector": "2x 8-pin",
   "cooling": "Passive",
   "tflops_sparse": {},
   "datasheet": null,
@@ -18762,8 +19180,24 @@
    "bandwidth_gbs": "https://www.lttlabs.com/articles/2026/09/12/cmp-170hx-cmpunlocker",
    "tflops": "https://forums.developer.nvidia.com/t/cheaper-way-to-go-1t-vram-170hx-4-sparks/378348",
    "pcie": "https://forums.developer.nvidia.com/t/cheaper-way-to-go-1t-vram-170hx-4-sparks/378348",
-   "mod.caveats": "https://wccftech.com/nvidia-cmp-170hx-8-10-gb-prices-explode-over-1000-usd-as-tool-unlocks-hidden-64-80gb-vram/"
-  }
+   "mod.caveats": "https://wccftech.com/nvidia-cmp-170hx-8-10-gb-prices-explode-over-1000-usd-as-tool-unlocks-hidden-64-80gb-vram/",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/cmp-170hx-10-gb.c3957",
+   "power_connector": "https://techpowerup.com/gpu-specs/cmp-170hx.c3830",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)"
+  },
+  "est": [
+   "power_connector"
+  ],
+  "spec_notes": {
+   "power_connector": "Listed on the 8 GB page; the 10 GB variant page does not state it, same board assumed",
+   "tflops.fp8": "GA100 (Ampere) has no FP8 support",
+   "tflops.fp4": "GA100 (Ampere) has no FP4 support"
+  },
+  "na": [
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "vendor": "NVIDIA",
@@ -18771,8 +19205,8 @@
   "form_factor": "PCIe",
   "availability": "Used only",
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1147,
+  "power_connector": "1x 6-pin + 1x 8-pin",
   "cooling": "Passive",
   "tflops_sparse": {},
   "datasheet": null,
@@ -18789,7 +19223,10 @@
   "tdp_w": 250,
   "pcie": "PCIe 1.1 x1",
   "tflops": {
-   "fp16": 24
+   "fp16": 24,
+   "fp64": 5.873,
+   "fp32": 11.75,
+   "int8": 47
   },
   "mod": {
    "method": "none available (runs on Tesla V100 driver; custom HFMA2 kernels bypass the throttled tensor path)",
@@ -18800,8 +19237,33 @@
   "spec_sources": {
    "tflops.fp16": "https://dev.to/haru-neo/i-wrote-a-custom-cuda-inference-engine-to-run-qwen35-27b-on-130-mining-cards-732",
    "pcie": "https://techpowerup.com/forums/threads/nvidia-cmp-100-210-or-100hx-gv100-gpu.321074/unread",
-   "memory_gb": "https://techpowerup.com/forums/threads/nvidia-cmp-100-210-or-100hx-gv100-gpu.321074/unread"
-  }
+   "memory_gb": "https://techpowerup.com/forums/threads/nvidia-cmp-100-210-or-100hx-gv100-gpu.321074/unread",
+   "boost_clock_mhz": "https://fpsbench.com/gpu/nvidia-cmp-100hx-210",
+   "power_connector": "https://fpsbench.com/gpu/nvidia-cmp-100hx-210",
+   "tflops.fp64": "https://fpsbench.com/gpu/nvidia-cmp-100hx-210",
+   "tflops.fp32": "https://fpsbench.com/gpu/nvidia-cmp-100hx-210",
+   "tflops.tf32": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.bf16": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp8": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.fp4": "https://images.nvidia.com/content/technologies/volta/pdf/tesla-volta-v100-datasheet.pdf",
+   "tflops.int8": "https://forums.developer.nvidia.com/t/titan-v-white-paper-and-int8-tops/72776"
+  },
+  "spec_notes": {
+   "power_connector": "technical.city agrees",
+   "tflops.fp64": "1:2 of FP32 (GV100 based)",
+   "tflops.fp32": "5120 shaders x 2 x 1.147 GHz",
+   "tflops.tf32": "Volta (GV100) has no TF32/BF16/FP8/FP4",
+   "tflops.bf16": "Volta (GV100) has no TF32/BF16/FP8/FP4",
+   "tflops.fp8": "Volta (GV100) has no TF32/BF16/FP8/FP4",
+   "tflops.fp4": "Volta (GV100) has no TF32/BF16/FP8/FP4",
+   "tflops.int8": "Derived: DP4A INT8 = 4x FP32 (11.75 TFLOPS); not published; tensor cores appear disabled (listed FP16 24 equals vector rate)"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "vendor": "NVIDIA",
@@ -18809,8 +19271,8 @@
   "form_factor": "PCIe",
   "availability": "Used only",
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1710,
+  "power_connector": "2x 8-pin",
   "cooling": "Passive",
   "tflops_sparse": {},
   "datasheet": null,
@@ -18823,10 +19285,14 @@
   "memory_gb": 10,
   "memory_type": "GDDR6X",
   "bus_width_bits": 320,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 760,
   "tdp_w": 250,
   "pcie": "PCIe x4",
-  "tflops": {},
+  "tflops": {
+   "fp64": 0.342,
+   "fp32": 21.89,
+   "fp16": 21.89
+  },
   "mod": {
    "method": "patched NVIDIA driver (dartraiden/NVIDIA-patcher) enables CUDA",
    "stock_state": "GA102, headless, PCIe link fused narrow",
@@ -18835,8 +19301,28 @@
   },
   "spec_sources": {
    "pcie": "https://habr.com/en/articles/948396",
-   "memory_gb": "https://www.tomshardware.com/news/nvidia-repurposes-turing-silicon-cmp-crypto-mining-gpus"
-  }
+   "memory_gb": "https://www.tomshardware.com/news/nvidia-repurposes-turing-silicon-cmp-crypto-mining-gpus",
+   "bandwidth_gbs": "https://techpowerup.com/gpu-specs/cmp-90hx.c3783",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/cmp-90hx.c3783",
+   "power_connector": "https://techpowerup.com/gpu-specs/cmp-90hx.c3783",
+   "tflops.fp64": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-90hx",
+   "tflops.fp32": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-90hx",
+   "tflops.fp16": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-90hx",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)"
+  },
+  "spec_notes": {
+   "bandwidth_gbs": "Computed: 320-bit x 19 Gbps / 8 = 760 GB/s (sysrqmts: 760.3)",
+   "tflops.fp64": "342.0 GFLOPS at 1:64",
+   "tflops.fp32": "6400 shaders x 2 x 1.71 GHz",
+   "tflops.fp16": "1:1 of FP32 (vector); tensor-core rate not published",
+   "tflops.fp8": "Ampere has no FP8/FP4",
+   "tflops.fp4": "Ampere has no FP8/FP4"
+  },
+  "na": [
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "vendor": "NVIDIA",
@@ -18844,8 +19330,8 @@
   "form_factor": "PCIe",
   "availability": "Used only",
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1545,
+  "power_connector": "2x 8-pin",
   "cooling": "Passive",
   "tflops_sparse": {},
   "datasheet": null,
@@ -18858,10 +19344,14 @@
   "memory_gb": 10,
   "memory_type": "GDDR6",
   "bus_width_bits": 320,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 560,
   "tdp_w": 250,
   "pcie": "PCIe x8",
-  "tflops": {},
+  "tflops": {
+   "fp64": 0.346,
+   "fp32": 11.07,
+   "fp16": 22.15
+  },
   "mod": {
    "method": "patched NVIDIA driver enables CUDA/Vulkan",
    "stock_state": "TU102 (2080 Ti die), headless",
@@ -18870,8 +19360,34 @@
   },
   "spec_sources": {
    "pcie": "https://habr.com/en/articles/948396",
-   "memory_gb": "https://www.tomshardware.com/news/nvidia-repurposes-turing-silicon-cmp-crypto-mining-gpus"
-  }
+   "memory_gb": "https://www.tomshardware.com/news/nvidia-repurposes-turing-silicon-cmp-crypto-mining-gpus",
+   "bandwidth_gbs": "https://technical.city/en/gpu/CMP-50HX",
+   "boost_clock_mhz": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-50hx",
+   "power_connector": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-50hx",
+   "tflops.fp64": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-50hx",
+   "tflops.fp32": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-50hx",
+   "tflops.fp16": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-50hx",
+   "tflops.tf32": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
+   "tflops.bf16": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)"
+  },
+  "spec_notes": {
+   "bandwidth_gbs": "320-bit; sysrqmts agrees",
+   "tflops.fp64": "346.1 GFLOPS at 1:32",
+   "tflops.fp32": "3584 shaders x 2 x 1.545 GHz",
+   "tflops.fp16": "2:1 of FP32 (vector); tensor rate not published",
+   "tflops.tf32": "Turing has no TF32/BF16/FP8/FP4",
+   "tflops.bf16": "Turing has no TF32/BF16/FP8/FP4",
+   "tflops.fp8": "Turing has no TF32/BF16/FP8/FP4",
+   "tflops.fp4": "Turing has no TF32/BF16/FP8/FP4"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "vendor": "NVIDIA",
@@ -18879,8 +19395,8 @@
   "form_factor": "PCIe",
   "availability": "Used only",
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1650,
+  "power_connector": "1x 8-pin",
   "cooling": "Passive",
   "tflops_sparse": {},
   "datasheet": null,
@@ -18893,10 +19409,14 @@
   "memory_gb": 8,
   "memory_type": "GDDR6",
   "bus_width_bits": 256,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 448,
   "tdp_w": 185,
   "pcie": "PCIe x8",
-  "tflops": {},
+  "tflops": {
+   "fp64": 0.238,
+   "fp32": 7.603,
+   "fp16": 15.21
+  },
   "mod": {
    "method": "patched NVIDIA driver enables CUDA/Vulkan",
    "stock_state": "TU106 (RTX 2070 class), headless",
@@ -18905,7 +19425,33 @@
   },
   "spec_sources": {
    "pcie": "https://habr.com/en/articles/948396",
-   "memory_gb": "https://www.tomshardware.com/news/nvidia-repurposes-turing-silicon-cmp-crypto-mining-gpus"
-  }
+   "memory_gb": "https://www.tomshardware.com/news/nvidia-repurposes-turing-silicon-cmp-crypto-mining-gpus",
+   "bandwidth_gbs": "https://technical.city/en/gpu/CMP-40HX",
+   "boost_clock_mhz": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-40hx",
+   "power_connector": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-40hx",
+   "tflops.fp64": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-40hx",
+   "tflops.fp32": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-40hx",
+   "tflops.fp16": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-40hx",
+   "tflops.tf32": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
+   "tflops.bf16": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)"
+  },
+  "spec_notes": {
+   "bandwidth_gbs": "256-bit GDDR6 14 Gbps; sysrqmts agrees",
+   "tflops.fp64": "237.6 GFLOPS at 1:32",
+   "tflops.fp32": "2304 shaders x 2 x 1.65 GHz",
+   "tflops.fp16": "2:1 of FP32 (vector); tensor rate not published",
+   "tflops.tf32": "Turing has no TF32/BF16/FP8/FP4",
+   "tflops.bf16": "Turing has no TF32/BF16/FP8/FP4",
+   "tflops.fp8": "Turing has no TF32/BF16/FP8/FP4",
+   "tflops.fp4": "Turing has no TF32/BF16/FP8/FP4"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  }
 ]
