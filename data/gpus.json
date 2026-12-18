@@ -4969,7 +4969,8 @@
    "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
    "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
    "tdp_w": "https://newsletter.semianalysis.com/i/174558474/aws-trainium2-specifications-overview",
-   "pcie": "https://newsletter.semianalysis.com/i/174558474/aws-trainium2-specifications-overview"
+   "pcie": "https://newsletter.semianalysis.com/i/174558474/aws-trainium2-specifications-overview",
+   "tflops.int8": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html"
   },
   "spec_notes": {
    "process_nm": "SemiAnalysis: Trn3 moves to N3P 'from N5 used for Trn2'.",
@@ -4980,12 +4981,14 @@
    "tflops.fp64": "Neuron page lists FP32 as highest precision.",
    "tflops.fp4": "Neuron page lists FP8/BF16/FP16/TF32/FP32 only; FP4 first appears in Trn3.",
    "tdp_w": "SemiAnalysis: '~500W chip'; not an AWS-published figure.",
-   "pcie": "SemiAnalysis: each compute tray links to the CPU tray via PCIe 5.0 x16 cable; scale-up lanes are PCIe Gen5 32 Gbps/lane."
+   "pcie": "SemiAnalysis: each compute tray links to the CPU tray via PCIe 5.0 x16 cable; scale-up lanes are PCIe Gen5 32 Gbps/lane.",
+   "tflops.int8": "Neuron trainium2 arch page lists FP8/BF16/FP16/TF32/FP32 (dense+sparse) only; no INT8 throughput figure published."
   },
   "na": [
    "power_connector",
    "tflops.fp64",
-   "tflops.fp4"
+   "tflops.fp4",
+   "tflops.int8"
   ]
  },
  {
@@ -5031,21 +5034,24 @@
    "form_factor": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
    "pcie": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
    "power_connector": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
-   "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html"
+   "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
+   "tflops.int8": "https://newsletter.semianalysis.com/i/180683426/trainium3-server-types-and-specifications-overview"
   },
   "spec_notes": {
    "bus_width_bits": "derived: 4 stacks HBM3E x 1024 bit; check 4096 x 9.6 Gbps / 8 = 4.9 TB/s.",
    "form_factor": "Two compute dies on CoWoS-R package; sold in air-cooled NL32x2 / liquid-cooled NL72x2 racks only.",
    "pcie": "estimate: SemiAnalysis cites PCIe Gen 6 lanes (144 active for scale-up); host lane count not stated.",
    "power_connector": "Cloud-only chip (EC2 instances only, no retail card/socket); no user-facing power connector.",
-   "tflops.fp64": "NeuronCore-v4 has no FP64 units; FP32 is the highest precision."
+   "tflops.fp64": "NeuronCore-v4 has no FP64 units; FP32 is the highest precision.",
+   "tflops.int8": "SemiAnalysis lists supported formats as BF16, MXFP8, MXFP4; no INT8 path listed."
   },
   "est": [
    "pcie"
   ],
   "na": [
    "power_connector",
-   "tflops.fp64"
+   "tflops.fp64",
+   "tflops.int8"
   ]
  },
  {
@@ -9866,14 +9872,14 @@
   "availability": null,
   "sparsity": null,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 5.0 x8",
   "power_connector": null,
   "cooling": "Liquid cooled (cold plate)",
   "tflops": {
    "fp64": null,
    "fp32": null,
    "tf32": null,
-   "bf16": null,
+   "bf16": 800,
    "fp16": 800,
    "fp8": null,
    "fp6": null,
@@ -9888,7 +9894,9 @@
    "tflops.fp64": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
    "tflops.tf32": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
    "tflops.fp16": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
-   "bus_width_bits": "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/inside-maia-100-revolutionizing-ai-workloads-with-microsofts-custom-ai-accelerator/4229118"
+   "bus_width_bits": "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/inside-maia-100-revolutionizing-ai-workloads-with-microsofts-custom-ai-accelerator/4229118",
+   "tflops.bf16": "https://hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
+   "pcie": "https://hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf"
   },
   "spec_notes": {
    "architecture": "Hot Chips 2024 deck names the chip/architecture Maia 100.",
@@ -9896,7 +9904,9 @@
    "tflops.fp64": "Tensor/vector units are MX/BF16/FP32 only.",
    "tflops.tf32": "TF32 is NVIDIA-only.",
    "tflops.fp16": "estimate: assumed equal to BF16 on same tensor unit.",
-   "bus_width_bits": "Derived: 4 HBM2E stacks x 1024 bit (Microsoft); 1.8 TB/s = ~3.5 Gbps/pin."
+   "bus_width_bits": "Derived: 4 HBM2E stacks x 1024 bit (Microsoft); 1.8 TB/s = ~3.5 Gbps/pin.",
+   "tflops.bf16": "Hot Chips 2024 Maia 100 slide: peak dense BF16 0.8 POPS = 800 TFLOPS. Derived unit conversion.",
+   "pcie": "HC2024 deck states Gen5 x8, 32 GB/s host bandwidth; one diagram shows 'PCIe PHY x16 Gen4' (conflict), so estimate."
   },
   "na": [
    "power_connector",
@@ -9904,7 +9914,8 @@
    "tflops.tf32"
   ],
   "est": [
-   "tflops.fp16"
+   "tflops.fp16",
+   "pcie"
   ]
  },
  {
