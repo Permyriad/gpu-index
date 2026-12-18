@@ -31,11 +31,11 @@ export const DEFAULT: State = {
 };
 
 export const PRESETS: { label: string; hint: string; state: Partial<State> }[] = [
-  { label: "Local LLM bang-for-buck", hint: "≥24 GB, priced, ranked by bandwidth per €1k",
+  { label: "Local LLM bang-for-buck", hint: "≥24 GB, priced, ranked by bandwidth per $1k",
     state: { ranges: { memory_gb: [24, null] }, hasPrice: true, sort: [{ id: "bw_per_k", dir: -1 }] } },
-  { label: "Cheapest VRAM", hint: "Priced cards ranked by €/GB",
+  { label: "Cheapest VRAM", hint: "Priced cards ranked by $/GB",
     state: { hasPrice: true, sort: [{ id: "per_gb", dir: 1 }] } },
-  { label: "Most FP16 per €", hint: "Priced cards ranked by FP16 TFLOPS per €1k",
+  { label: "Most FP16 per $", hint: "Priced cards ranked by FP16 TFLOPS per $1k",
     state: { hasPrice: true, sort: [{ id: "fp16_per_k", dir: -1 }] } },
   { label: "Fits in a desktop", hint: "PCIe, ≤450 W, ranked by VRAM",
     state: { facets: { form_factor: ["PCIe"] }, ranges: { tdp_w: [null, 450] }, sort: [{ id: "memory_gb", dir: -1 }, { id: "bandwidth_gbs", dir: -1 }] } },

@@ -7,7 +7,7 @@
 // Env: EBAY_CLIENT_ID, EBAY_CLIENT_SECRET
 // Output: data/prices/ebay.json (latest snapshot) and appends to data/prices/history.csv
 import { readFile, writeFile, appendFile, access } from "node:fs/promises";
-import { median, quantile, toEur, loadFx, buildQuery, titleMatches } from "./lib.mjs";
+import { median, quantile, toUsd, loadFx, buildQuery, titleMatches } from "./lib.mjs";
 
 const API = "https://api.ebay.com";
 const MARKETPLACES = (process.env.EBAY_MARKETPLACES || "EBAY_DE,EBAY_IT,EBAY_FR,EBAY_GB,EBAY_US").split(",");
@@ -42,10 +42,10 @@ async function get(url, tok, marketplace) {
   throw new Error(`rate limited: ${url}`);
 }
 
-function summarise(eurPrices) {
+function summarise(usdPrices) {
   // Drop parts/boxes/scams below 30% and silly listings above 300% of the raw median.
-  const m0 = median(eurPrices);
-  const p = eurPrices.filter((x) => x >= m0 * 0.3 && x <= m0 * 3).sort((a, b) => a - b);
+  const m0 = median(usdPrices);
+  const p = usdPrices.filter((x) => x >= m0 * 0.3 && x <= m0 * 3).sort((a, b) => a - b);
   if (!p.length) return null;
   return { n: p.length, min: round(p[0]), p25: round(quantile(p, 0.25)), median: round(median(p)), p75: round(quantile(p, 0.75)) };
 }
@@ -65,12 +65,12 @@ async function activeFor(gpu, q, tok, fx) {
         const j = await get(`${API}/buy/browse/v1/item_summary/search?${params}`, tok, mp);
         for (const it of j.itemSummaries || []) {
           if (!titleMatches(it.title, q)) continue;
-          const eur = toEur(Number(it.price?.value), it.price?.currency, fx);
-          if (!eur) continue;
-          prices.push(eur);
+          const usd = toUsd(Number(it.price?.value), it.price?.currency, fx);
+          if (!usd) continue;
+          prices.push(usd);
           const url = (it.itemWebUrl || "").split("?")[0];
           if (/^https:\/\/www\.ebay\.[a-z.]+\/itm\/\d+$/.test(url))
-            listings.push([date, gpu.slug, cond, eur.toFixed(2), "EUR", it.seller?.sellerAccountType === "BUSINESS" ? "shop" : "private", mp, url, `"${it.title.replace(/[",\n]/g, " ").slice(0, 140)}"`].join(","));
+            listings.push([date, gpu.slug, cond, usd.toFixed(2), "USD", it.seller?.sellerAccountType === "BUSINESS" ? "shop" : "private", mp, url, `"${it.title.replace(/[",\n]/g, " ").slice(0, 140)}"`].join(","));
         }
       } catch (e) { console.warn(`[active ${cond} ${mp}] ${gpu.slug}: ${e.message}`); }
       await sleep(250);
@@ -94,8 +94,8 @@ async function soldFor(gpu, q, tok, fx) {
       const j = await get(`${API}/buy/marketplace_insights/v1_beta/item_sales/search?${params}`, tok, mp);
       for (const it of j.itemSales || []) {
         if (!titleMatches(it.title, q)) continue;
-        const eur = toEur(Number(it.lastSoldPrice?.value), it.lastSoldPrice?.currency, fx);
-        if (eur) prices.push(eur);
+        const usd = toUsd(Number(it.lastSoldPrice?.value), it.lastSoldPrice?.currency, fx);
+        if (usd) prices.push(usd);
       }
     } catch (e) { console.warn(`[sold ${mp}] ${gpu.slug}: ${e.message}`); }
     await sleep(250);
@@ -118,7 +118,7 @@ const ambiguous = (g) => (memsByFamily[g.family ?? g.name]?.size ?? 1) > 1;
 
 const only = process.env.ONLY?.split(",");
 const date = new Date().toISOString().slice(0, 10);
-const snapshot = { date, currency: "EUR", marketplaces: MARKETPLACES, soldWindowDays: tokSold ? 90 : null, gpus: {} };
+const snapshot = { date, currency: "USD", marketplaces: MARKETPLACES, soldWindowDays: tokSold ? 90 : null, gpus: {} };
 const rows = [];
 const listings = []; // individual live offers with links -> data/prices/listings.csv
 for (const gpu of gpus) {
@@ -137,6 +137,6 @@ for (const gpu of gpus) {
 if (!only) await writeFile("data/prices/listings.csv", "date,slug,condition,price,currency,seller_type,source,url,title\n" + listings.join("\n") + "\n");
 await writeFile("data/prices/ebay.json", JSON.stringify(snapshot, null, 1) + "\n");
 const hist = "data/prices/history.csv";
-try { await access(hist); } catch { await writeFile(hist, "date,slug,source,n,min_eur,median_eur\n"); }
+try { await access(hist); } catch { await writeFile(hist, "date,slug,source,n,min_usd,median_usd\n"); }
 if (rows.length) await appendFile(hist, rows.join("\n") + "\n");
 console.log(`wrote ${Object.keys(snapshot.gpus).length} GPUs`);

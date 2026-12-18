@@ -2,24 +2,24 @@ import type { Gpu, Precision } from "./types";
 
 export type PriceBasis = "street" | "sold" | "used" | "new" | "msrp";
 export const PRICE_BASES: { id: PriceBasis; label: string; hint: string }[] = [
-  { id: "street", label: "Best available", hint: "Sold median → used ask → community used → new → community new" },
-  { id: "sold", label: "eBay sold (90d)", hint: "Median of completed eBay sales, used condition" },
-  { id: "used", label: "eBay used ask", hint: "Median asking price of active used listings" },
-  { id: "new", label: "New (eBay EU+)", hint: "Median asking price of active new-condition listings" },
-  { id: "msrp", label: "MSRP (USD)", hint: "Launch list price" },
+  { id: "street", label: "Best available", hint: "Sold median, else used ask median, else community used, else new ask, else community new" },
+  { id: "sold", label: "Sold (90d)", hint: "Median of completed sales (eBay Marketplace Insights)" },
+  { id: "used", label: "Used ask", hint: "Median asking price of live used/refurbished listings, all marketplaces and resellers worldwide" },
+  { id: "new", label: "New ask", hint: "Median asking price of live new listings worldwide" },
+  { id: "msrp", label: "MSRP", hint: "Launch list price" },
 ];
 
 export function price(g: Gpu, basis: PriceBasis): number | null {
   const p = g.prices;
   switch (basis) {
-    case "street": return p.street_eur;
-    case "sold": return p.sold_eur;
-    case "used": return p.used_eur ?? p.community_used_eur;
-    case "new": return p.new_eur ?? p.community_new_eur;
-    case "msrp": return p.msrp_usd;
+    case "street": return p.street;
+    case "sold": return p.sold;
+    case "used": return p.used ?? p.community_used;
+    case "new": return p.new ?? p.community_new;
+    case "msrp": return p.msrp;
   }
 }
-export const currency = (b: PriceBasis) => (b === "msrp" ? "$" : "€");
+export const currency = (_b?: PriceBasis) => "$";
 
 export interface Column {
   id: string;
@@ -67,18 +67,16 @@ export const COLUMNS: Column[] = [
   { id: "fp16_per_w", label: "FP16/W", group: "Power", numeric: true, get: (g) => per(g.tflops?.fp16 ?? null, g.tdp_w), fmt: dec(2), title: "Dense FP16 TFLOPS per watt of TDP" },
 
   { id: "price", label: "Price", group: "Price", numeric: true, get: (g, b) => price(g, b), fmt: money, defaultOn: true },
-  { id: "sold_n", label: "# sold", group: "Price", numeric: true, get: (g) => g.prices.sold_n || null, fmt: int, title: "Sales in the eBay sold window" },
-  { id: "used_n", label: "# used", group: "Price", numeric: true, get: (g) => g.prices.used_n || null, fmt: int, title: "Active used listings sampled" },
-  { id: "used_min", label: "Used min", group: "Price", numeric: true, get: (g) => g.prices.used_min_eur, fmt: (v) => `€${int(v)}` },
-  { id: "cheapest_used", label: "Cheapest used", group: "Price", numeric: true, get: (g) => g.offers?.used?.[0]?.eur ?? null, fmt: (v) => `€${int(v)}`, title: "Cheapest live used offer (links to the listing)", defaultOn: true },
-  { id: "cheapest_new", label: "Cheapest new", group: "Price", numeric: true, get: (g) => g.offers?.new?.[0]?.eur ?? null, fmt: (v) => `€${int(v)}`, title: "Cheapest live new offer (links to the listing)" },
-  { id: "cheapest_cn", label: "Cheapest China", group: "Price", numeric: true, get: (g) => g.offers?.cn?.[0]?.eur ?? null, fmt: (v) => `€${int(v)}`, title: "Cheapest Taobao/Tmall offer in EUR (ECB rate). Excludes shipping, forwarding agent and import VAT/duty.", defaultOn: true },
-  { id: "cn_median", label: "China median", group: "Price", numeric: true, get: (g) => g.prices.cn_eur, fmt: (v) => `€${int(v)}`, title: "Median Taobao/Tmall ask in EUR. Excludes shipping, forwarding and import VAT/duty." },
-  { id: "msrp", label: "MSRP", group: "Price", numeric: true, get: (g) => g.prices.msrp_usd, fmt: (v) => `$${int(v)}` },
+  { id: "sold_n", label: "# sold", group: "Price", numeric: true, get: (g) => g.prices.sold_n || null, fmt: int, title: "Completed sales in the sold window" },
+  { id: "used_n", label: "# used", group: "Price", numeric: true, get: (g) => g.prices.used_n || null, fmt: int, title: "Live used/refurbished offers counted" },
+  { id: "cheapest_used", label: "Cheapest used", group: "Price", numeric: true, get: (g) => g.offers?.used?.[0]?.usd ?? null, fmt: (v) => `$${int(v)}`, title: "Cheapest live used/refurbished offer worldwide (links to the listing)", defaultOn: true },
+  { id: "cheapest_new", label: "Cheapest new", group: "Price", numeric: true, get: (g) => g.offers?.new?.[0]?.usd ?? null, fmt: (v) => `$${int(v)}`, title: "Cheapest live new offer worldwide (links to the listing)" },
+  { id: "msrp", label: "MSRP", group: "Price", numeric: true, get: (g) => g.prices.msrp, fmt: (v) => `$${int(v)}` },
+  { id: "sources", label: "Sources", group: "Price", get: (g) => (g.prices.sources?.length ? g.prices.sources.join(", ") : null), title: "Marketplaces and resellers behind the price" },
 
   { id: "per_gb", label: "Price/GB", group: "Value", numeric: true, get: (g, b) => per(price(g, b), g.memory_gb), fmt: (v, b) => currency(b) + dec(1)(v), title: "Price per GB of VRAM (lower is better)", defaultOn: true },
-  { id: "fp16_per_k", label: "FP16/1k", group: "Value", numeric: true, get: (g, b) => per(g.tflops?.fp16 ?? null, price(g, b), 1000), fmt: dec(1), title: "Dense FP16 TFLOPS per 1,000 of currency", defaultOn: true },
-  { id: "bw_per_k", label: "GB/s per 1k", group: "Value", numeric: true, get: (g, b) => per(g.bandwidth_gbs, price(g, b), 1000), fmt: int, title: "Memory bandwidth per 1,000 of currency: the usual LLM-decode bottleneck", defaultOn: true },
+  { id: "fp16_per_k", label: "FP16 per $1k", group: "Value", numeric: true, get: (g, b) => per(g.tflops?.fp16 ?? null, price(g, b), 1000), fmt: dec(1), title: "Dense FP16 TFLOPS per $1,000", defaultOn: true },
+  { id: "bw_per_k", label: "GB/s per $1k", group: "Value", numeric: true, get: (g, b) => per(g.bandwidth_gbs, price(g, b), 1000), fmt: int, title: "Memory bandwidth (GB/s) per $1,000: the usual LLM-decode bottleneck", defaultOn: true },
 ];
 
 export const COL = Object.fromEntries(COLUMNS.map((c) => [c.id, c]));

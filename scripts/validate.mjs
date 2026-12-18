@@ -50,8 +50,8 @@ for (const r of await parseCsv("data/prices/listings.csv").catch(() => [])) {
   if (!slugs.has(r.slug)) err(f, l, `unknown slug "${r.slug}"`);
   if (!["new", "used"].includes(r.condition)) err(f, l, "condition must be new|used");
   if (!(Number(r.price) > 0)) err(f, l, "price must be > 0");
-  const SHOPS = /^https:\/\/(www\.)?(ebay\.[a-z.]+|ricardo\.ch|servermall\.com|gekko-computer\.de|serverpartdeals\.com|item\.taobao\.com|detail\.tmall\.com)\//;
-  if (!SHOPS.test(r.url)) err(f, l, "url must be a listing on a supported marketplace/reseller (see SHOPS in validate.mjs)");
+  if (!/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(r.url)) err(f, l, "url must be an https link to the individual listing");
+  if (!r.source) err(f, l, "source (marketplace or reseller domain) is required");
   if (!fx[r.currency]) err(f, l, `unsupported currency "${r.currency}"`);
 }
 

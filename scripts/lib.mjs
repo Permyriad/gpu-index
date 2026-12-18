@@ -14,6 +14,11 @@ export async function loadFx() {
   for (const m of xml.matchAll(/currency='([A-Z]{3})' rate='([\d.]+)'/g)) fx[m[1]] = Number(m[2]);
   return fx;
 }
+// value in `currency` -> USD (fx rates are units per 1 EUR, ECB)
+export function toUsd(value, currency, fx) {
+  const eur = toEur(value, currency, fx);
+  return eur != null && fx.USD ? eur * fx.USD : null;
+}
 export function toEur(value, currency, fx) {
   if (!Number.isFinite(value) || value <= 0) return null;
   const rate = fx[currency || "EUR"];

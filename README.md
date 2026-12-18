@@ -11,23 +11,23 @@ Open, community-maintained specs **and real purchase prices** for AI accelerator
 | Specs (memory, bandwidth, TFLOPS by precision, TDP, form factor…) | `data/gpus.json` | Pull requests |
 | Launch MSRP (USD) | `data/msrp.csv` | Pull requests |
 | eBay prices: active new/used asks + sold (90 days) | `data/prices/ebay.json` | Weekly GitHub Action |
-| Live open offers, one row per listing with a direct link (eBay, Ricardo.ch) | `data/prices/listings.csv` | Weekly GitHub Action (latest snapshot) |
+| Live open offers, one row per listing with a direct link (eBay, Taobao/Tmall, Ricardo, resellers) | `data/prices/listings.csv` | Weekly GitHub Action + pull requests |
 | Weekly price history | `data/prices/history.csv` | Weekly GitHub Action |
 | Community price observations (shops, classifieds) | `data/prices/community.csv` | Pull requests |
 | eBay search tuning per GPU | `data/search-overrides.json` | Pull requests |
-| FX rates (ECB reference, EUR base) | `data/prices/fx.json` | Weekly GitHub Action |
+| FX rates (ECB reference rates, used to convert everything to USD) | `data/prices/fx.json` | Weekly GitHub Action |
 
 The **Cheapest used / Cheapest new** columns link straight to the listing, and the small numbered links are the 2nd and 3rd cheapest. Listings whose title states a different memory size than the card (mods, mislabels) are rejected.
 
-All prices are shown in EUR (MSRP stays in USD). eBay figures are medians after dropping outliers (<30% or >300% of the raw median), so parts-only listings, empty boxes and fantasy asks don't skew them.
+**This is a database of what cards sell for worldwide, not a shopping guide for one country.** All prices are in **USD**, converted at ECB reference rates, and taken **as listed**: shipping, VAT/sales tax and import duties are not added or removed, and listings from every region feed the same pool. Any legitimate marketplace or reseller anywhere counts as a source (eBay, Taobao/Tmall, Ricardo, refurb and enterprise resellers…). Medians drop outliers (<30% or >300% of the reference median), so parts-only listings, deposits and fantasy asks don't skew them.
 
 ### Price basis
 
 The **Price** column and the value ratios use a selectable basis:
 
 - **Best available**: eBay sold median → eBay used ask → community used → new → community new
-- **eBay sold (90d)**: median of completed sales (needs Marketplace Insights access, see below)
-- **eBay used ask**, **New**, **MSRP (USD)**
+- **Sold (90d)**: median of completed sales (needs eBay Marketplace Insights access, see below)
+- **Used ask**, **New ask**, **MSRP**
 
 ## Using the site
 

@@ -220,7 +220,7 @@ export default function App() {
                   {COLUMNS.filter((c) => c.id !== "name").map((c) => {
                     const vals = cmpRows.map((g) => c.get(g, s.basis));
                     const nums = vals.filter((v): v is number => typeof v === "number");
-                    const lowerBetter = ["price", "per_gb", "tdp_w", "msrp", "used_min", "process_nm"].includes(c.id);
+                    const lowerBetter = ["price", "per_gb", "tdp_w", "msrp", "cheapest_used", "cheapest_new", "process_nm"].includes(c.id);
                     const ranked = c.numeric && c.group !== "Identity" && nums.length > 1;
                     const best = ranked ? (lowerBetter ? Math.min(...nums) : Math.max(...nums)) : undefined;
                     return (
@@ -253,7 +253,7 @@ export default function App() {
                     <td className="pick"><input type="checkbox" checked={s.cmp.includes(g.slug)} onChange={() => toggleCmp(g.slug)} /></td>
                     {cols.map((c) => (
                       <td key={c.id} className={c.numeric ? "num" : ""}>
-                        {c.id === "name" ? <NameCell g={g} /> : c.id === "price" ? <PriceCell g={g} basis={s.basis} /> : c.id.startsWith("cheapest_") ? <OfferCell offers={c.id === "cheapest_used" ? g.offers?.used : c.id === "cheapest_cn" ? g.offers?.cn : g.offers?.new} /> : cell(c, g, s.basis)}
+                        {c.id === "name" ? <NameCell g={g} /> : c.id === "price" ? <PriceCell g={g} basis={s.basis} /> : c.id.startsWith("cheapest_") ? <OfferCell offers={c.id === "cheapest_used" ? g.offers?.used : g.offers?.new} /> : cell(c, g, s.basis)}
                       </td>
                     ))}
                   </tr>
@@ -265,7 +265,7 @@ export default function App() {
           </div>
         </main>
       </div>
-      <footer>Spec data is community-maintained and may contain errors: open a PR to fix it. Prices are medians of public listings, converted to EUR at ECB reference rates. Not financial advice.</footer>
+      <footer>Spec data is community-maintained and may contain errors: open a PR to fix it. All prices in USD, as listed by marketplaces and resellers worldwide (eBay, Taobao/Tmall, Ricardo, refurb and enterprise resellers), converted at ECB reference rates; shipping, taxes and import duties are not included. Medians exclude outliers. Not financial advice.</footer>
     </div>
   );
 }
@@ -275,25 +275,26 @@ function PriceCell({ g, basis }: { g: Gpu; basis: PriceBasis }) {
   const v = COL.price.get(g, basis);
   if (v == null) return <span className="na">—</span>;
   const tip = [
-    p.sold_eur != null && `eBay sold median €${p.sold_eur} (n=${p.sold_n})`,
-    p.used_eur != null && `eBay used ask median €${p.used_eur} (n=${p.used_n}, min €${p.used_min_eur})`,
-    p.new_eur != null && `New ask median €${p.new_eur} (n=${p.new_n}, min €${p.new_min_eur})`,
-    p.community_used_eur != null && `Community used €${p.community_used_eur}`,
-    p.community_new_eur != null && `Community new €${p.community_new_eur}`,
-    p.msrp_usd != null && `MSRP $${p.msrp_usd}`,
+    p.sold != null && `Sold median $${p.sold} (n=${p.sold_n})`,
+    p.used != null && `Used ask median $${p.used} (n=${p.used_n}, min $${p.used_min})`,
+    p.new != null && `New ask median $${p.new} (n=${p.new_n}, min $${p.new_min})`,
+    p.community_used != null && `Community used $${p.community_used}`,
+    p.community_new != null && `Community new $${p.community_new}`,
+    p.sources?.length && `Sources: ${p.sources.join(", ")}`,
+    p.msrp != null && `MSRP $${p.msrp}`,
   ].filter(Boolean).join("\n");
   return <span title={tip} className="price">{COL.price.fmt!(v as number, basis)}</span>;
 }
 
-function OfferCell({ offers }: { offers?: { eur: number; url: string; title: string }[] }) {
+function OfferCell({ offers }: { offers?: { usd: number; url: string; title: string; source: string }[] }) {
   if (!offers?.length) return <span className="na">—</span>;
   const [best, ...rest] = offers;
   const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
-  const tip = offers.map((o) => `€${o.eur}  [${host(o.url)}]  ${o.title}`).join("\n");
+  const tip = offers.map((o) => `$${o.usd}  [${host(o.url)}]  ${o.title}`).join("\n");
   return (
     <span className="offers" title={tip}>
-      <a href={best.url} target="_blank" rel="noopener noreferrer">€{best.eur.toLocaleString("en-US")}</a>
-      {rest.map((o, i) => <a key={o.url} className="alt" href={o.url} target="_blank" rel="noopener noreferrer">{i + 2}</a>)}
+      <a href={best.url} target="_blank" rel="noopener noreferrer">${best.usd.toLocaleString("en-US")}</a>
+      {rest.map((o, i) => <a key={o.url} className="alt" title={`$${o.usd} on ${host(o.url)}`} href={o.url} target="_blank" rel="noopener noreferrer">{i + 2}</a>)}
     </span>
   );
 }

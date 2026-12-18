@@ -1,5 +1,9 @@
 // Merge specs + all price sources into one file the site loads: public/data.json
 // Runs before every build (npm run build) so Vercel always ships current data.
+//
+// All prices are reported in USD, converted at ECB reference rates (data/prices/fx.json, EUR base).
+// Prices are taken as listed: no VAT, shipping or import adjustments, and no regional split.
+// This is a database of what cards sell for, not a shopping guide for one country.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { parseCsv, median } from "./csv.mjs";
 
@@ -8,80 +12,78 @@ const msrp = Object.fromEntries((await parseCsv("data/msrp.csv")).map((r) => [r.
 let ebay = { gpus: {} };
 try { ebay = JSON.parse(await readFile("data/prices/ebay.json", "utf8")); } catch {}
 
-// Community observations: keep the last 90 days, median per slug+condition (EUR).
-const fx = JSON.parse(await readFile("data/prices/fx.json", "utf8").catch(() => '{"rates":{"EUR":1}}')).rates;
+const fxFile = JSON.parse(await readFile("data/prices/fx.json", "utf8").catch(() => '{"rates":{"EUR":1}}'));
+const fx = fxFile.rates;
+// value in `cur` -> USD (rates are units of currency per 1 EUR)
+const toUsd = (v, cur) => (fx[cur] && fx.USD ? (Number(v) / fx[cur]) * fx.USD : null);
+
+// Community observations: last 90 days.
 const cutoff = Date.now() - 90 * 864e5;
 const community = {};
 for (const r of await parseCsv("data/prices/community.csv")) {
   if (Date.parse(r.date) < cutoff) continue;
-  const rate = fx[r.currency];
-  if (!rate) continue;
-  ((community[r.slug] ??= {})[r.condition] ??= []).push(Number(r.price) / rate);
+  const usd = toUsd(r.price, r.currency);
+  if (usd) ((community[r.slug] ??= {})[r.condition] ??= []).push(usd);
 }
 
-// Open offers: individual live listings with links (data/prices/listings.csv, latest snapshot only).
-// Robust summary: drop asks <30% or >300% of the raw median (parts, boxes, fantasy prices).
+// Open offers: individual live listings with links (data/prices/listings.csv).
 const offers = {};
 let offersDate = null;
 for (const r of await parseCsv("data/prices/listings.csv").catch(() => [])) {
-  const rate = fx[r.currency];
-  if (!rate) continue;
+  const usd = toUsd(r.price, r.currency);
+  if (!usd) continue;
   offersDate = r.date > (offersDate ?? "") ? r.date : offersDate;
-  const bucket = /taobao\.com|tmall\.com/.test(r.url) ? "cn" : r.condition;
-  ((offers[r.slug] ??= {})[bucket] ??= []).push({ eur: Number(r.price) / rate, url: r.url, title: r.title });
+  ((offers[r.slug] ??= {})[r.condition] ??= []).push({ usd, url: r.url, title: r.title, source: r.source });
 }
-function summariseOffers(list, m0) {
-  if (!list?.length || !m0) return null;
-  const ok = list.filter((x) => x.eur >= m0 * 0.3 && x.eur <= m0 * 3).sort((a, b) => a.eur - b.eur);
+
+// Robust summary: drop asks <30% or >300% of the reference median (parts, deposits, fantasy prices).
+function summarise(list, ref) {
+  if (!list?.length || !ref) return null;
+  const ok = list.filter((x) => x.usd >= ref * 0.3 && x.usd <= ref * 3).sort((a, b) => a.usd - b.usd);
   if (!ok.length) return null;
   return {
     n: ok.length,
-    median: Math.round(median(ok.map((x) => x.eur))),
-    cheapest: ok.slice(0, 3).map((x) => ({ eur: Math.round(x.eur), url: x.url, title: x.title })),
+    median: Math.round(median(ok.map((x) => x.usd))),
+    sources: [...new Set(ok.map((x) => x.source))].sort(),
+    cheapest: ok.slice(0, 3).map((x) => ({ usd: Math.round(x.usd), url: x.url, title: x.title, source: x.source })),
   };
 }
 
 const out = gpus.map((g) => {
   // A listing whose title states a different memory size is a different SKU, a mod or a scam.
+  // Modded cards are sold under their stock memory size (CMP 170HX "8GB" unlocks to 64GB), so they're exempt.
   const memOk = (x) => {
-    const sizes = [...x.title.matchAll(/(\d+)\s*gb/gi)].map((m) => Number(m[1]));
-    // Modded cards are sold under their stock memory size (e.g. CMP 170HX "8GB" unlocks to 64GB).
+    const sizes = [...x.title.matchAll(/(\d+)\s*gb?(?![a-z])/gi)].map((m) => Number(m[1]));
     return !sizes.length || g.memory_gb == null || g.mod != null || sizes.includes(g.memory_gb);
   };
   const o = Object.fromEntries(Object.entries(offers[g.slug] || {}).map(([k, v]) => [k, v.filter(memOk)]));
   // Reference median across new+used, so a lone junk listing can't define a price.
-  const ref = median([...(o.used || []), ...(o.new || [])].map((x) => x.eur));
-  const ou = summariseOffers(o.used, ref), on = summariseOffers(o.new, ref);
-  // China (Taobao/Tmall): own reference median; never mixed into EU used/new medians.
-  // Cross-check against EU used median when available: China asks below 20% of it are deposits/fakes.
-  const cnList = (o.cn || []).filter((x) => !ou || x.eur >= ou.median * 0.2);
-  const oc = summariseOffers(cnList, median(cnList.map((x) => x.eur)));
-  const e = { ...(ebay.gpus[g.slug] || {}) };
-  // Live listing snapshot fills in until (or alongside) the API feed.
-  if (!e.used && ou) e.used = { n: ou.n, median: ou.median, min: ou.cheapest[0].eur };
-  if (!e.new && on) e.new = { n: on.n, median: on.median, min: on.cheapest[0].eur };
+  const ref = median([...(o.used || []), ...(o.new || [])].map((x) => x.usd));
+  const ou = summarise(o.used, ref), on = summarise(o.new, ref);
+  const e = ebay.gpus[g.slug] || {}; // API feed (USD) when available
+  const used = e.used ?? (ou && { n: ou.n, median: ou.median, min: ou.cheapest[0].usd });
+  const nw = e.new ?? (on && { n: on.n, median: on.median, min: on.cheapest[0].usd });
   const c = community[g.slug] || {};
   const m = msrp[g.slug];
   const prices = {
-    msrp_usd: m ? Number(m.msrp_usd) : null,
-    new_eur: e.new?.median ?? null,
-    new_min_eur: e.new?.min ?? null,
-    new_n: e.new?.n ?? 0,
-    used_eur: e.used?.median ?? null,
-    used_min_eur: e.used?.min ?? null,
-    used_n: e.used?.n ?? 0,
-    sold_eur: e.sold?.median ?? null,
+    msrp: m ? Number(m.msrp_usd) : null,
+    new: nw?.median ?? null,
+    new_min: nw?.min ?? null,
+    new_n: nw?.n ?? 0,
+    used: used?.median ?? null,
+    used_min: used?.min ?? null,
+    used_n: used?.n ?? 0,
+    sold: e.sold?.median ?? null,
     sold_n: e.sold?.n ?? 0,
-    community_new_eur: c.new ? Math.round(median(c.new)) : null,
-    cn_eur: oc?.median ?? null,
-    cn_n: oc?.n ?? 0,
-    community_used_eur: c.used ? Math.round(median(c.used)) : null,
+    community_used: c.used ? Math.round(median(c.used)) : null,
+    community_new: c.new ? Math.round(median(c.new)) : null,
+    sources: [...new Set([...(ou?.sources ?? []), ...(on?.sources ?? [])])],
   };
   // "Best" street price for ratio columns: sold > used ask > community used > new > community new.
-  prices.street_eur = prices.sold_eur ?? prices.used_eur ?? prices.community_used_eur ?? prices.new_eur ?? prices.community_new_eur ?? null;
-  return { ...g, prices, offers: { used: ou?.cheapest ?? [], new: on?.cheapest ?? [], cn: oc?.cheapest ?? [] } };
+  prices.street = prices.sold ?? prices.used ?? prices.community_used ?? prices.new ?? prices.community_new ?? null;
+  return { ...g, prices, offers: { used: ou?.cheapest ?? [], new: on?.cheapest ?? [] } };
 });
 
 await mkdir("public", { recursive: true });
-await writeFile("public/data.json", JSON.stringify({ updated: ebay.date ?? offersDate ?? null, soldWindowDays: ebay.soldWindowDays ?? null, gpus: out }));
-console.log(`public/data.json: ${out.length} GPUs, ${out.filter((g) => g.prices.street_eur).length} with prices`);
+await writeFile("public/data.json", JSON.stringify({ updated: ebay.date ?? offersDate ?? null, currency: "USD", fxDate: fxFile.date ?? null, soldWindowDays: ebay.soldWindowDays ?? null, gpus: out }));
+console.log(`public/data.json: ${out.length} GPUs, ${out.filter((g) => g.prices.street).length} with prices`);

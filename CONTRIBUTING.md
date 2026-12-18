@@ -4,6 +4,8 @@ Every change is a pull request against a plain data file. CI (`node scripts/vali
 
 ## Add a price you saw
 
+Any legitimate marketplace or reseller anywhere in the world is welcome. For a live listing with a link, add it to `data/prices/listings.csv` (columns `date,slug,condition,price,currency,seller_type,source,url,title`). For a price without a stable link (a forum sale, a quote), use `community.csv` below.
+
 Append a row to `data/prices/community.csv`:
 
 ```csv
@@ -16,8 +18,8 @@ date,slug,condition,price,currency,country,seller_type,url,note
 | `date` | `YYYY-MM-DD`, when you saw it |
 | `slug` | Must exist in `data/gpus.json` (it's the last part of the GPU's id) |
 | `condition` | `new` or `used` (refurbished counts as used) |
-| `price` | Number, total for **one** card, including VAT, excluding shipping |
-| `currency` | ISO code supported by the ECB (EUR, CHF, USD, GBP…) |
+| `price` | Number, for **one** card, exactly as listed (don't add or remove tax/shipping) |
+| `currency` | ISO code supported by the ECB (USD, EUR, CNY, GBP, CHF, JPY…); the site converts to USD |
 | `country` | ISO 3166 alpha-2 (IT, DE, CH, US…) |
 | `seller_type` | `shop`, `private` or `auction` (final hammer price) |
 | `url` | Optional but appreciated |
