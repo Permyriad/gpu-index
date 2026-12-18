@@ -2606,3 +2606,19 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,intel-gaudi-3-128gb,new,6624.38,USD,private,ebay.com,https://www.ebay.com/itm/880059115210,"Per-module share (1/8) of INTEL HLFB-325L HLB-325 baseboard with 8x HL-325L Gaudi 3, listed at $52,995"
 2026-12-18,intel-gaudi-2-96gb,used,2499,USD,private,ebay.com,https://www.ebay.com/itm/257873382667,Intel’s Powerful Next Generation Habana Gaudi 2 HL 2080 AI Processor
 2026-12-18,amd-mi300x-192gb,used,40299.99,USD,private,ebay.com,https://www.ebay.com/itm/307172264390,AMD Instinct MI300X 192GB HBM3 OAM PCIe Gen 5.0 750W GPU Accelerator Card CDNA3
+2026-12-18,amd-instinct-mi100-32gb,used,1450,USD,private,ebay.com,https://www.ebay.com/itm/285394293082,AMD Radeon Instinct MI100 32GB HBM2 PCIe 4.0 x16 Professional Graphics Card
+2026-12-18,amd-instinct-mi210-pcie,used,4369,USD,private,ebay.com,https://www.ebay.com/itm/168638905466,AMD 102D6730600 AMD INSTINCT MI210 64GB PCIE GPU ACCELERATOR
+2026-12-18,amd-instinct-mi50-32gb,used,693,USD,private,ebay.com,https://www.ebay.com/itm/336933626167,"AMD Radeon Instinct Mi50 Accelerator 32GB HBM2 Machine Learning, HPC, AI, GPU"
+2026-12-18,amd-instinct-mi50-32gb,new,699,USD,private,ebay.com,https://www.ebay.com/itm/396980053809,1PCS NEW Original AMD MI50 32GB Graphics Processing GPU Fast delivery FEDEX UPS
+2026-12-18,amd-instinct-mi50-32gb,used,738,USD,private,ebay.com,https://www.ebay.com/itm/900079759214,Amd Radeon Instinct Mi50 32Gb Gpu Server Workstation Graphics Card Ai Deep
+2026-12-18,amd-instinct-mi50-32gb,new,789,USD,private,ebay.com,https://www.ebay.com/itm/336933711872,"AMD Radeon Instinct Mi50 32GB Accelerator HBM2 Machine Learning, HPC, AI, GPU"
+2026-12-18,amd-instinct-mi60-32gb,used,968.68,USD,private,ebay.com,https://www.ebay.com/itm/198828214418,"AMD Radeon Instinct Mi60 Accelerator 32GB HBM2 Machine Learning, HPC, AI, GPU"
+2026-12-18,amd-instinct-mi60-32gb,used,968.68,USD,private,ebay.com,https://www.ebay.com/itm/366841850830,"AMD Radeon Instinct Mi60 Accelerator 32GB HBM2 Machine Learning, HPC, AI, GPU"
+2026-12-18,amd-instinct-mi60-32gb,used,968.68,USD,private,ebay.com,https://www.ebay.com/itm/800969650927,"AMD Radeon Instinct Mi60 Accelerator 32GB HBM2 Machine Learning, HPC, AI, GPU"
+2026-12-18,amd-instinct-mi25-16gb,used,145,USD,private,ebay.com,https://www.ebay.com/itm/407426127885,AMD Radeon Instinct MI25 16GB GPU Accelerator 102D0515200
+2026-12-18,amd-instinct-mi25-16gb,used,145,USD,private,ebay.com,https://www.ebay.com/itm/138006647231,AMD Radeon Instinct MI25 16GB HBM2
+2026-12-18,amd-instinct-mi25-16gb,used,149.99,USD,private,ebay.com,https://www.ebay.com/itm/278212490817,AMD Radeon Instinct MI25 16GB HBM2 PCIE 3.0 GPU Passive Cooling Accelorator Card
+2026-12-18,amd-instinct-mi25-16gb,used,157.95,USD,private,ebay.com,https://www.ebay.com/itm/397065311209,AMD Radeon Instinct MI25 16GB HBM2 PCI-E 3.0 HPC AI GPU Accelerator Card
+2026-12-18,amd-instinct-mi50-16gb,used,250,USD,private,ebay.com,https://www.ebay.com/itm/840169421078,AMD Radeon Instinct MI50 Accelerator Vega 20 16GB HBM2 PCIe 4.0 x16 for AI
+2026-12-18,amd-instinct-mi50-16gb,used,250,USD,private,ebay.com,https://www.ebay.com/itm/377680545415,AMD Radeon Instinct MI50 Accelerator Vega 20 16GB HBM2 PCIe 4.0 x16 for AI
+2026-12-18,amd-instinct-mi8-4gb,new,125,USD,private,ebay.com,https://www.ebay.com/itm/226637143003,AMD Radeon Instinct MI8 GPU 4gb Graphics Card Accelerator Card HBM
