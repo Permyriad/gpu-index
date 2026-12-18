@@ -11345,7 +11345,7 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1965,
   "pcie": "NVLink-C2C (900 GB/s) to Grace; NVLink 5 3.6 TB/s",
   "power_connector": null,
   "cooling": null,
@@ -11374,15 +11374,18 @@
    "bus_width_bits": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
    "tdp_w": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
    "pcie": "https://www.nvidia.com/en-us/data-center/gb200-superchip/",
-   "power_connector": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+   "power_connector": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+   "boost_clock_mhz": "https://fpsbench.com/gpu/nvidia-b200"
   },
   "spec_notes": {
    "bus_width_bits": "2 Blackwell GPUs x 8 HBM3e stacks x 1024-bit",
    "tdp_w": "The Register back-of-envelope estimate (2x1200 W GPUs + Grace); NVIDIA has not published an official figure",
-   "power_connector": "Superchip is a board-level module in a liquid-cooled compute tray; no discrete PCIe power connector"
+   "power_connector": "Superchip is a board-level module in a liquid-cooled compute tray; no discrete PCIe power connector",
+   "boost_clock_mhz": "estimate: two B200 GPUs per superchip, FPSBench B200 boost 1965 MHz; no GB200-specific clock published."
   },
   "est": [
-   "tdp_w"
+   "tdp_w",
+   "boost_clock_mhz"
   ],
   "na": [
    "power_connector"
@@ -11405,7 +11408,7 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1965,
   "pcie": "NVLink 5 (1.8 TB/s per GPU); NVLink-C2C to Grace",
   "power_connector": "Board power via compute-tray socket",
   "cooling": "Liquid-cooled",
@@ -11434,13 +11437,18 @@
    "bus_width_bits": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
    "tdp_w": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
    "pcie": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
-   "power_connector": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+   "power_connector": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+   "boost_clock_mhz": "https://fpsbench.com/gpu/nvidia-b200"
   },
   "spec_notes": {
    "bus_width_bits": "8 HBM3e stacks x 1024-bit per GPU",
    "tdp_w": "Liquid-cooled B200-class GPU up to 1200 W",
-   "power_connector": "Liquid-cooled NVL72 compute tray; no discrete connector"
-  }
+   "power_connector": "Liquid-cooled NVL72 compute tray; no discrete connector",
+   "boost_clock_mhz": "estimate: FPSBench B200 boost 1965 MHz (base 700); GB200 uses the same B200 GPU die, no GB200-specific clock published."
+  },
+  "est": [
+   "boost_clock_mhz"
+  ]
  },
  {
   "slug": "nvidia-gb300-grace-blackwell-ultra-superchip-252gb",
@@ -11455,7 +11463,7 @@
   "bus_width_bits": 7168,
   "bandwidth_gbs": 7100,
   "form_factor": "Superchip",
-  "tdp_w": null,
+  "tdp_w": 1400,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
@@ -11487,14 +11495,19 @@
   "spec_sources": {
    "bus_width_bits": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
    "pcie": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
-   "power_connector": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+   "power_connector": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
+   "tdp_w": "https://www.storagereview.com/review/msi-xpertstation-ws300-review-748gb-of-coherent-memory-and-20-petaflops-on-a-desk"
   },
   "spec_notes": {
    "bus_width_bits": "252GB HBM3e = 7 x 36GB 12-Hi stacks active of 8 (7.1 TB/s); 7 x 1024-bit. Derived from capacity/stack size (stack size per NVIDIA Blackwell Ultra blog)",
-   "power_connector": "Integrated superchip on DGX Station motherboard; system power 1,600 W via wall circuit, no discrete GPU connector"
+   "power_connector": "Integrated superchip on DGX Station motherboard; system power 1,600 W via wall circuit, no discrete GPU connector",
+   "tdp_w": "estimate: NVIDIA does not publish desktop GB300 TDP. MSI rates cooling for up to 1400 W CPU+GPU combined; measured GPU draw 1292 W; Blackwell Ultra max TGP up to 1400 W per developer.nvidia.com/blog/i"
   },
   "na": [
    "power_connector"
+  ],
+  "est": [
+   "tdp_w"
   ]
  },
  {
@@ -14663,7 +14676,7 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1980,
   "pcie": "SXM (NVLink 900 GB/s; PCIe 5.0 x16 host)",
   "power_connector": "Board power via SXM socket",
   "cooling": null,
@@ -14685,12 +14698,14 @@
   "spec_sources": {
    "bus_width_bits": "https://www.nvidia.com/en-us/data-center/h200/",
    "pcie": "https://getdeploying.com/reference/cloud-gpu/nvidia-h20",
-   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h100/"
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h100/",
+   "boost_clock_mhz": "https://fpsbench.com/gpu/nvidia-h20"
   },
   "spec_notes": {
    "bus_width_bits": "Same 141GB HBM3e / 4.8 TB/s class as H200 (6144-bit per technical.city H200 page); derived",
    "power_connector": "SXM form factor",
-   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware"
+   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware",
+   "boost_clock_mhz": "FPSBench lists H20 boost 1980 MHz (base 1830); same GH100 silicon as H100 SXM (1980 MHz boost)."
   },
   "na": [
    "tflops.fp4"
@@ -14713,7 +14728,7 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1980,
   "pcie": "SXM (NVLink 900 GB/s; PCIe 5.0 x16 host)",
   "power_connector": "Board power via SXM socket",
   "cooling": null,
@@ -14735,14 +14750,19 @@
   "spec_notes": {
    "bus_width_bits": "96GB HBM3 = 6 stacks x 1024-bit; 4.0 TB/s bandwidth consistent (6144 x ~5.2 Gbps). Derived, not directly published",
    "power_connector": "SXM form factor",
-   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware"
+   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware",
+   "boost_clock_mhz": "Same GH100-based H20 die; FPSBench boost 1980 MHz (base 1830). 96GB variant assumed identical clocks - estimate."
   },
   "spec_sources": {
    "pcie": "https://getdeploying.com/reference/cloud-gpu/nvidia-h20",
-   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h100/"
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h100/",
+   "boost_clock_mhz": "https://fpsbench.com/gpu/nvidia-h20"
   },
   "na": [
    "tflops.fp4"
+  ],
+  "est": [
+   "boost_clock_mhz"
   ]
  },
  {
