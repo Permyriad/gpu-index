@@ -83,6 +83,18 @@ export default function App() {
   const [data, setData] = useState<Dataset | null>(null);
   const [s, update] = useHashState();
   const [showCols, setShowCols] = useState(false);
+  const [widths, setWidths] = useState<Record<string, number>>(() => { try { return JSON.parse(localStorage.getItem("gpuidx_colw") || "{}"); } catch { return {}; } });
+  useEffect(() => { try { localStorage.setItem("gpuidx_colw", JSON.stringify(widths)); } catch { /* storage unavailable */ } }, [widths]);
+  const startResize = (id: string, e: React.PointerEvent) => {
+    e.preventDefault(); e.stopPropagation();
+    const th = (e.currentTarget as HTMLElement).parentElement as HTMLElement;
+    const x0 = e.clientX, w0 = th.getBoundingClientRect().width;
+    const move = (ev: PointerEvent) => setWidths((w) => ({ ...w, [id]: Math.max(40, Math.round(w0 + ev.clientX - x0)) }));
+    const up = () => { window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+  };
+  const resetWidth = (id: string, e: React.MouseEvent) => { e.stopPropagation(); setWidths((w) => { const n = { ...w }; delete n[id]; return n; }); };
+  const wStyle = (id: string) => (widths[id] ? { width: widths[id], minWidth: widths[id], maxWidth: widths[id] } : undefined);
 
   useEffect(() => { fetch("/data.json").then((r) => r.json()).then(setData); }, []);
   const gpus = data?.gpus ?? [];
@@ -252,8 +264,9 @@ export default function App() {
                   {cols.map((c) => {
                     const si = s.sort.findIndex((x) => x.id === c.id);
                     return (
-                      <th key={c.id} className={c.numeric ? "num" : ""} title={c.title} onClick={(e) => clickSort(c.id, e.shiftKey)}>
+                      <th key={c.id} className={c.numeric ? "num" : ""} title={c.title} style={wStyle(c.id)} onClick={(e) => clickSort(c.id, e.shiftKey)}>
                         {c.label}{si >= 0 && <span className="sorted">{s.sort[si].dir < 0 ? "↓" : "↑"}{s.sort.length > 1 ? si + 1 : ""}</span>}
+                        <span className="resizer" title="Drag to resize · double-click to reset" onPointerDown={(e) => startResize(c.id, e)} onClick={(e) => e.stopPropagation()} onDoubleClick={(e) => resetWidth(c.id, e)} />
                       </th>
                     );
                   })}
@@ -264,7 +277,7 @@ export default function App() {
                   <tr key={g.slug} className={s.cmp.includes(g.slug) ? "picked" : ""}>
                     <td className="pick"><input type="checkbox" checked={s.cmp.includes(g.slug)} onChange={() => toggleCmp(g.slug)} /></td>
                     {cols.map((c) => (
-                      <td key={c.id} className={c.numeric ? "num" : ""}>
+                      <td key={c.id} className={`${c.numeric ? "num" : ""}${widths[c.id] ? " clip" : ""}`} style={wStyle(c.id)}>
                         {c.id === "name" ? <NameCell g={g} /> : c.id === "price" ? <PriceCell g={g} basis={s.basis} /> : c.id.startsWith("cheapest_") ? <OfferCell offers={c.id === "cheapest_used" ? g.offers?.used : g.offers?.new} /> : cell(c, g, s.basis)}
                       </td>
                     ))}
