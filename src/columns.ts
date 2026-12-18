@@ -38,6 +38,7 @@ export interface Column {
 
 const int = (v: number) => Math.round(v).toLocaleString("en-US");
 const dec = (d: number) => (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: v < 10 ? Math.min(d, 1) : 0 });
+const tfmt = (v: number) => (v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : int(v));
 const money = (v: number, b: PriceBasis) => currency(b) + int(v);
 const tf = (k: Precision) => (g: Gpu) => g.tflops?.[k] ?? null;
 
@@ -60,12 +61,12 @@ export const COLUMNS: Column[] = [
 
   { id: "fp64", label: "FP64", group: "Compute", numeric: true, get: tf("fp64"), fmt: dec(1), title: "Dense TFLOPS" },
   { id: "fp32", label: "FP32", group: "Compute", numeric: true, get: tf("fp32"), fmt: dec(1), title: "Dense TFLOPS", defaultOn: true },
-  { id: "tf32", label: "TF32", group: "Compute", numeric: true, get: tf("tf32"), fmt: dec(0), title: "Dense TFLOPS" },
-  { id: "bf16", label: "BF16", group: "Compute", numeric: true, get: tf("bf16"), fmt: dec(0), title: "Dense TFLOPS" },
-  { id: "fp16", label: "FP16", group: "Compute", numeric: true, get: tf("fp16"), fmt: dec(0), title: "Dense TFLOPS (tensor where available)", defaultOn: true },
-  { id: "fp8", label: "FP8", group: "Compute", numeric: true, get: tf("fp8"), fmt: dec(0), title: "Dense TFLOPS", defaultOn: true },
-  { id: "fp4", label: "FP4", group: "Compute", numeric: true, get: tf("fp4"), fmt: dec(0), title: "Dense TFLOPS" },
-  { id: "int8", label: "INT8", group: "Compute", numeric: true, get: tf("int8"), fmt: dec(0), title: "Dense TOPS" },
+  { id: "tf32", label: "TF32", group: "Compute", numeric: true, get: tf("tf32"), fmt: tfmt, title: "Dense TFLOPS" },
+  { id: "bf16", label: "BF16", group: "Compute", numeric: true, get: tf("bf16"), fmt: tfmt, title: "Dense TFLOPS" },
+  { id: "fp16", label: "FP16", group: "Compute", numeric: true, get: tf("fp16"), fmt: tfmt, title: "Dense TFLOPS (tensor where available)", defaultOn: true },
+  { id: "fp8", label: "FP8", group: "Compute", numeric: true, get: tf("fp8"), fmt: tfmt, title: "Dense TFLOPS", defaultOn: true },
+  { id: "fp4", label: "FP4", group: "Compute", numeric: true, get: tf("fp4"), fmt: tfmt, title: "Dense TFLOPS" },
+  { id: "int8", label: "INT8", group: "Compute", numeric: true, get: tf("int8"), fmt: tfmt, title: "Dense TOPS" },
 
   { id: "tdp_w", label: "TDP", group: "Power", numeric: true, get: (g) => g.tdp_w, fmt: (v) => `${int(v)} W`, defaultOn: true },
   { id: "power_cost", label: "Power $/yr", group: "Power", numeric: true, get: (g) => annualCost(g), fmt: (v) => `$${int(v)}`, title: "Expected annual electricity cost = TDP × hours/day × 365 × load × $/kWh (settings in the sidebar). Systems use whole-machine power.", defaultOn: true },
