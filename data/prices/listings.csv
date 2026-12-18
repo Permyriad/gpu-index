@@ -2529,3 +2529,19 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,nvidia-titan-xp-12gb,used,239.99,USD,private,ebay.com,https://www.ebay.com/itm/236012455488,NVIDIA GeForce GTX Titan XP 12GB GDDR5 PCIe 3.0 x16 High-End Graphics Card
 2026-12-18,nvidia-titan-xp-12gb,used,256,USD,private,ebay.com,https://www.ebay.com/itm/820292005639,Nvidia GeForce Titan XP 12GB GPU 900-1G611-2530-000 GDDR5X Graphics Card PG611
 2026-12-18,tenstorrent-wormhole-n300s,new,1179.64,USD,private,ebay.com,https://www.ebay.com/itm/407436089417,Tenstorrent Wormhole n300s
+2026-12-18,tenstorrent-blackhole-p100a,new,999,USD,shop,tenstorrent.com,https://tenstorrent.com/hardware/blackhole,Tenstorrent Blackhole p100a
+2026-12-18,tenstorrent-blackhole-p150a,new,1399,USD,shop,tenstorrent.com,https://tenstorrent.com/hardware/blackhole,Tenstorrent Blackhole p150a
+2026-12-18,tenstorrent-wormhole-n150s,new,999,USD,shop,tenstorrent.com,https://tenstorrent.com/hardware/wormhole,Tenstorrent Wormhole n150s
+2026-12-18,tenstorrent-wormhole-n300s,new,1399,USD,shop,tenstorrent.com,https://tenstorrent.com/hardware/wormhole,Tenstorrent Wormhole n300s
+2026-12-18,nvidia-geforce-rtx-3080-12gb,used,599.99,USD,private,ebay.com,https://www.ebay.com/itm/900177311803,PNY XLR8 Gaming REVEL Epic-X Triple Fan LHR GeForce RTX 3080 12GB - Smoke Odor
+2026-12-18,nvidia-geforce-rtx-3080-12gb,used,600,USD,private,ebay.com,https://www.ebay.com/itm/801054152996,MSI GeForce RTX 3080 VENTUS 3X PLUS 12G OC LHR 12GB GDDR6X Lightly Used
+2026-12-18,nvidia-geforce-rtx-3080-12gb,used,699,USD,private,ebay.com,https://www.ebay.com/itm/236595045221,MSI GeForce RTX 3080 GAMING Z TRIO 12G LHR Gaming Graphics Card
+2026-12-18,nvidia-geforce-rtx-5090-d-32gb,new,7204.98,USD,private,ebay.com,https://www.ebay.com/itm/820401073654,INNO3D GEFORCE RTX 5090D 32GB X3 NIGHT 16pin GDDR7 Graphics card Fast delivery
+2026-12-18,nvidia-geforce-rtx-5090-d-32gb,new,7925.5,USD,private,ebay.com,https://www.ebay.com/itm/206287012994,INNO3D GEFORCE RTX 5090D X3 NIGHT 32G 16pin GDDR7 Graphics card
+2026-12-18,nvidia-gh200-144gb-hbm3e,used,12449.95,USD,private,ebay.com,https://www.ebay.com/itm/336678901308,Nvidia 12V GH200 GraceHopper Superchip 699-2G530-0206-500 900-2G530-0060-000
+2026-12-18,nvidia-gh200-144gb-hbm3e,new,38500,USD,private,ebay.com,https://www.ebay.com/itm/920232364780,NVIDIA GH200 144GB
+2026-12-18,amd-radeon-rx-6600-8gb,used,240,USD,private,ebay.com,https://www.ebay.com/itm/960325148310,MSI MECH 2X AMD Radeon RX 6600 8GB WITH BOX / ORIGINAL PACKAGING
+2026-12-18,amd-radeon-rx-9060-8gb,used,450.1,USD,private,ebay.com,https://www.ebay.com/itm/198852909334,XFX Swift AMD Radeon RX 9060 8GB Graphics Card (ships from Canada)
+2026-12-18,amd-radeon-rx-9060-8gb,new,676.4,USD,private,ebay.com,https://www.ebay.com/itm/128228069217,XFX Swift AMD Radeon RX 9060 Gaming Edition 8GB GDDR6 (ships from Australia)
+2026-12-18,nvidia-geforce-gtx-1660-6gb,used,110,USD,private,ebay.com,https://www.ebay.com/itm/237253316511,MSI GeForce GTX 1660 Ventus XS 6G OC 6GB GDDR5 GPU Graphics Card
+2026-12-18,nvidia-geforce-gtx-1660-6gb,used,119,USD,private,ebay.com,https://www.ebay.com/itm/377734040579,EVGA GeForce GTX 1660 6GB GDDR5 PCIe x16 DirectX 12 HDMI/DP/DVI
