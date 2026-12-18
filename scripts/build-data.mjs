@@ -27,7 +27,8 @@ for (const r of await parseCsv("data/prices/listings.csv").catch(() => [])) {
   const rate = fx[r.currency];
   if (!rate) continue;
   offersDate = r.date > (offersDate ?? "") ? r.date : offersDate;
-  ((offers[r.slug] ??= {})[r.condition] ??= []).push({ eur: Number(r.price) / rate, url: r.url, title: r.title });
+  const bucket = /taobao\.com|tmall\.com/.test(r.url) ? "cn" : r.condition;
+  ((offers[r.slug] ??= {})[bucket] ??= []).push({ eur: Number(r.price) / rate, url: r.url, title: r.title });
 }
 function summariseOffers(list, m0) {
   if (!list?.length || !m0) return null;
@@ -51,6 +52,10 @@ const out = gpus.map((g) => {
   // Reference median across new+used, so a lone junk listing can't define a price.
   const ref = median([...(o.used || []), ...(o.new || [])].map((x) => x.eur));
   const ou = summariseOffers(o.used, ref), on = summariseOffers(o.new, ref);
+  // China (Taobao/Tmall): own reference median; never mixed into EU used/new medians.
+  // Cross-check against EU used median when available: China asks below 20% of it are deposits/fakes.
+  const cnList = (o.cn || []).filter((x) => !ou || x.eur >= ou.median * 0.2);
+  const oc = summariseOffers(cnList, median(cnList.map((x) => x.eur)));
   const e = { ...(ebay.gpus[g.slug] || {}) };
   // Live listing snapshot fills in until (or alongside) the API feed.
   if (!e.used && ou) e.used = { n: ou.n, median: ou.median, min: ou.cheapest[0].eur };
@@ -68,11 +73,13 @@ const out = gpus.map((g) => {
     sold_eur: e.sold?.median ?? null,
     sold_n: e.sold?.n ?? 0,
     community_new_eur: c.new ? Math.round(median(c.new)) : null,
+    cn_eur: oc?.median ?? null,
+    cn_n: oc?.n ?? 0,
     community_used_eur: c.used ? Math.round(median(c.used)) : null,
   };
   // "Best" street price for ratio columns: sold > used ask > community used > new > community new.
   prices.street_eur = prices.sold_eur ?? prices.used_eur ?? prices.community_used_eur ?? prices.new_eur ?? prices.community_new_eur ?? null;
-  return { ...g, prices, offers: { used: ou?.cheapest ?? [], new: on?.cheapest ?? [] } };
+  return { ...g, prices, offers: { used: ou?.cheapest ?? [], new: on?.cheapest ?? [], cn: oc?.cheapest ?? [] } };
 });
 
 await mkdir("public", { recursive: true });

@@ -72,6 +72,8 @@ export const COLUMNS: Column[] = [
   { id: "used_min", label: "Used min", group: "Price", numeric: true, get: (g) => g.prices.used_min_eur, fmt: (v) => `€${int(v)}` },
   { id: "cheapest_used", label: "Cheapest used", group: "Price", numeric: true, get: (g) => g.offers?.used?.[0]?.eur ?? null, fmt: (v) => `€${int(v)}`, title: "Cheapest live used offer (links to the listing)", defaultOn: true },
   { id: "cheapest_new", label: "Cheapest new", group: "Price", numeric: true, get: (g) => g.offers?.new?.[0]?.eur ?? null, fmt: (v) => `€${int(v)}`, title: "Cheapest live new offer (links to the listing)" },
+  { id: "cheapest_cn", label: "Cheapest China", group: "Price", numeric: true, get: (g) => g.offers?.cn?.[0]?.eur ?? null, fmt: (v) => `€${int(v)}`, title: "Cheapest Taobao/Tmall offer in EUR (ECB rate). Excludes shipping, forwarding agent and import VAT/duty.", defaultOn: true },
+  { id: "cn_median", label: "China median", group: "Price", numeric: true, get: (g) => g.prices.cn_eur, fmt: (v) => `€${int(v)}`, title: "Median Taobao/Tmall ask in EUR. Excludes shipping, forwarding and import VAT/duty." },
   { id: "msrp", label: "MSRP", group: "Price", numeric: true, get: (g) => g.prices.msrp_usd, fmt: (v) => `$${int(v)}` },
 
   { id: "per_gb", label: "Price/GB", group: "Value", numeric: true, get: (g, b) => per(price(g, b), g.memory_gb), fmt: (v, b) => currency(b) + dec(1)(v), title: "Price per GB of VRAM (lower is better)", defaultOn: true },

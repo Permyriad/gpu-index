@@ -253,7 +253,7 @@ export default function App() {
                     <td className="pick"><input type="checkbox" checked={s.cmp.includes(g.slug)} onChange={() => toggleCmp(g.slug)} /></td>
                     {cols.map((c) => (
                       <td key={c.id} className={c.numeric ? "num" : ""}>
-                        {c.id === "name" ? <NameCell g={g} /> : c.id === "price" ? <PriceCell g={g} basis={s.basis} /> : c.id.startsWith("cheapest_") ? <OfferCell offers={c.id === "cheapest_used" ? g.offers?.used : g.offers?.new} /> : cell(c, g, s.basis)}
+                        {c.id === "name" ? <NameCell g={g} /> : c.id === "price" ? <PriceCell g={g} basis={s.basis} /> : c.id.startsWith("cheapest_") ? <OfferCell offers={c.id === "cheapest_used" ? g.offers?.used : c.id === "cheapest_cn" ? g.offers?.cn : g.offers?.new} /> : cell(c, g, s.basis)}
                       </td>
                     ))}
                   </tr>

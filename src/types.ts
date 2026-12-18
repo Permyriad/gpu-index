@@ -12,6 +12,8 @@ export interface Prices {
   sold_n: number;
   community_new_eur: number | null;
   community_used_eur: number | null;
+  cn_eur: number | null;
+  cn_n: number;
   street_eur: number | null;
 }
 
@@ -38,7 +40,7 @@ export interface Gpu {
   tflops: Partial<Record<Precision, number | null>>;
   tflops_sparse: Partial<Record<Precision, number | null>>;
   prices: Prices;
-  offers?: { used: Offer[]; new: Offer[] };
+  offers?: { used: Offer[]; new: Offer[]; cn?: Offer[] };
 }
 
 export interface Offer { eur: number; url: string; title: string }
