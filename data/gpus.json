@@ -4756,7 +4756,7 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": null,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 3000,
   "pcie": null,
   "power_connector": null,
   "cooling": null,
@@ -4782,7 +4782,8 @@
    "form_factor": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html",
    "power_connector": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html",
    "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html",
-   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html"
+   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html",
+   "boost_clock_mhz": "https://www.nextplatform.com/2023/12/04/how-aws-can-undercut-nvidia-with-homegrown-ai-compute-engines/"
   },
   "spec_notes": {
    "process_nm": "estimate: TSMC 7nm per public reporting (SemiAnalysis/Next Platform coverage); not directly re-read this pass.",
@@ -4790,7 +4791,8 @@
    "form_factor": "Offered only in EC2 instances (Inf2 up to 12 chips / Trn1 16 chips); no discrete card sold.",
    "power_connector": "Cloud-only chip (EC2 instances only, no retail card/socket); no user-facing power connector.",
    "tflops.fp64": "Neuron architecture page lists FP32 as highest precision; no FP64 units.",
-   "tflops.fp4": "Neuron page lists INT8/FP16/BF16/cFP8/TF32/FP32 only; no FP4 on NeuronCore-v2."
+   "tflops.fp4": "Neuron page lists INT8/FP16/BF16/cFP8/TF32/FP32 only; no FP4 on NeuronCore-v2.",
+   "boost_clock_mhz": "NextPlatform: Inferentia2 clock is about the same as Trainium1's ~3 GHz (figure AWS disclosed for Trn1). Not an Inf2-specific AWS datasheet number."
   },
   "na": [
    "power_connector",
@@ -4815,8 +4817,8 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 3000,
+  "pcie": "PCIe 5.0",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -4841,7 +4843,9 @@
    "form_factor": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html",
    "power_connector": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html",
    "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html",
-   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html"
+   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html",
+   "boost_clock_mhz": "https://www.nextplatform.com/2023/12/04/how-aws-can-undercut-nvidia-with-homegrown-ai-compute-engines/",
+   "pcie": "https://www.nextplatform.com/2023/12/04/how-aws-can-undercut-nvidia-with-homegrown-ai-compute-engines/"
   },
   "spec_notes": {
    "process_nm": "estimate: TSMC 7nm per public reporting (SemiAnalysis/Next Platform coverage); not directly re-read this pass.",
@@ -4849,7 +4853,9 @@
    "form_factor": "Offered only in EC2 instances (Inf2 up to 12 chips / Trn1 16 chips); no discrete card sold.",
    "power_connector": "Cloud-only chip (EC2 instances only, no retail card/socket); no user-facing power connector.",
    "tflops.fp64": "Neuron architecture page lists FP32 as highest precision; no FP64 units.",
-   "tflops.fp4": "Neuron page lists INT8/FP16/BF16/cFP8/TF32/FP32 only; no FP4 on NeuronCore-v2."
+   "tflops.fp4": "Neuron page lists INT8/FP16/BF16/cFP8/TF32/FP32 only; no FP4 on NeuronCore-v2.",
+   "boost_clock_mhz": "NextPlatform: Trainium1 runs at about 3 GHz, a figure AWS disclosed.",
+   "pcie": "NextPlatform/allpcb describe Trainium1 as having a 'PCIe 5.0 form factor'; lane count not given."
   },
   "na": [
    "power_connector",
@@ -4870,12 +4876,12 @@
   "bus_width_bits": 4096,
   "bandwidth_gbs": 2900,
   "form_factor": "Cloud-only module",
-  "tdp_w": null,
+  "tdp_w": 500,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 5.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -4903,7 +4909,9 @@
    "form_factor": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
    "power_connector": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
    "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
-   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html"
+   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
+   "tdp_w": "https://newsletter.semianalysis.com/i/174558474/aws-trainium2-specifications-overview",
+   "pcie": "https://newsletter.semianalysis.com/i/174558474/aws-trainium2-specifications-overview"
   },
   "spec_notes": {
    "process_nm": "SemiAnalysis: Trn3 moves to N3P 'from N5 used for Trn2'.",
@@ -4912,7 +4920,9 @@
    "form_factor": "Offered only in EC2 Trn2 instances / UltraServers.",
    "power_connector": "Cloud-only chip (EC2 instances only, no retail card/socket); no user-facing power connector.",
    "tflops.fp64": "Neuron page lists FP32 as highest precision.",
-   "tflops.fp4": "Neuron page lists FP8/BF16/FP16/TF32/FP32 only; FP4 first appears in Trn3."
+   "tflops.fp4": "Neuron page lists FP8/BF16/FP16/TF32/FP32 only; FP4 first appears in Trn3.",
+   "tdp_w": "SemiAnalysis: '~500W chip'; not an AWS-published figure.",
+   "pcie": "SemiAnalysis: each compute tray links to the CPU tray via PCIe 5.0 x16 cable; scale-up lanes are PCIe Gen5 32 Gbps/lane."
   },
   "na": [
    "power_connector",
@@ -4988,11 +4998,11 @@
   "architecture": null,
   "process_nm": null,
   "launch_year": 2025,
-  "memory_gb": null,
-  "memory_type": null,
-  "bus_width_bits": null,
-  "bandwidth_gbs": null,
-  "form_factor": null,
+  "memory_gb": 288,
+  "memory_type": "HBM4",
+  "bus_width_bits": 16384,
+  "bandwidth_gbs": 19600,
+  "form_factor": "Custom",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": "Announced",
@@ -5007,13 +5017,39 @@
    "tf32": null,
    "bf16": null,
    "fp16": null,
-   "fp8": null,
+   "fp8": 7551,
    "fp6": null,
-   "fp4": null,
+   "fp4": 15102,
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://aws.amazon.com/ai/machine-learning/trainium"
+  "datasheet": "https://aws.amazon.com/ai/machine-learning/trainium",
+  "spec_sources": {
+   "memory_gb": "https://www.nextplatform.com/compute/2025/12/03/with-trainium4-aws-will-crank-up-everything-but-the-clocks/1700879",
+   "memory_type": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
+   "bus_width_bits": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
+   "bandwidth_gbs": "https://www.nextplatform.com/compute/2025/12/03/with-trainium4-aws-will-crank-up-everything-but-the-clocks/1700879",
+   "form_factor": "https://www.theregister.com/2025/12/02/amazon_nvidia_trainium/",
+   "power_connector": "https://www.theregister.com/2025/12/02/amazon_nvidia_trainium/",
+   "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
+   "tflops.fp8": "https://www.theregister.com/2025/12/02/amazon_nvidia_trainium/",
+   "tflops.fp4": "https://www.theregister.com/2025/12/02/amazon_nvidia_trainium/"
+  },
+  "spec_notes": {
+   "memory_gb": "Derived from AWS claim of 2x Trainium3 capacity (144 GB x 2); NextPlatform states the implication. SemiAnalysis: 8 stacks HBM4.",
+   "memory_type": "SemiAnalysis: Trainium4 uses 8 stacks of HBM4.",
+   "bus_width_bits": "Derived: 8 HBM4 stacks x 2048-bit JEDEC HBM4 interface; consistent with ~19.6 TB/s. Stack count from SemiAnalysis.",
+   "bandwidth_gbs": "Derived: AWS claims 4x Trainium3's 4.9 TB/s (NextPlatform: ~19.6 TB/s implied). Claim not a datasheet.",
+   "form_factor": "Rack-scale NVLink Fusion/UALink system; not a card.",
+   "power_connector": "Custom rack-scale module; not sold as a card.",
+   "tflops.fp64": "No Trainium generation (incl. Trn3 spec) lists FP64; none announced for Trn4.",
+   "tflops.fp8": "Derived: AWS claims 3x Trainium3 FP8 (2517 TFLOPS x 3). Register says unclear if per-chip or per-rack; NextPlatform reads it as vs the Trn3 chip. Not a datasheet value.",
+   "tflops.fp4": "Derived: AWS claims 6x Trainium3 FP4 (2517 TFLOPS x 6); same per-chip/per-rack caveat. Not a datasheet value."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64"
+  ]
  },
  {
   "slug": "baidu-kunlun-p800",
@@ -5463,7 +5499,7 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1200,
   "pcie": "5.0 x16",
   "power_connector": "12V-2x6 (16-pin)",
   "cooling": null,
@@ -5496,7 +5532,8 @@
    "tflops.bf16": "https://chipsandcheese.com/p/d-matrix-corsair-256gb-of-lpddr-for",
    "tflops.fp16": "https://chipsandcheese.com/p/d-matrix-corsair-256gb-of-lpddr-for",
    "tflops.fp8": "https://d-matrix.ai/pdf/d-Matrix-Corsair-Product-Brief-FINAL.pdf",
-   "tflops.fp4": "https://d-matrix.ai/pdf/d-Matrix-Corsair-Product-Brief-FINAL.pdf"
+   "tflops.fp4": "https://d-matrix.ai/pdf/d-Matrix-Corsair-Product-Brief-FINAL.pdf",
+   "boost_clock_mhz": "https://www.servethehome.com/d-matrix-corsair-in-memory-computing-for-ai-inference-at-hot-chips-2025/"
   },
   "spec_notes": {
    "process_nm": "TSMC 6nm per Hot Chips 2025 coverage (not directly re-verified this pass)",
@@ -5513,7 +5550,8 @@
    "tflops.bf16": "estimate: MXINT16 600 TFLOPS per card used as 16-bit proxy; true BF16 rate not published",
    "tflops.fp16": "estimate: MXINT16 600 TFLOPS per card used as 16-bit proxy; true FP16 rate not published",
    "tflops.fp8": "matrix formats are MXINT8/MXINT4 (integer block-scaled), not FP8",
-   "tflops.fp4": "matrix format is MXINT4 (9600 TOPS), not FP4"
+   "tflops.fp4": "matrix format is MXINT4 (9600 TOPS), not FP4",
+   "boost_clock_mhz": "ServeTheHome: 275 W at 800 MHz and 550 W at 1.2 GHz operating points; 1.2 GHz taken as top clock."
   },
   "est": [
    "power_connector",
@@ -5689,17 +5727,17 @@
   "family": "Furiosa RNGD",
   "architecture": "Tensor Contraction Processor",
   "process_nm": 5,
-  "launch_year": null,
+  "launch_year": 2024,
   "memory_gb": 48,
   "memory_type": "HBM3",
-  "bus_width_bits": null,
+  "bus_width_bits": 2048,
   "bandwidth_gbs": 1500,
   "form_factor": "PCIe",
   "tdp_w": 180,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1000,
   "pcie": "5.0 x16",
   "power_connector": "12VHPWR",
   "cooling": "Passive",
@@ -5716,7 +5754,31 @@
    "int4": 1024
   },
   "tflops_sparse": {},
-  "datasheet": "https://furiosa.ai/rngd"
+  "datasheet": "https://furiosa.ai/rngd",
+  "spec_sources": {
+   "launch_year": "https://chipsandcheese.com/p/furiosaais-rngd-at-hot-chips-2024-accelerating-ai-with-a-more-flexible-primitive",
+   "bus_width_bits": "https://chipsandcheese.com/p/furiosaais-rngd-at-hot-chips-2024-accelerating-ai-with-a-more-flexible-primitive",
+   "boost_clock_mhz": "https://developer.furiosa.ai/latest/en/overview/rngd.html",
+   "tflops.fp64": "https://chipsandcheese.com/p/furiosaais-rngd-at-hot-chips-2024-accelerating-ai-with-a-more-flexible-primitive",
+   "tflops.tf32": "https://developer.furiosa.ai/latest/en/overview/rngd.html",
+   "tflops.fp4": "https://developer.furiosa.ai/latest/en/overview/rngd.html",
+   "tflops.fp16": "https://developer.furiosa.ai/latest/en/overview/rngd.html"
+  },
+  "spec_notes": {
+   "launch_year": "Silicon unveiled at Hot Chips 2024 (announcement year); volume availability later.",
+   "bus_width_bits": "2 HBM3 stacks (Chips and Cheese) x 1024 bit; 1.5 TB/s at ~6 Gbps matches.",
+   "boost_clock_mhz": "1.0 GHz clock per FuriosaAI developer docs.",
+   "tflops.fp64": "No FP64 units; Contraction Engine is INT4/INT8/FP8/BF16, Vector Engine FP32/INT32",
+   "tflops.tf32": "TF32 is NVIDIA-only; vendor lists BF16/FP8/INT8/INT4",
+   "tflops.fp4": "No FP4; lowest precision is INT4 (1024 TOPS)",
+   "tflops.fp16": "FP16 is not a listed native format (BF16 256, FP8 512, INT8 512, INT4 1024 only)"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp4",
+   "tflops.fp16"
+  ]
  },
  {
   "slug": "google-tpu-8i",
@@ -5724,13 +5786,13 @@
   "vendor": "Google",
   "family": "Google TPU 8i",
   "architecture": "TPU 8",
-  "process_nm": null,
+  "process_nm": 3,
   "launch_year": 2026,
   "memory_gb": 288,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM3e",
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 8601,
-  "form_factor": null,
+  "form_factor": "Custom",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": "Announced",
@@ -5751,7 +5813,33 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "process_nm": "https://www.tomshardware.com/tech-industry/semiconductors/google-splits-its-tpu-into-two-chips-for-the-first-time-with-training-and-inference-variants",
+   "memory_type": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "bus_width_bits": "https://www.storagereview.com/news/google-announces-tpu-v8t-sunfish-and-tpu-v8i-zebrafish",
+   "tflops.fp64": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "tflops.tf32": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "power_connector": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "form_factor": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "tflops.fp16": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive"
+  },
+  "spec_notes": {
+   "process_nm": "Tom's Hardware: TSMC N3 family. CONFLICT: The Next Web and a Google codelab report say TSMC 2 nm (TNW: 'late 2027'); Google has not published the node.",
+   "memory_type": "288 GB HBM3E per Google deep-dive/Tom's.",
+   "bus_width_bits": "Derived: 8 HBM3e stacks of 36 GB (four per TensorCore, two TensorCores; StorageReview) x 1024 bit; 8,601 GB/s = ~8.4 Gbps/pin.",
+   "tflops.fp64": "No FP64 rate published; TPU matrix units are bf16/int8/fp8-class.",
+   "tflops.tf32": "Non-NVIDIA chip; no TF32 format.",
+   "power_connector": "Cloud-only Google TPU module/board; not sold as a card.",
+   "form_factor": "Cloud-only: available only as Google Cloud TPU VMs/pods; not sold as a card.",
+   "tflops.fp16": "Google spec tables list bf16 (plus int8/fp8/fp4 where present) only; MXU is bf16, no FP16 peak published."
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "power_connector",
+   "tflops.fp16"
+  ]
  },
  {
   "slug": "google-tpu-8t",
@@ -5759,13 +5847,13 @@
   "vendor": "Google",
   "family": "Google TPU 8t",
   "architecture": "TPU 8",
-  "process_nm": null,
+  "process_nm": 3,
   "launch_year": 2026,
   "memory_gb": 216,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 6144,
   "bandwidth_gbs": 6528,
-  "form_factor": null,
+  "form_factor": "Custom",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": "Announced",
@@ -5786,7 +5874,31 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "process_nm": "https://www.tomshardware.com/tech-industry/semiconductors/google-splits-its-tpu-into-two-chips-for-the-first-time-with-training-and-inference-variants",
+   "bus_width_bits": "https://www.storagereview.com/news/google-announces-tpu-v8t-sunfish-and-tpu-v8i-zebrafish",
+   "tflops.fp64": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "tflops.tf32": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "power_connector": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "form_factor": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
+   "tflops.fp16": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive"
+  },
+  "spec_notes": {
+   "process_nm": "Tom's Hardware: TSMC N3 family. CONFLICT: The Next Web and a Google codelab report say TSMC 2 nm; Google has not published the node.",
+   "bus_width_bits": "Derived: 6 stacks of 12-high HBM3e (36 GB each = 216 GB; StorageReview) x 1024 bit; 6,528 GB/s = 8.5 Gbps/pin.",
+   "tflops.fp64": "No FP64 rate published; TPU matrix units are bf16/int8/fp8-class.",
+   "tflops.tf32": "Non-NVIDIA chip; no TF32 format.",
+   "power_connector": "Cloud-only Google TPU module/board; not sold as a card.",
+   "form_factor": "Cloud-only: available only as Google Cloud TPU VMs/pods; not sold as a card.",
+   "tflops.fp16": "Google spec tables list bf16 (plus int8/fp8/fp4 where present) only; MXU is bf16, no FP16 peak published."
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "power_connector",
+   "tflops.fp16"
+  ]
  },
  {
   "slug": "google-tpu-v3-32gb",
@@ -5886,7 +5998,7 @@
   "availability": null,
   "sparsity": null,
   "boost_clock_mhz": 1050,
-  "pcie": null,
+  "pcie": "PCIe 3.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -5922,7 +6034,8 @@
    "tflops.fp32": "https://arxiv.org/pdf/2304.01433",
    "tflops.fp16": "https://arxiv.org/pdf/2304.01433",
    "tflops.fp8": "https://arxiv.org/pdf/2304.01433",
-   "tflops.fp4": "https://arxiv.org/pdf/2304.01433"
+   "tflops.fp4": "https://arxiv.org/pdf/2304.01433",
+   "pcie": "https://docs.cloud.google.com/tpu/docs/v4"
   },
   "spec_notes": {
    "tflops.fp64": "No FP64 units on TPU MXU/VPU; FP64 only software-emulated",
@@ -5936,7 +6049,8 @@
    "tflops.fp32": "derived: bf16 peak / 6 (XLA HIGHEST fp32 matmul = 6 bf16 passes); estimate, Google publishes no native fp32 peak",
    "tflops.fp16": "TPU v4 supports bf16/int8; no native fp16",
    "tflops.fp8": "Not supported on TPU v4 (Table 4: 275 TFLOPS bf16 or int8 only)",
-   "tflops.fp4": "Not supported on TPU v4 (Table 4: 275 TFLOPS bf16 or int8 only)"
+   "tflops.fp4": "Not supported on TPU v4 (Table 4: 275 TFLOPS bf16 or int8 only)",
+   "pcie": "Google v4 doc: 'x16 PCIE gen3 interface to host (direct connect)'."
   },
   "est": [
    "tdp_w",
@@ -6248,7 +6362,7 @@
   "availability": null,
   "sparsity": null,
   "boost_clock_mhz": 1850,
-  "pcie": null,
+  "pcie": "PCIe 4.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -6272,7 +6386,7 @@
    "form_factor": "https://docs.graphcore.ai/projects/bow-2000-datasheet/en/latest/product-description.html",
    "tdp_w": "https://docs.graphcore.ai/projects/bow-2000-datasheet/en/latest/product-description.html",
    "boost_clock_mhz": "https://docs.graphcore.ai/projects/bow-2000-datasheet/en/latest/product-description.html",
-   "pcie": "https://docs.graphcore.ai/projects/bow-2000-datasheet/en/latest/product-description.html",
+   "pcie": "https://www.graphcore.ai/bow-processors",
    "power_connector": "https://docs.graphcore.ai/projects/bow-2000-datasheet/en/latest/product-description.html",
    "tflops.fp64": "https://www.graphcore.ai/bow-processors",
    "tflops.tf32": "https://www.graphcore.ai/bow-processors",
@@ -6289,7 +6403,7 @@
    "form_factor": "Bow ships only in Bow-2000, no standalone card",
    "tdp_w": "estimate: C600 185 W typical at 1.5 GHz x (1.85/1.5) ~ 228 W; Bow-2000 caps 1700 W for 4 IPUs + system",
    "boost_clock_mhz": "1.85 GHz IPU frequency",
-   "pcie": "Bow-2000 uses 100GbE RoCE host/fabric links, no PCIe slot",
+   "pcie": "Graphcore Bow page: PCIe Gen4 x16, 64 GB/s bidirectional host bandwidth.",
    "power_connector": "Bow-2000 has 2x1500W hot-plug PSUs",
    "tflops.fp64": "no FP64 hardware",
    "tflops.tf32": "TF32 is NVIDIA-only",
@@ -9202,7 +9316,9 @@
    "power_connector": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
    "tflops.fp64": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
    "tflops.fp32": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
-   "tflops.tf32": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/"
+   "tflops.tf32": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.fp8": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.fp4": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/"
   },
   "spec_notes": {
    "bus_width_bits": "derived: 204.8 GB/s LPDDR5 / 6.4 Gbps per pin x 8 = 256 bit.",
@@ -9210,12 +9326,16 @@
    "power_connector": "Rack-integrated module; no discrete connector (90 W TDP).",
    "tflops.fp64": "Only INT8/FP16/BF16/FP32 listed; no FP64.",
    "tflops.fp32": "Vector/SIMD core FP32 per Meta blog (GEMM engine does not run FP32).",
-   "tflops.tf32": "TF32 is NVIDIA-only."
+   "tflops.tf32": "TF32 is NVIDIA-only.",
+   "tflops.fp8": "Meta lists INT8 and FP16/BF16 only; no FP8.",
+   "tflops.fp4": "Meta lists INT8 and FP16/BF16 only; no FP4."
   },
   "na": [
    "power_connector",
    "tflops.fp64",
-   "tflops.tf32"
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
   ]
  },
  {
@@ -9230,7 +9350,7 @@
   "memory_type": "HBM",
   "bus_width_bits": 6144,
   "bandwidth_gbs": 6100,
-  "form_factor": null,
+  "form_factor": "Custom",
   "tdp_w": 800,
   "segment": "datacenter",
   "availability": null,
@@ -9260,19 +9380,24 @@
    "tflops.fp64": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
    "tflops.tf32": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
    "tflops.fp16": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
-   "tflops.fp4": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference"
+   "tflops.fp4": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "form_factor": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "power_connector": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference"
   },
   "spec_notes": {
    "bus_width_bits": "estimate: 216GB HBM3E = 6 x 36GB stacks x 1024 bit; implies ~7.9 Gbps at the stated 6.1 TB/s.",
    "tflops.fp64": "Listed datatypes are MX4/MX8/FP8/BF16 only.",
    "tflops.tf32": "TF32 is NVIDIA-only.",
    "tflops.fp16": "derived: same tensor unit as published BF16 0.6 PFLOPS = 600.",
-   "tflops.fp4": "Tom's Hardware spec table shows '-' for MX4 on MTIA 300 (MX4 starts at later generations)."
+   "tflops.fp4": "Tom's Hardware spec table shows '-' for MX4 on MTIA 300 (MX4 starts at later generations).",
+   "form_factor": "Module in shared Meta chassis/rack (MTIA 400/450/500 use the same chassis); module TDP quoted; not a card.",
+   "power_connector": "Custom rack module; no card power connector."
   },
   "na": [
    "tflops.fp64",
    "tflops.tf32",
-   "tflops.fp4"
+   "tflops.fp4",
+   "power_connector"
   ]
  },
  {
@@ -9287,7 +9412,7 @@
   "memory_type": "HBM",
   "bus_width_bits": null,
   "bandwidth_gbs": 9200,
-  "form_factor": null,
+  "form_factor": "Custom",
   "tdp_w": 1200,
   "segment": "datacenter",
   "availability": "Announced",
@@ -9308,7 +9433,24 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions"
+  "datasheet": "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions",
+  "spec_sources": {
+   "form_factor": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "power_connector": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "tflops.fp64": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "tflops.tf32": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference"
+  },
+  "spec_notes": {
+   "form_factor": "Module in shared Meta chassis/rack (MTIA 400/450/500 use the same chassis); module TDP quoted; not a card.",
+   "power_connector": "Custom rack module; no card power connector.",
+   "tflops.fp64": "Meta publishes MX4/FP8/BF16 only; no FP64.",
+   "tflops.tf32": "Non-NVIDIA chip; no TF32 format."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "meta-mtia-450",
@@ -9322,7 +9464,7 @@
   "memory_type": "HBM",
   "bus_width_bits": null,
   "bandwidth_gbs": 18400,
-  "form_factor": null,
+  "form_factor": "Custom",
   "tdp_w": 1400,
   "segment": "datacenter",
   "availability": "Announced",
@@ -9343,7 +9485,24 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions"
+  "datasheet": "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions",
+  "spec_sources": {
+   "form_factor": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "power_connector": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "tflops.fp64": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "tflops.tf32": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference"
+  },
+  "spec_notes": {
+   "form_factor": "Module in shared Meta chassis/rack (MTIA 400/450/500 use the same chassis); module TDP quoted; not a card.",
+   "power_connector": "Custom rack module; no card power connector.",
+   "tflops.fp64": "Meta publishes MX4/FP8/BF16 only; no FP64.",
+   "tflops.tf32": "Non-NVIDIA chip; no TF32 format."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "metax-c500",
@@ -9627,7 +9786,7 @@
   "launch_year": 2023,
   "memory_gb": 64,
   "memory_type": "HBM2e",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 1800,
   "form_factor": "Custom",
   "tdp_w": 500,
@@ -9656,14 +9815,16 @@
    "power_connector": "https://techpowerup.com/326105/microsoft-unveils-new-details-on-maia-100-its-first-custom-ai-chip",
    "tflops.fp64": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
    "tflops.tf32": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
-   "tflops.fp16": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf"
+   "tflops.fp16": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
+   "bus_width_bits": "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/inside-maia-100-revolutionizing-ai-workloads-with-microsofts-custom-ai-accelerator/4229118"
   },
   "spec_notes": {
    "architecture": "Hot Chips 2024 deck names the chip/architecture Maia 100.",
    "power_connector": "Custom liquid-cooled rack sidekick; no discrete connector.",
    "tflops.fp64": "Tensor/vector units are MX/BF16/FP32 only.",
    "tflops.tf32": "TF32 is NVIDIA-only.",
-   "tflops.fp16": "estimate: assumed equal to BF16 on same tensor unit."
+   "tflops.fp16": "estimate: assumed equal to BF16 on same tensor unit.",
+   "bus_width_bits": "Derived: 4 HBM2E stacks x 1024 bit (Microsoft); 1.8 TB/s = ~3.5 Gbps/pin."
   },
   "na": [
    "power_connector",
@@ -9736,12 +9897,12 @@
   "name": "Microsoft Maia 300",
   "vendor": "Microsoft",
   "family": "Microsoft Maia 300",
-  "architecture": null,
+  "architecture": "Maia (inference-first software-defined dataflow)",
   "process_nm": 2,
   "launch_year": 2026,
   "memory_gb": 288,
   "memory_type": "HBM4",
-  "bus_width_bits": null,
+  "bus_width_bits": 16384,
   "bandwidth_gbs": 18000,
   "form_factor": "Custom",
   "tdp_w": 950,
@@ -9764,7 +9925,26 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments"
+  "datasheet": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments",
+  "spec_sources": {
+   "architecture": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/",
+   "bus_width_bits": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/",
+   "power_connector": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/",
+   "tflops.fp64": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/",
+   "tflops.tf32": "https://blogs.microsoft.com/blog/2026/10/12/microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments/"
+  },
+  "spec_notes": {
+   "architecture": "Microsoft hasn't given a named architecture; blog describes an 'inference-first' software-defined dataflow design.",
+   "bus_width_bits": "Derived: 8 HBM4 stacks (Microsoft) x 2048-bit HBM4 interface; 18.0 TB/s = ~8.8 Gbps/pin.",
+   "power_connector": "Custom rack module (950 W TDP, 96-accelerator rack); no card connector.",
+   "tflops.fp64": "Microsoft quotes MXFP4/FP8 only; no FP64.",
+   "tflops.tf32": "Non-NVIDIA chip; no TF32 format."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "moore-threads-s3000-32gb",
@@ -19081,7 +19261,7 @@
   "launch_year": 2026,
   "memory_gb": 216,
   "memory_type": "HBM4",
-  "bus_width_bits": null,
+  "bus_width_bits": 12288,
   "bandwidth_gbs": 15400,
   "form_factor": "Custom",
   "tdp_w": 700,
@@ -19104,7 +19284,22 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://servethehome.com/openai-jalapeno-asic-at-hot-chips-2026"
+  "datasheet": "https://servethehome.com/openai-jalapeno-asic-at-hot-chips-2026",
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "spec_sources": {
+   "power_connector": "https://www.servethehome.com/openai-jalapeno-asic-at-hot-chips-2026/",
+   "tflops.fp64": "https://www.servethehome.com/openai-jalapeno-asic-at-hot-chips-2026/",
+   "tflops.tf32": "https://www.servethehome.com/openai-jalapeno-asic-at-hot-chips-2026/"
+  },
+  "spec_notes": {
+   "power_connector": "Custom rack accelerator (700 W package TDP, Ethernet scale-up); no card connector.",
+   "tflops.fp64": "OpenAI quotes MXFP4/FP8 only; no FP64.",
+   "tflops.tf32": "Non-NVIDIA chip; no TF32 format."
+  }
  },
  {
   "slug": "positron-asimov",
@@ -19367,11 +19562,11 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": "Gen4 x16",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 13.6,
    "tf32": null,
    "bf16": null,
    "fp16": 288,
@@ -19387,19 +19582,33 @@
    "tflops.fp64": "https://www.qualcomm.com/artificial-intelligence/data-center/cloud-ai-100-ultra",
    "tflops.tf32": "https://www.qualcomm.com/artificial-intelligence/data-center/cloud-ai-100-ultra",
    "tflops.fp16": "https://www.qualcomm.com/artificial-intelligence/data-center/cloud-ai-100-ultra",
-   "tflops.fp4": "https://www.qualcomm.com/artificial-intelligence/data-center/cloud-ai-100-ultra"
+   "tflops.fp4": "https://www.qualcomm.com/artificial-intelligence/data-center/cloud-ai-100-ultra",
+   "power_connector": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Prod-Brief-QCOM-Cloud-AI-100-Ultra.pdf",
+   "tflops.fp32": "https://quic.github.io/cloud-ai-sdk-pages/1.19/Getting-Started/Architecture",
+   "tflops.bf16": "https://quic.github.io/cloud-ai-sdk-pages/1.19/Getting-Started/Architecture",
+   "tflops.fp8": "https://quic.github.io/cloud-ai-sdk-pages/1.19/Getting-Started/Architecture"
   },
   "spec_notes": {
    "bus_width_bits": "Computed: 4 SoCs x 4 channels x 64-bit LPDDR4X (SDK architecture page); consistent with 548 GB/s at LPDDR4X-4266 (1024b x 4.266 GT/s / 8 = 546 GB/s)",
    "tflops.fp64": "Datasheet lists only INT8 and FP16; no FP64 units documented",
    "tflops.tf32": "Non-NVIDIA part; TF32 not listed",
    "tflops.fp16": "Vendor: up to 288 TFLOPS FP16",
-   "tflops.fp4": "No FP4 support listed; 7nm 2021-era design"
+   "tflops.fp4": "No FP4 support listed; 7nm 2021-era design",
+   "power_connector": "Estimate: vendor brief gives only 150 W TDP and PCIe FH3/4L form factor, no connector; 150 W exceeds the 75 W slot budget so one 8-pin aux is the likely requirement. Not vendor-confirmed",
+   "tflops.fp32": "Derived, estimate: SDK says FP32 runs on vector unit only; assumed half the 256 MAC/clk/core 16-bit vector rate = 128 MAC/clk x 2 x 64 cores x 0.83 GHz = 13.6. Vendor does not publish FP32",
+   "tflops.bf16": "SDK architecture lists tensor unit data types FP16/INT8 (FP32 vector only); BF16 not supported natively",
+   "tflops.fp8": "No native FP8 compute in tensor unit (FP16 and INT8 only); Qualcomm micro-scaling formats are storage/weight compression computed in FP16"
   },
   "na": [
    "tflops.fp64",
    "tflops.tf32",
-   "tflops.fp4"
+   "tflops.fp4",
+   "tflops.bf16",
+   "tflops.fp8"
+  ],
+  "est": [
+   "power_connector",
+   "tflops.fp32"
   ]
  },
  {
@@ -19443,7 +19652,9 @@
    "tflops.fp64": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf",
    "tflops.tf32": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf",
    "tflops.fp8": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf",
-   "tflops.fp4": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf"
+   "tflops.fp4": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf",
+   "tflops.fp32": "https://rebellions.ai/wp-content/uploads/2023/09/Rebellions_ATOMProduct_Brief_v.3.1.pdf",
+   "tflops.bf16": "https://rebellions.ai/wp-content/uploads/2023/09/Rebellions_ATOMProduct_Brief_v.3.1.pdf"
   },
   "spec_notes": {
    "process_nm": "ATOM SoC is 5nm Samsung EUV per vendor brief (Next Platform says TSMC 5nm; vendor brief used)",
@@ -19451,13 +19662,17 @@
    "tflops.fp64": "Datasheet lists FP16/INT8/INT4 only",
    "tflops.tf32": "Non-NVIDIA part; TF32 not listed",
    "tflops.fp8": "Vendor datasheets list FP16, INT8, INT4 only; no FP8",
-   "tflops.fp4": "Vendor datasheets list FP16, INT8, INT4 only; no FP4"
+   "tflops.fp4": "Vendor datasheets list FP16, INT8, INT4 only; no FP4",
+   "tflops.fp32": "Vendor briefs list only FP16 and INT8 data types; FP32 not a supported compute format",
+   "tflops.bf16": "Vendor briefs list only FP16 and INT8 data types; BF16 not listed"
   },
   "na": [
    "tflops.fp64",
    "tflops.tf32",
    "tflops.fp8",
-   "tflops.fp4"
+   "tflops.fp4",
+   "tflops.fp32",
+   "tflops.bf16"
   ]
  },
  {
@@ -19520,15 +19735,15 @@
   "launch_year": 2023,
   "memory_gb": 64,
   "memory_type": "HBM",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 1800,
   "form_factor": "Custom",
-  "tdp_w": null,
+  "tdp_w": 625,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 1870,
+  "pcie": "PCIe 5.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -19552,7 +19767,11 @@
    "tflops.tf32": "https://arxiv.org/html/2405.07518v2",
    "tflops.fp16": "https://tollbit.nextplatform.com/ai/2026/02/25/sambanova-pits-its-engineering-against-nvidia-for-agentic-ai/4092613",
    "tflops.fp8": "https://tollbit.nextplatform.com/ai/2026/02/25/sambanova-pits-its-engineering-against-nvidia-for-agentic-ai/4092613",
-   "tflops.fp4": "https://arxiv.org/html/2405.07518v2"
+   "tflops.fp4": "https://arxiv.org/html/2405.07518v2",
+   "bus_width_bits": "https://arxiv.org/html/2405.07518v2",
+   "tdp_w": "https://sambanova.ai/hubfs/SambaNova%20SN40%20RDU.pdf",
+   "boost_clock_mhz": "https://arxiv.org/html/2405.07518v2",
+   "pcie": "https://arxiv.org/html/2405.07518v2"
   },
   "spec_notes": {
    "launch_year": "Announced 2023-09-19",
@@ -19562,7 +19781,11 @@
    "tflops.tf32": "Non-NVIDIA; not listed",
    "tflops.fp16": "Next Platform compares SN50 to SN40L 'FP16' performance; vendor's headline 638 TFLOPS peak is BF16, treated as the half-precision rate",
    "tflops.fp8": "Next Platform: FP8 is new with SN50 (doubles throughput), SN40L lacks it",
-   "tflops.fp4": "Not supported"
+   "tflops.fp4": "Not supported",
+   "bus_width_bits": "Derived, estimate: 64 GB HBM3 = 4 stacks x 16 GB (8-Hi) x 1024-bit = 4096; implies 1.8 TB/s / 4096 bit = ~3.5 Gbps/pin. Paper gives capacity and bandwidth but not stack count",
+   "tdp_w": "Estimate: vendor gives ~10 kW average per SambaRack of 16 SN40L RDUs -> 10000/16 = 625 W per RDU including share of host/networking/fans, so true chip TDP is lower. No per-socket TDP published",
+   "boost_clock_mhz": "Estimate: paper says only 'under 2 GHz'; analyst estimate ~1.87 GHz (Next Platform) recorded in first pass",
+   "pcie": "Estimate: paper states PCIe link to x86 host but no generation/lanes; TSMC 5nm 2023 part assumed Gen5 x16. Not vendor-confirmed"
   },
   "na": [
    "power_connector",
@@ -19570,6 +19793,12 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
+  ],
+  "est": [
+   "bus_width_bits",
+   "tdp_w",
+   "boost_clock_mhz",
+   "pcie"
   ]
  },
  {
@@ -19833,14 +20062,14 @@
   "cooling": "Active",
   "tflops": {
    "fp64": null,
-   "fp32": null,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "fp32": 10.4,
+   "tf32": 166,
+   "bf16": 166,
+   "fp16": 166,
    "fp8": 664,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 664
   },
   "tflops_sparse": {},
   "datasheet": "https://tenstorrent.com/hardware/blackhole",
@@ -19849,15 +20078,40 @@
    "launch_year": "https://techpowerup.com/335042/tenstorrent-launches-blackhole-developer-products-at-tenstorrent-dev-day",
    "bus_width_bits": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
    "boost_clock_mhz": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
-   "power_connector": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt"
+   "power_connector": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.fp64": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.fp32": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.tf32": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.fp16": "https://riscv.epcc.ed.ac.uk/assets/files/hpcasia25/Tenstorrent.pdf",
+   "tflops.bf16": "https://riscv.epcc.ed.ac.uk/assets/files/hpcasia25/Tenstorrent.pdf",
+   "tflops.fp4": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.int8": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt"
   },
   "spec_notes": {
    "process_nm": "Blackhole is 6nm (also TechPowerUp: cards moved to 6nm)",
    "launch_year": "Launched at Tenstorrent Dev Day 2025-04-03",
    "bus_width_bits": "Computed: 448 GB/s / (16 GT/s / 8) = 224-bit; 7 x 32-bit channels",
    "boost_clock_mhz": "AI clock up to 1.35 GHz",
-   "power_connector": "Vendor: 1x 12+4-pin 12V-2x6, ATX 3.1 PSU"
-  }
+   "power_connector": "Vendor: 1x 12+4-pin 12V-2x6, ATX 3.1 PSU",
+   "tflops.fp64": "No FP64 in Tensix math or SFPU; FP64 only in scalar RISC-V host-class cores, not an accelerator compute rate",
+   "tflops.fp32": "Derived, estimate: SFPU FP32 vector FMA = 120 Tensix x 32 lanes x 2 FLOP x 1.35 GHz = 10.4 TFLOPS. Matrix FPU does not do native FP32 (FP32 is output/accumulate only per docs)",
+   "tflops.tf32": "Derived, estimate: TF32 has FP16-width 10-bit mantissa so assumed same matrix rate as FP16 = 120 x 1.35 GHz x 1024 FLOP/clk",
+   "tflops.fp16": "Derived: 120 Tensix x 1.35 GHz x 1024 FLOP/clk = 165.9. 1024/clk/core is Wormhole's vendor FP16 rate (74 TF = 72 x 1.0 GHz x 1024); Blackhole 664 is the FP8 rate (4096/clk), half-rate block FP8 and qu",
+   "tflops.bf16": "Derived, estimate: same as FP16 following vendor convention that BF16 = FP16 row (arXiv 2505.06085 lists Wormhole BF16 = n300 FP16 131)",
+   "tflops.fp4": "BLOCKFP4 is a storage/block format unpacked into the same Tensix matrix pipeline; no separate FP4 compute rate exists",
+   "tflops.int8": "Estimate: INT8 assumed to run at the LoFi single-pass rate same as FP8 = 120 x 1.35 GHz x 4096 = 664 TOPS; vendor publishes no INT8 figure"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp4"
+  ],
+  "est": [
+   "tflops.fp32",
+   "tflops.tf32",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "tenstorrent-blackhole-p150a",
@@ -19882,14 +20136,14 @@
   "cooling": "Active",
   "tflops": {
    "fp64": null,
-   "fp32": null,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "fp32": 10.4,
+   "tf32": 166,
+   "bf16": 166,
+   "fp16": 166,
    "fp8": 664,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 664
   },
   "tflops_sparse": {},
   "datasheet": "https://tenstorrent.com/hardware/blackhole",
@@ -19898,15 +20152,40 @@
    "launch_year": "https://techpowerup.com/335042/tenstorrent-launches-blackhole-developer-products-at-tenstorrent-dev-day",
    "bus_width_bits": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
    "boost_clock_mhz": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
-   "power_connector": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt"
+   "power_connector": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.fp64": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.fp32": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.tf32": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.fp16": "https://riscv.epcc.ed.ac.uk/assets/files/hpcasia25/Tenstorrent.pdf",
+   "tflops.bf16": "https://riscv.epcc.ed.ac.uk/assets/files/hpcasia25/Tenstorrent.pdf",
+   "tflops.fp4": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "tflops.int8": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt"
   },
   "spec_notes": {
    "process_nm": "Blackhole is 6nm (also TechPowerUp: cards moved to 6nm)",
    "launch_year": "Launched at Tenstorrent Dev Day 2025-04-03",
    "bus_width_bits": "Computed: 512 GB/s / (16 GT/s / 8) = 256-bit; matches 8x32-bit channels in EPCC deck",
    "boost_clock_mhz": "AI clock up to 1.35 GHz",
-   "power_connector": "Vendor: 1x 12+4-pin 12V-2x6, ATX 3.1 PSU"
-  }
+   "power_connector": "Vendor: 1x 12+4-pin 12V-2x6, ATX 3.1 PSU",
+   "tflops.fp64": "No FP64 in Tensix math or SFPU; FP64 only in scalar RISC-V host-class cores, not an accelerator compute rate",
+   "tflops.fp32": "Derived, estimate: SFPU FP32 vector FMA = 120 Tensix x 32 lanes x 2 FLOP x 1.35 GHz = 10.4 TFLOPS. Matrix FPU does not do native FP32 (FP32 is output/accumulate only per docs)",
+   "tflops.tf32": "Derived, estimate: TF32 has FP16-width 10-bit mantissa so assumed same matrix rate as FP16 = 120 x 1.35 GHz x 1024 FLOP/clk",
+   "tflops.fp16": "Derived: 120 Tensix x 1.35 GHz x 1024 FLOP/clk = 165.9. 1024/clk/core is Wormhole's vendor FP16 rate (74 TF = 72 x 1.0 GHz x 1024); Blackhole 664 is the FP8 rate (4096/clk), half-rate block FP8 and qu",
+   "tflops.bf16": "Derived, estimate: same as FP16 following vendor convention that BF16 = FP16 row (arXiv 2505.06085 lists Wormhole BF16 = n300 FP16 131)",
+   "tflops.fp4": "BLOCKFP4 is a storage/block format unpacked into the same Tensix matrix pipeline; no separate FP4 compute rate exists",
+   "tflops.int8": "Estimate: INT8 assumed to run at the LoFi single-pass rate same as FP8 = 120 x 1.35 GHz x 4096 = 664 TOPS; vendor publishes no INT8 figure"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp4"
+  ],
+  "est": [
+   "tflops.fp32",
+   "tflops.tf32",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "tenstorrent-wormhole-n150s",
@@ -19931,29 +20210,46 @@
   "cooling": "Passive",
   "tflops": {
    "fp64": null,
-   "fp32": null,
-   "tf32": null,
+   "fp32": 4.6,
+   "tf32": 74,
    "bf16": 74,
    "fp16": 74,
    "fp8": 262,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 262
   },
   "tflops_sparse": {},
   "datasheet": "https://docs.tenstorrent.com/aibs/wormhole/specifications.html",
   "spec_sources": {
    "process_nm": "https://newsletter.semianalysis.com/p/tenstorrent-wormhole-analysis-a-scale",
    "bus_width_bits": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
-   "tflops.bf16": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt"
+   "tflops.bf16": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.fp64": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.fp32": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.tf32": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.fp4": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.int8": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt"
   },
   "spec_notes": {
    "process_nm": "GlobalFoundries 12nm (also EPCC Tenstorrent deck)",
    "bus_width_bits": "Computed: 288 GB/s / (12 GT/s / 8) = 192-bit (matches 6x32-bit, SemiAnalysis 192-bit)",
-   "tflops.bf16": "Assumed equal to vendor FP16 row (74): Tensix FP16/BF16 share rate (cf. arXiv 2505.06085 lists Wormhole 131 TFLOPS BF16 = n300 FP16 131)"
+   "tflops.bf16": "Assumed equal to vendor FP16 row (74): Tensix FP16/BF16 share rate (cf. arXiv 2505.06085 lists Wormhole 131 TFLOPS BF16 = n300 FP16 131)",
+   "tflops.fp64": "No FP64 units in Tensix matrix or SFPU",
+   "tflops.fp32": "Derived, estimate: SFPU FP32 vector FMA = 72 Tensix x 32 lanes x 2 FLOP x 1.0 GHz = 4.6 TFLOPS. Matrix FPU FP32 is output/accumulate only per docs",
+   "tflops.tf32": "Derived, estimate: TF32 has FP16-width 10-bit mantissa so assumed same matrix rate as vendor FP16 row (74 TFLOPS = 72 x 1.0 GHz x 1024)",
+   "tflops.fp4": "BFP4 is a storage/block format unpacked into the same Tensix pipeline; no separate FP4 compute rate",
+   "tflops.int8": "Estimate: INT8 assumed at the LoFi single-pass rate same as vendor FP8 row (262); vendor publishes no INT8 figure"
   },
   "est": [
-   "tflops.bf16"
+   "tflops.bf16",
+   "tflops.fp32",
+   "tflops.tf32",
+   "tflops.int8"
+  ],
+  "na": [
+   "tflops.fp64",
+   "tflops.fp4"
   ]
  },
  {
@@ -19979,27 +20275,46 @@
   "cooling": "Passive",
   "tflops": {
    "fp64": null,
-   "fp32": null,
-   "tf32": null,
+   "fp32": 8.2,
+   "tf32": 131,
    "bf16": 131,
    "fp16": 131,
    "fp8": 466,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 466
   },
   "tflops_sparse": {},
   "datasheet": "https://docs.tenstorrent.com/aibs/wormhole/specifications.html",
   "spec_sources": {
    "process_nm": "https://newsletter.semianalysis.com/p/tenstorrent-wormhole-analysis-a-scale",
    "bus_width_bits": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
-   "tflops.bf16": "https://arxiv.org/pdf/2505.06085v3"
+   "tflops.bf16": "https://arxiv.org/pdf/2505.06085v3",
+   "tflops.fp64": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.fp32": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.tf32": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.fp4": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.int8": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt"
   },
   "spec_notes": {
    "process_nm": "GlobalFoundries 12nm (also EPCC Tenstorrent deck)",
    "bus_width_bits": "Computed: 576 GB/s / (12 GT/s / 8) = 384-bit (2 ASICs x 192-bit)",
-   "tflops.bf16": "arXiv 2505.06085 gives Wormhole BF16 peak 131 TFLOPS, equal to vendor n300s FP16 row"
-  }
+   "tflops.bf16": "arXiv 2505.06085 gives Wormhole BF16 peak 131 TFLOPS, equal to vendor n300s FP16 row",
+   "tflops.fp64": "No FP64 units in Tensix matrix or SFPU",
+   "tflops.fp32": "Derived, estimate: SFPU FP32 vector FMA = 128 Tensix x 32 lanes x 2 FLOP x 1.0 GHz = 8.2 TFLOPS. Matrix FPU FP32 is output/accumulate only per docs",
+   "tflops.tf32": "Derived, estimate: TF32 has FP16-width 10-bit mantissa so assumed same matrix rate as vendor FP16 row (131 TFLOPS = 128 x 1.0 GHz x 1024)",
+   "tflops.fp4": "BFP4 is a storage/block format unpacked into the same Tensix pipeline; no separate FP4 compute rate",
+   "tflops.int8": "Estimate: INT8 assumed at the LoFi single-pass rate same as vendor FP8 row (466); vendor publishes no INT8 figure"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp4"
+  ],
+  "est": [
+   "tflops.fp32",
+   "tflops.tf32",
+   "tflops.int8"
+  ]
  },
  {
   "vendor": "NVIDIA",
