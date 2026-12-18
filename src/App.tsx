@@ -52,10 +52,21 @@ function cmp(a: Gpu, b: Gpu, s: State) {
   return 0;
 }
 
+const PREC = new Set(["fp64", "fp32", "tf32", "bf16", "fp16", "fp8", "fp4", "int8", "int4"]);
+const fieldOf = (id: string) => (PREC.has(id) ? `tflops.${id}` : id);
+
 function cell(c: Column, g: Gpu, basis: PriceBasis) {
   const v = c.get(g, basis);
-  if (v == null) return <span className="na">—</span>;
-  return typeof v === "number" && c.fmt ? c.fmt(v, basis) : String(v);
+  const f = fieldOf(c.id);
+  const note = g.spec_notes?.[f];
+  const src = g.spec_sources?.[f];
+  const tip = [note, src && `Source: ${src}`].filter(Boolean).join("\n") || undefined;
+  if (v == null) {
+    if (g.na?.includes(f)) return <span className="na" title={tip ?? "Not applicable"}>n/a</span>;
+    return <span className="na">—</span>;
+  }
+  const txt = typeof v === "number" && c.fmt ? c.fmt(v, basis) : String(v);
+  return tip ? <span title={tip}>{txt}</span> : txt;
 }
 
 function exportCsv(rows: Gpu[], cols: Column[], basis: PriceBasis) {
