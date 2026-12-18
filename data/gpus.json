@@ -6387,7 +6387,22 @@
    "int8": 20
   },
   "tflops_sparse": {},
-  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-200-ai"
+  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-200-ai",
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "spec_sources": {
+   "power_connector": "https://e.huawei.com/cn/products/computing/ascend/atlas-200i-a2",
+   "tflops.fp64": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "tflops.tf32": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf"
+  },
+  "spec_notes": {
+   "power_connector": "form_factor is Module; it is powered through its board-edge connector rather than a discrete power connector.",
+   "tflops.fp64": "Da Vinci architecture AI cores have no FP64 compute units.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  }
  },
  {
   "slug": "huawei-atlas-200i-a2-8-tops",
@@ -6422,7 +6437,22 @@
    "int8": 8
   },
   "tflops_sparse": {},
-  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-200-ai"
+  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-200-ai",
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "spec_sources": {
+   "power_connector": "https://e.huawei.com/cn/products/computing/ascend/atlas-200i-a2",
+   "tflops.fp64": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "tflops.tf32": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf"
+  },
+  "spec_notes": {
+   "power_connector": "form_factor is Module; it is powered through its board-edge connector rather than a discrete power connector.",
+   "tflops.fp64": "Da Vinci architecture AI cores have no FP64 compute units.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  }
  },
  {
   "slug": "huawei-atlas-300i-duo-48gb",
@@ -6698,21 +6728,47 @@
   "sparsity": false,
   "boost_clock_mhz": 2,
   "pcie": "4.0 x8",
-  "power_connector": null,
+  "power_connector": "None (bus-powered, 75 W TBP)",
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 3.07,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 26,
+   "fp16": 6.14,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 52
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/227958/intel-arc-a310-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/227958/intel-arc-a310-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp32": "https://www.tomshardware.com/news/intel-arc-a310-quietly-goes-official",
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "power_connector": "https://www.tomshardware.com/news/intel-arc-a310-quietly-goes-official"
+  },
+  "spec_notes": {
+   "tflops.fp32": "768 shaders x 2 x 2.0 GHz = 3.07 TFLOPS (Tom's lists 3.1; Wikipedia 3.072)",
+   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 52/2. Vector units have no native BF16.",
+   "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
+   "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
+   "tflops.fp8": "No FP8 support on Xe-HPG XMX",
+   "tflops.fp4": "No floating-point FP4; XMX only supports INT4/INT2",
+   "power_connector": "Tom's: 75 W TBP, implies no additional power connector"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-a380-6gb",
@@ -6733,21 +6789,47 @@
   "sparsity": false,
   "boost_clock_mhz": 2,
   "pcie": "4.0 x8",
-  "power_connector": null,
+  "power_connector": "1x 6-pin PCIe (reference/Photon-style cards; some partner cards such as Gunnir Index and ASRock low-profile have none)",
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 5.02,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 33,
+   "fp16": 10.04,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 66
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/227959/intel-arc-a380-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/227959/intel-arc-a380-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp32": "https://www.tomshardware.com/reviews/intel-arc-a380-review",
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "power_connector": "https://www.tomshardware.com/news/gunnir-index-a380-ditches-6-pin"
+  },
+  "spec_notes": {
+   "tflops.fp32": "1024 shaders x 2 x 2.45 GHz boost = 5.02 TFLOPS (Tom's review states 5 TFLOPS at 2450 MHz boost; Wikipedia lists 4.2 at 2050 MHz)",
+   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 66/2. Vector units have no native BF16.",
+   "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
+   "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
+   "tflops.fp8": "No FP8 support on Xe-HPG XMX",
+   "tflops.fp4": "No floating-point FP4; XMX only supports INT4/INT2",
+   "power_connector": "Tom's Gunnir article: Photon has 6-pin, Index ditches it. Intel board TBP 75 W"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-a580-8gb",
@@ -6768,21 +6850,47 @@
   "sparsity": false,
   "boost_clock_mhz": 1.7,
   "pcie": "4.0 x16",
-  "power_connector": null,
+  "power_connector": "2x 8-pin PCIe",
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 12.29,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 98.5,
+   "fp16": 24.58,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 197
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/227961/intel-arc-a580-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/227961/intel-arc-a580-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp32": "https://www.techspot.com/specs/gpu/254285-intel-arc-a580.html",
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "power_connector": "https://www.techspot.com/specs/gpu/254285-intel-arc-a580.html"
+  },
+  "spec_notes": {
+   "tflops.fp32": "3072 shaders x 2 x 2.0 GHz boost = 12.29 TFLOPS (TechSpot 12.3; Wikipedia 10.445 at 1.7 GHz graphics clock)",
+   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 197/2. Vector units have no native BF16.",
+   "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
+   "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
+   "tflops.fp8": "No FP8 support on Xe-HPG XMX",
+   "tflops.fp4": "No floating-point FP4; XMX only supports INT4/INT2",
+   "power_connector": "TechSpot spec page; Tom's confirms 2x 8-pin on Sparkle A580 Orc"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-a750-8gb",
@@ -6803,21 +6911,47 @@
   "sparsity": false,
   "boost_clock_mhz": 2.05,
   "pcie": "4.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 8-pin + 1x 6-pin PCIe",
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 17.2,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 114.5,
+   "fp16": 34.4,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 229
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/227954/intel-arc-a750-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/227954/intel-arc-a750-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp32": "https://www.techspot.com/specs/gpu/254286-intel-arc-a750.html",
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "power_connector": "https://www.techspot.com/specs/gpu/254286-intel-arc-a750.html"
+  },
+  "spec_notes": {
+   "tflops.fp32": "TechSpot 17.2 TFLOPS at 2.4 GHz boost (Wikipedia 17.2032)",
+   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 229/2. Vector units have no native BF16.",
+   "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
+   "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
+   "tflops.fp8": "No FP8 support on Xe-HPG XMX",
+   "tflops.fp4": "No floating-point FP4; XMX only supports INT4/INT2",
+   "power_connector": "TechSpot spec page, 225 W TBP"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-a770-16gb",
@@ -6828,23 +6962,23 @@
   "process_nm": 6,
   "launch_year": 2022,
   "memory_gb": 16,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 256,
   "bandwidth_gbs": 560,
   "form_factor": "PCIe",
   "tdp_w": 225,
   "segment": "consumer",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2400,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 8-pin + 1x 6-pin PCIe",
   "cooling": null,
   "tflops": {
    "fp64": null,
    "fp32": 20,
    "tf32": null,
-   "bf16": null,
+   "bf16": 131,
    "fp16": 39,
    "fp8": null,
    "fp6": null,
@@ -6852,7 +6986,34 @@
    "int8": 262
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/229151/intel-arc-a770-graphics-16gb/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/229151/intel-arc-a770-graphics-16gb/specifications.html",
+  "spec_sources": {
+   "memory_type": "https://www.techspot.com/specs/gpu/258615-intel-arc-a770-16gb.html",
+   "bus_width_bits": "https://www.techspot.com/specs/gpu/258615-intel-arc-a770-16gb.html",
+   "boost_clock_mhz": "https://www.techspot.com/specs/gpu/258615-intel-arc-a770-16gb.html",
+   "pcie": "https://www.intel.com/content/www/us/en/products/sku/229151/intel-arc-a770-graphics-16gb/specifications.html",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "power_connector": "https://www.techspot.com/specs/gpu/258615-intel-arc-a770-16gb.html"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "Intel lists 2100 MHz graphics clock; 2.4 GHz is boost per TechSpot/Wikipedia",
+   "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 262/2. Vector units have no native BF16.",
+   "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
+   "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
+   "tflops.fp8": "No FP8 support on Xe-HPG XMX",
+   "tflops.fp4": "No floating-point FP4; XMX only supports INT4/INT2",
+   "power_connector": "Tom's LE review also: one 8-pin and one 6-pin PEG"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-a770-8gb",
@@ -6873,21 +7034,47 @@
   "sparsity": false,
   "boost_clock_mhz": 2.1,
   "pcie": "4.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 8-pin + 1x 6-pin PCIe",
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 19.66,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 131,
+   "fp16": 39.32,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 262
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/227955/intel-arc-a770-graphics-8gb/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/227955/intel-arc-a770-graphics-8gb/specifications.html",
+  "spec_sources": {
+   "tflops.fp32": "https://www.techspot.com/specs/gpu/258615-intel-arc-a770-16gb.html",
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "power_connector": "https://www.techspot.com/specs/gpu/258615-intel-arc-a770-16gb.html"
+  },
+  "spec_notes": {
+   "tflops.fp32": "TechSpot 19.66 TFLOPS at 2.4 GHz boost (Wikipedia 19.6608)",
+   "tflops.fp16": "Vector FP16 = 2x FP32 rate (matches Wikipedia FP16 column, e.g. A770 39.32 vs FP32 19.66); computed 2 x FP32. XMX matrix FP16 is higher, see bf16.",
+   "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (Intel Xe-HPG doc: BF16 2048 vs INT8 4096 ops/clk per Xe-core); computed 262/2. Vector units have no native BF16.",
+   "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
+   "tflops.tf32": "XMX datatypes are FP16, BF16, INT8, INT4, INT2; no TF32",
+   "tflops.fp8": "No FP8 support on Xe-HPG XMX",
+   "tflops.fp4": "No floating-point FP4; XMX only supports INT4/INT2",
+   "power_connector": "Reference/LE board power connectors (225 W TBP); 8GB partner boards may differ"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-b570-10gb",
@@ -6911,18 +7098,43 @@
   "power_connector": "1x 8-pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
-   "fp32": null,
+   "fp64": 1.44,
+   "fp32": 11.52,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 101.5,
+   "fp16": 23.04,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 203
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp32": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp8": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Vector FP16 = 2x FP32 rate; XMX matrix FP16/BF16 is higher (see bf16)",
+   "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (XMX BF16 and FP16 equal; INT8 2x); computed 203/2. Xe-HPG doc used as rate reference; Xe2 keeps same XMX ratio.",
+   "tflops.fp64": "Wikipedia lists 1.44 TFLOPS FP64",
+   "tflops.tf32": "Battlemage XMX supports FP16/INT8 (and BF16) only; no TF32",
+   "tflops.fp8": "Tom's: Battlemage XMX goes down to FP16 and INT8 only; no FP8",
+   "tflops.fp4": "No FP4 support on Battlemage XMX"
+  },
+  "est": [
+   "tflops.bf16"
+  ],
+  "na": [
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-b580-12gb",
@@ -6946,18 +7158,43 @@
   "power_connector": "1x 8-pin",
   "cooling": null,
   "tflops": {
-   "fp64": null,
-   "fp32": null,
+   "fp64": 1.709,
+   "fp32": 13.67,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 116.5,
+   "fp16": 27.34,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 233
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp32": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp8": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Vector FP16 = 2x FP32 rate; XMX matrix FP16/BF16 is higher (see bf16)",
+   "tflops.bf16": "XMX matrix BF16 dense = half of INT8 rate (XMX BF16 and FP16 equal; INT8 2x); computed 233/2. Xe-HPG doc used as rate reference; Xe2 keeps same XMX ratio.",
+   "tflops.fp64": "Wikipedia lists 1.709 TFLOPS FP64",
+   "tflops.tf32": "Battlemage XMX supports FP16/INT8 (and BF16) only; no TF32",
+   "tflops.fp8": "Tom's: Battlemage XMX goes down to FP16 and INT8 only; no FP8",
+   "tflops.fp4": "No FP4 support on Battlemage XMX"
+  },
+  "est": [
+   "tflops.bf16"
+  ],
+  "na": [
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-pro-a40-6gb",
@@ -6984,15 +7221,37 @@
    "fp64": null,
    "fp32": 5,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 34.5,
+   "fp16": 10.04,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 69
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/230317/intel-arc-pro-a40-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/230317/intel-arc-pro-a40-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Vector FP16 = 2x FP32 rate (Intel Arc FP16 column pattern); computed 2 x 5.02",
+   "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 69/2",
+   "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
+   "tflops.tf32": "No TF32 on XMX",
+   "tflops.fp8": "No FP8 on XMX",
+   "tflops.fp4": "No floating-point FP4"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-pro-a60-12gb",
@@ -7013,21 +7272,45 @@
   "sparsity": false,
   "boost_clock_mhz": 2,
   "pcie": "4.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 6-pin PCIe",
   "cooling": "Active",
   "tflops": {
    "fp64": null,
    "fp32": 10,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 75.5,
+   "fp16": 20.08,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 151
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/235979/intel-arc-pro-a60-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/235979/intel-arc-pro-a60-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "power_connector": "https://colfax-intl.com/downloads/Intel-Arc-Pro-A60-Graphics-Datasheet.pdf"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Vector FP16 = 2x FP32 rate (Intel Arc FP16 column pattern); computed 2 x 10.04",
+   "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 151/2",
+   "tflops.fp64": "Alchemist (Xe-HPG) has no hardware FP64 units (only driver emulation)",
+   "tflops.tf32": "No TF32 on XMX",
+   "tflops.fp8": "No FP8 on XMX",
+   "tflops.fp4": "No floating-point FP4",
+   "power_connector": "Intel Arc Pro A60 datasheet: 6-pin, 130 W TBP"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-pro-b50-16gb",
@@ -7051,18 +7334,39 @@
   "power_connector": "None",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.33,
    "fp32": 11,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 85,
+   "fp16": 21.3,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 170
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/242615/intel-arc-pro-b50-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/242615/intel-arc-pro-b50-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp8": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Wikipedia vector FP16 (2x FP32)",
+   "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 170/2",
+   "tflops.fp64": "Wikipedia lists 1.33 TFLOPS FP64",
+   "tflops.tf32": "Battlemage XMX: FP16/INT8 (BF16) only",
+   "tflops.fp8": "Tom's: XMX goes down to FP16 and INT8 only; no FP8",
+   "tflops.fp4": "No FP4 support"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-pro-b60-24gb",
@@ -7083,21 +7387,44 @@
   "sparsity": false,
   "boost_clock_mhz": 2.4,
   "pcie": "5.0 x8",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe (6+2)",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 1.54,
    "fp32": 12,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 98.5,
+   "fp16": 24.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 197
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/243916/intel-arc-pro-b60-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/243916/intel-arc-pro-b60-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp8": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "power_connector": "https://www.igorslab.de/en/intel-arc-pro-b60-workstation-test-with-technical-analysis-and-teardown-battle-of-the-small-workhorses-under-1000-euros/1/"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Wikipedia vector FP16 (2x FP32)",
+   "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 197/2",
+   "tflops.fp64": "Wikipedia lists 1.54 TFLOPS FP64",
+   "tflops.tf32": "Battlemage XMX: FP16/INT8 (BF16) only",
+   "tflops.fp8": "Tom's: XMX goes down to FP16 and INT8 only; no FP8",
+   "tflops.fp4": "No FP4 support",
+   "power_connector": "Sparkle B60 card, 200 W TBP; Intel datasheet says connector varies by partner"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-pro-b65-32gb",
@@ -7118,21 +7445,47 @@
   "sparsity": false,
   "boost_clock_mhz": 2.4,
   "pcie": "5.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 12V-2x6 (16-pin) (ASRock Creator; ships with 12V-2x6 to 2x 8-pin cable)",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 1.54,
    "fp32": 12,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 98.5,
+   "fp16": 24.58,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 197
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/245796/intel-arc-pro-b65-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/245796/intel-arc-pro-b65-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp16": "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-03/datasheet-b60-gpu.pdf",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp8": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "power_connector": "https://www.asrock.com/Graphics-Card/Intel/Intel%20Arc%20Pro%20B65%20Creator%2032GB/index.asp"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Computed 2 x 12.29 TFLOPS FP32 (B65 = 20 Xe-cores @ 2400 MHz, same as B60 which Intel rates 12.28 TFLOPS FP32)",
+   "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 197/2",
+   "tflops.fp64": "Computed 12.29/8 = 1.54; same Xe2 20-core config and 1/8 FP64:FP32 ratio as B60 (Wikipedia B60 1.54)",
+   "tflops.tf32": "Battlemage XMX: FP16/INT8 (BF16) only",
+   "tflops.fp8": "Tom's: XMX goes down to FP16 and INT8 only; no FP8",
+   "tflops.fp4": "No FP4 support",
+   "power_connector": "Intel datasheet: connector varies by partner"
+  },
+  "est": [
+   "tflops.fp64"
+  ],
+  "na": [
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-arc-pro-b70-32gb",
@@ -7153,21 +7506,47 @@
   "sparsity": false,
   "boost_clock_mhz": 2.8,
   "pcie": "5.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe (Intel reference card, 230 W TBP)",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 2.87,
    "fp32": 23,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 183.5,
+   "fp16": 45.88,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 367
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/sku/245797/intel-arc-pro-b70-graphics/specifications.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/sku/245797/intel-arc-pro-b70-graphics/specifications.html",
+  "spec_sources": {
+   "tflops.fp16": "https://www.storagereview.com/review/intel-arc-pro-b70-review",
+   "tflops.bf16": "https://www.intel.com/content/www/us/en/developer/articles/technical/introduction-to-the-xe-hpg-architecture.html",
+   "tflops.fp64": "https://en.wikipedia.org/wiki/Intel_Arc",
+   "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp8": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/intel-arc-pro-b70-and-arc-pro-b65-gpus-bring-32gb-of-ram-to-ai-and-pro-apps-bigger-battlemage-finally-arrives-but-its-not-for-gaming",
+   "power_connector": "https://www.storagereview.com/review/intel-arc-pro-b70-review"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Computed 2 x 22.94 TFLOPS FP32 (StorageReview); Wikipedia row lists 45.8",
+   "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 367/2",
+   "tflops.fp64": "Computed 22.94/8 = 2.87 using the 1/8 FP64:FP32 ratio seen on B570/B580/B50 (Wikipedia 1.44/1.709/1.33); not directly published",
+   "tflops.tf32": "Battlemage XMX: FP16/INT8 (BF16) only",
+   "tflops.fp8": "Tom's: XMX goes down to FP16 and INT8 only; no FP8",
+   "tflops.fp4": "No FP4 support",
+   "power_connector": "StorageReview review of Intel-branded B70; partner cards vary"
+  },
+  "est": [
+   "tflops.fp64"
+  ],
+  "na": [
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-crescent-island",
@@ -7182,12 +7561,12 @@
   "bus_width_bits": null,
   "bandwidth_gbs": null,
   "form_factor": "PCIe",
-  "tdp_w": null,
+  "tdp_w": 350,
   "segment": "datacenter",
   "availability": "Announced",
   "sparsity": null,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 5.0 x16",
   "power_connector": null,
   "cooling": "Air-cooled",
   "tflops": {
@@ -7202,7 +7581,14 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://newsroom.intel.com/artificial-intelligence/intel-to-expand-ai-accelerator-portfolio-with-new-gpu"
+  "datasheet": "https://newsroom.intel.com/artificial-intelligence/intel-to-expand-ai-accelerator-portfolio-with-new-gpu",
+  "spec_sources": {
+   "tdp_w": "https://www.tomshardware.com/pc-components/gpus/hot-chips-2026-intel-dives-deep-on-crescent-island-ai-accelerator-larger-caches-and-deeper-xmx-engines-target-maximum-ai-flops-per-watt",
+   "pcie": "https://cdrdv2-public.intel.com/926893/Crescent%20Island%20GPU%20Hot%20Chips%202026.pdf"
+  },
+  "spec_notes": {
+   "tdp_w": "350 W air-cooled PCIe card"
+  }
  },
  {
   "slug": "intel-data-center-gpu-flex-140-12gb",
@@ -7210,34 +7596,68 @@
   "vendor": "Intel",
   "family": "Intel Data Center GPU Flex Series",
   "architecture": "Xe-HPG",
-  "process_nm": null,
+  "process_nm": 6,
   "launch_year": 2022,
   "memory_gb": 12,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 192,
   "bandwidth_gbs": 336,
   "form_factor": "PCIe",
   "tdp_w": 75,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1950,
+  "pcie": "PCIe 4.0 x8",
+  "power_connector": "None (75 W, slot-powered)",
   "cooling": null,
   "tflops": {
    "fp64": null,
    "fp32": 8,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 52.5,
+   "fp16": 52.5,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 105
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Intel_Xe",
+   "bus_width_bits": "https://www.intel.com/content/www/us/en/products/sku/230020/intel-data-center-gpu-flex-140/specifications.html",
+   "boost_clock_mhz": "https://www.intel.com/content/www/us/en/products/sku/230020/intel-data-center-gpu-flex-140/specifications.html",
+   "pcie": "https://www.intel.com/content/www/us/en/products/sku/230020/intel-data-center-gpu-flex-140/specifications.html",
+   "power_connector": "https://www.intel.com/content/www/us/en/products/sku/230020/intel-data-center-gpu-flex-140/specifications.html",
+   "tflops.fp16": "https://www.intel.com.au/content/dam/www/central-libraries/us/en/documents/2023-06/intel-data-center-gpu-flex-series-product-brief-final.pdf",
+   "tflops.bf16": "https://www.intel.com.au/content/dam/www/central-libraries/us/en/documents/2023-06/intel-data-center-gpu-flex-series-product-brief-final.pdf",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html"
+  },
+  "spec_notes": {
+   "process_nm": "Xe-HPG Alchemist dies fabbed on TSMC N6 (Flex 140 = 2x ACM-G11)",
+   "bus_width_bits": "Graphics memory interface 192-bit",
+   "boost_clock_mhz": "Graphics max dynamic clock",
+   "power_connector": "Intel lists 75 W TBP; half-height passive card; no connector listed by Intel (inferred from 75 W slot budget)",
+   "tflops.fp16": "XMX matrix FP16 dense = INT8/2; computed 105/2 (Intel brief lists INT8 105 TOPS)",
+   "tflops.bf16": "XMX matrix BF16 dense = INT8/2; computed 105/2",
+   "tflops.fp64": "Xe-HPG has no hardware FP64",
+   "tflops.tf32": "No TF32",
+   "tflops.fp8": "No FP8",
+   "tflops.fp4": "No floating-point FP4"
+  },
+  "est": [
+   "power_connector"
+  ],
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-data-center-gpu-flex-170-16gb",
@@ -7245,34 +7665,65 @@
   "vendor": "Intel",
   "family": "Intel Data Center GPU Flex Series",
   "architecture": "Xe HPG",
-  "process_nm": null,
+  "process_nm": 6,
   "launch_year": 2022,
   "memory_gb": 16,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 256,
   "bandwidth_gbs": 576,
   "form_factor": "PCIe",
   "tdp_w": 150,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2050,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "Auxiliary GPU power cable (server-specific, not included)",
   "cooling": null,
   "tflops": {
    "fp64": null,
    "fp32": 16,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 128,
+   "fp16": 128,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 250
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Intel_Xe",
+   "memory_type": "https://www.intel.com/content/www/us/en/products/sku/230019/intel-data-center-gpu-flex-170/specifications.html",
+   "bus_width_bits": "https://www.intel.com/content/www/us/en/products/sku/230019/intel-data-center-gpu-flex-170/specifications.html",
+   "boost_clock_mhz": "https://www.intel.com/content/www/us/en/products/sku/230019/intel-data-center-gpu-flex-170/specifications.html",
+   "pcie": "https://lenovopress.lenovo.com/LP1829",
+   "power_connector": "https://lenovopress.lenovo.com/LP1829",
+   "tflops.fp16": "https://lenovopress.lenovo.com/LP1829",
+   "tflops.bf16": "https://lenovopress.lenovo.com/LP1829",
+   "tflops.fp64": "https://www.tomshardware.com/news/intel-arc-will-not-support-fp64-hardware",
+   "tflops.tf32": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp8": "https://intel.com/content/www/us/en/support/articles/000098346.html",
+   "tflops.fp4": "https://intel.com/content/www/us/en/support/articles/000098346.html"
+  },
+  "spec_notes": {
+   "process_nm": "Xe-HPG ACM-G10 on TSMC N6",
+   "boost_clock_mhz": "Max dynamic graphics clock (XMX max 1950 MHz)",
+   "power_connector": "Lenovo: does not ship with aux power cables; connector type not specified by Intel/Lenovo. 150 W TBP",
+   "tflops.fp16": "Lenovo lists FP16 128 TFLOPS (XMX matrix)",
+   "tflops.bf16": "XMX BF16 = FP16 rate; Lenovo lists FP16 128",
+   "tflops.fp64": "Xe-HPG has no hardware FP64",
+   "tflops.tf32": "No TF32",
+   "tflops.fp8": "No FP8",
+   "tflops.fp4": "No floating-point FP4"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-data-center-gpu-max-1100-48gb",
@@ -7280,7 +7731,7 @@
   "vendor": "Intel",
   "family": "Intel Data Center GPU Max 1100",
   "architecture": "Xe-HPC",
-  "process_nm": null,
+  "process_nm": 5,
   "launch_year": 2023,
   "memory_gb": 48,
   "memory_type": "HBM2e",
@@ -7291,9 +7742,9 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1550,
+  "pcie": "PCIe 5.0 x16",
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": null,
   "tflops": {
    "fp64": 22,
@@ -7309,8 +7760,24 @@
   "tflops_sparse": {},
   "datasheet": null,
   "spec_sources": {
-   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units"
-  }
+   "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Intel_graphics_processing_units",
+   "process_nm": "https://en.wikipedia.org/wiki/Intel_Xe",
+   "boost_clock_mhz": "https://www.intel.com/content/www/us/en/products/sku/232876/intel-data-center-gpu-max-1100/specifications.html",
+   "pcie": "https://www.intel.com/content/www/us/en/products/sku/232876/intel-data-center-gpu-max-1100/specifications.html",
+   "power_connector": "https://www.tomshardware.com/news/intel-data-center-max-gpu-embraces-16-pin-power-connector",
+   "tflops.fp8": "https://www.tomshardware.com/news/intel-data-center-max-gpu-embraces-16-pin-power-connector",
+   "tflops.fp4": "https://www.tomshardware.com/news/intel-data-center-max-gpu-embraces-16-pin-power-connector"
+  },
+  "spec_notes": {
+   "process_nm": "Compute tiles TSMC N5 (base tile Intel 7, Xe Link tile N7)",
+   "power_connector": "300 W PCIe card uses 12VHPWR",
+   "tflops.fp8": "Xe-HPC XMX data types: INT8, BF16, FP16, TF32, FP64; no FP8",
+   "tflops.fp4": "No FP4"
+  },
+  "na": [
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-data-center-gpu-max-1550-128gb",
@@ -7318,7 +7785,7 @@
   "vendor": "Intel",
   "family": "Intel Data Center GPU Max 1550",
   "architecture": "Xe-HPC",
-  "process_nm": null,
+  "process_nm": 5,
   "launch_year": 2023,
   "memory_gb": 128,
   "memory_type": "HBM2e",
@@ -7329,9 +7796,9 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1600,
+  "pcie": "OAM (PCIe 5.0 x16 host)",
+  "power_connector": "Board power via OAM socket",
   "cooling": null,
   "tflops": {
    "fp64": 52,
@@ -7345,7 +7812,26 @@
    "int8": 1678
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Intel_Xe",
+   "boost_clock_mhz": "https://www.intel.com/content/www/us/en/products/sku/232873/intel-data-center-gpu-max-1550/specifications.html",
+   "pcie": "https://www.intel.com/content/www/us/en/products/sku/232873/intel-data-center-gpu-max-1550/specifications.html",
+   "power_connector": "https://www.intel.com/content/www/us/en/products/sku/232873/intel-data-center-gpu-max-1550/specifications.html",
+   "tflops.fp8": "https://www.tomshardware.com/news/intel-data-center-max-gpu-embraces-16-pin-power-connector",
+   "tflops.fp4": "https://www.tomshardware.com/news/intel-data-center-max-gpu-embraces-16-pin-power-connector"
+  },
+  "spec_notes": {
+   "process_nm": "Compute tiles TSMC N5 (base tile Intel 7, Xe Link tile N7)",
+   "boost_clock_mhz": "Graphics max dynamic clock 1600 MHz",
+   "power_connector": "OAM module, 600 W TDP",
+   "tflops.fp8": "Xe-HPC has no FP8",
+   "tflops.fp4": "No FP4"
+  },
+  "na": [
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-gaudi-2-96gb",
@@ -7356,8 +7842,8 @@
   "process_nm": 7,
   "launch_year": 2022,
   "memory_gb": 96,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM2e",
+  "bus_width_bits": 6144,
   "bandwidth_gbs": 2450,
   "form_factor": "OAM",
   "tdp_w": 600,
@@ -7365,8 +7851,8 @@
   "availability": "Available",
   "sparsity": null,
   "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "OAM (PCIe 4.0 x16 host)",
+  "power_connector": "Board power via OAM socket",
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -7380,7 +7866,25 @@
    "int8": 865
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/docs/processors/ai-accelerators/gaudi2-datasheet.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/docs/processors/ai-accelerators/gaudi2-datasheet.html",
+  "spec_sources": {
+   "memory_type": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf",
+   "bus_width_bits": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf",
+   "pcie": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf",
+   "power_connector": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf",
+   "tflops.fp64": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf",
+   "tflops.fp4": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Computed: 6 HBM2E stacks x 1024-bit (96 GB = 6 x 16 GB stacks); stack count not stated explicitly in datasheet",
+   "power_connector": "OCP OAM v1.1 module, 600 W",
+   "tflops.fp64": "Supported data types FP8/BF16/FP16/TF32/FP32 only; no FP64",
+   "tflops.fp4": "No FP4"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-gaudi-3-128gb",
@@ -7392,7 +7896,7 @@
   "launch_year": 2024,
   "memory_gb": 128,
   "memory_type": "HBM2e",
-  "bus_width_bits": null,
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 3700,
   "form_factor": "OAM",
   "tdp_w": 900,
@@ -7400,8 +7904,8 @@
   "availability": null,
   "sparsity": false,
   "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "OAM (PCIe 5.0 x16 host)",
+  "power_connector": "Board power via OAM socket",
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -7415,7 +7919,25 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/products/docs/processors/ai-accelerators/gaudi3-ai-accelerator-datasheet.html"
+  "datasheet": "https://intel.com/content/www/us/en/products/docs/processors/ai-accelerators/gaudi3-ai-accelerator-datasheet.html",
+  "spec_sources": {
+   "bus_width_bits": "https://www.servethehome.com/this-is-intel-gaudi-3-the-new-128gb-hbm2e-ai-chip-in-the-wild-intel-vision-2024/",
+   "pcie": "https://cdrdv2-public.intel.com/817488/Gaudi%203%20PCIe%20Product%20Brief_RB_1_V6.pdf",
+   "power_connector": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
+   "tflops.fp64": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
+   "tflops.fp4": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Computed: 8 HBM2e stacks x 1024-bit (STH: eight 16 GB stacks)",
+   "pcie": "Host interface per Gaudi 3 PCIe brief (same chip); OAM module 900 W",
+   "power_connector": "OAM HL-325L module, up to 900 W via 54V/12V/3.3V",
+   "tflops.fp64": "Whitepaper lists FP32 as lowest-precision float; no FP64",
+   "tflops.fp4": "No FP4"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "intel-gaudi-3-hl-338",
@@ -7424,10 +7946,10 @@
   "family": "Intel Gaudi 3",
   "architecture": "Gaudi 3",
   "process_nm": 5,
-  "launch_year": null,
+  "launch_year": 2024,
   "memory_gb": 128,
   "memory_type": "HBM2e",
-  "bus_width_bits": null,
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 3700,
   "form_factor": "PCIe",
   "tdp_w": 600,
@@ -7450,7 +7972,26 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://intel.com/content/www/us/en/content-details/817488/content-details.html"
+  "datasheet": "https://intel.com/content/www/us/en/content-details/817488/content-details.html",
+  "est": [
+   "launch_year"
+  ],
+  "spec_sources": {
+   "launch_year": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-launches-gaudi-3-accelerator-for-ai-slower-than-h100-but-also-cheaper",
+   "bus_width_bits": "https://www.servethehome.com/this-is-intel-gaudi-3-the-new-128gb-hbm2e-ai-chip-in-the-wild-intel-vision-2024/",
+   "tflops.fp64": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
+   "tflops.fp4": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf"
+  },
+  "spec_notes": {
+   "launch_year": "Gaudi 3 formally introduced Sept 24 2024; HL-338 PCIe card follows the same generation",
+   "bus_width_bits": "Computed: 8 HBM2e stacks x 1024-bit",
+   "tflops.fp64": "No FP64 support listed",
+   "tflops.fp4": "No FP4"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "kunlunxin-k100",
@@ -16666,13 +17207,13 @@
   "name": "Positron Asimov",
   "vendor": "Positron",
   "family": "Positron Asimov",
-  "architecture": null,
-  "process_nm": null,
+  "architecture": "Asimov (TransWarp systolic array + Armv9 cores)",
+  "process_nm": 3,
   "launch_year": 2026,
   "memory_gb": 288,
   "memory_type": "LPDDR5X",
   "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 2760,
   "form_factor": "Custom",
   "tdp_w": 400,
   "segment": "datacenter",
@@ -16695,14 +17236,38 @@
    "int4": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://positron.ai/asimov"
+  "datasheet": "https://positron.ai/asimov",
+  "spec_sources": {
+   "architecture": "https://positron.ai/asimov",
+   "process_nm": "https://www.implicator.ai/positron-raises-875-million-at-5-billion-before-its-asimov-chip-tapes-out/",
+   "bandwidth_gbs": "https://positron.ai/asimov",
+   "power_connector": "https://positron.ai/asimov",
+   "tflops.fp64": "https://positron.ai/asimov",
+   "tflops.fp32": "https://positron.ai/asimov",
+   "tflops.int8": "https://positron.ai/asimov"
+  },
+  "spec_notes": {
+   "architecture": "Vendor page: reconfigurable systolic array, two memory hemispheres",
+   "process_nm": "TSMC N3P per secondary report (implicator.ai); not stated on vendor page. Chip not yet taped out (end 2026).",
+   "bandwidth_gbs": "Vendor 'realizable' on-package bandwidth 2.76 TB/s (simulation); Register cites ~3 TB/s peak",
+   "power_connector": "Sold as Galaxia board inside Titan server systems, not a retail card; connector unpublished. ~400W TDP.",
+   "tflops.fp64": "FP64 not in vendor datatype list (TF32, BF16, FP16, FP8, NVFP4, INT4)",
+   "tflops.fp32": "FP32 not in vendor datatype list (TF32, BF16, FP16, FP8, NVFP4, INT4)",
+   "tflops.int8": "Vendor datatype list has INT4 only, no INT8"
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.fp32",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "preferred-networks-mn-core-l1100",
   "name": "Preferred Networks MN-Core L1100",
   "vendor": "Preferred Networks",
   "family": "Preferred Networks MN-Core L1100",
-  "architecture": null,
+  "architecture": "MN-Core L-series (DRAM stacked vertically on logic die)",
   "process_nm": null,
   "launch_year": 2026,
   "memory_gb": null,
@@ -16730,21 +17295,27 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://preferred.jp/en/news/pr20260601"
+  "datasheet": "https://preferred.jp/en/news/pr20260601",
+  "spec_sources": {
+   "architecture": "https://www.preferred.jp/en/news/pr20260601"
+  },
+  "spec_notes": {
+   "architecture": "Planned launch is 2027 per PFN (dataset has 2026)"
+  }
  },
  {
   "slug": "preferred-networks-mn-core-l1400",
   "name": "Preferred Networks MN-Core L1400",
   "vendor": "Preferred Networks",
   "family": "Preferred Networks MN-Core L1400",
-  "architecture": null,
+  "architecture": "MN-Core L-series (DRAM stacked vertically on logic die)",
   "process_nm": null,
   "launch_year": 2026,
   "memory_gb": null,
   "memory_type": "Stacked DRAM",
   "bus_width_bits": null,
   "bandwidth_gbs": null,
-  "form_factor": null,
+  "form_factor": "Card",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": "Announced",
@@ -16765,7 +17336,15 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://preferred.jp/en/news/pr20260601"
+  "datasheet": "https://preferred.jp/en/news/pr20260601",
+  "spec_sources": {
+   "architecture": "https://www.preferred.jp/en/news/pr20260601",
+   "form_factor": "https://monoist.itmedia.co.jp/mn/articles/2606/22/news033.html"
+  },
+  "spec_notes": {
+   "architecture": "Planned launch is 2027 per PFN (dataset has 2026)",
+   "form_factor": "Article refers to 'one L1400 card' (shown as mockup); slot/interface not stated"
+  }
  },
  {
   "slug": "qualcomm-ai200",
@@ -16778,14 +17357,14 @@
   "memory_gb": 768,
   "memory_type": "LPDDR5X",
   "bus_width_bits": null,
-  "bandwidth_gbs": null,
-  "form_factor": null,
+  "bandwidth_gbs": 7392,
+  "form_factor": "Custom",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": "Announced",
   "sparsity": null,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 6.0 (scale-up)",
   "power_connector": null,
   "cooling": "Direct liquid cooling or air cooling",
   "tflops": {
@@ -16800,7 +17379,22 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://qualcomm.com/data-center/products/qualcomm-dragonfly-ai200"
+  "datasheet": "https://qualcomm.com/data-center/products/qualcomm-dragonfly-ai200",
+  "spec_sources": {
+   "bandwidth_gbs": "https://www.qualcomm.com/data-center/products/qualcomm-dragonfly-ai200.md",
+   "form_factor": "https://www.qualcomm.com/data-center/products/qualcomm-dragonfly-ai200.md",
+   "pcie": "https://www.qualcomm.com/data-center/products/qualcomm-dragonfly-ai200.md",
+   "power_connector": "https://www.qualcomm.com/data-center/products/qualcomm-dragonfly-ai250.md"
+  },
+  "spec_notes": {
+   "bandwidth_gbs": "Computed: vendor rack bandwidth 0.414 PB/s / 56 cards = ~7.39 TB/s per card (effective figure; AI250 page states AI250 is 18x AI200 = 133 TB/s)",
+   "form_factor": "Single-wide ORv3 rack-integrated card, 56 per rack, direct-liquid or air cooled",
+   "pcie": "PCIe 6.0 for scale-up, Ethernet/RoCE for scale-out; lane count not published",
+   "power_connector": "Rack-integrated ORv3 card on cableless backplane (stated on AI250 page, same rack design as AI200); not a standalone card"
+  },
+  "na": [
+   "power_connector"
+  ]
  },
  {
   "slug": "qualcomm-ai250",
@@ -16814,13 +17408,13 @@
   "memory_type": "HBC Gen 1",
   "bus_width_bits": null,
   "bandwidth_gbs": null,
-  "form_factor": null,
+  "form_factor": "Custom",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": "Announced",
   "sparsity": null,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 6.0 (scale-up)",
   "power_connector": null,
   "cooling": "Direct liquid cooling or air cooling",
   "tflops": {
@@ -16835,7 +17429,20 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://qualcomm.com/data-center/products/qualcomm-dragonfly-ai250"
+  "datasheet": "https://qualcomm.com/data-center/products/qualcomm-dragonfly-ai250",
+  "spec_sources": {
+   "form_factor": "https://www.qualcomm.com/data-center/products/qualcomm-dragonfly-ai250.md",
+   "pcie": "https://www.qualcomm.com/data-center/products/qualcomm-dragonfly-ai250.md",
+   "power_connector": "https://www.qualcomm.com/data-center/products/qualcomm-dragonfly-ai250.md"
+  },
+  "spec_notes": {
+   "form_factor": "Single-wide ORv3 rack-integrated card, 56 per rack, direct-liquid or air cooled",
+   "pcie": "PCIe 6.0 for scale-up, Ethernet/RoCE for scale-out; lane count not published",
+   "power_connector": "Rack-integrated ORv3 card on cableless backplane (stated on AI250 page, same rack design as AI200); not a standalone card"
+  },
+  "na": [
+   "power_connector"
+  ]
  },
  {
   "slug": "qualcomm-cloud-ai-100-ultra",
@@ -16847,7 +17454,7 @@
   "launch_year": 2023,
   "memory_gb": 128,
   "memory_type": "LPDDR4X",
-  "bus_width_bits": null,
+  "bus_width_bits": 1024,
   "bandwidth_gbs": 548,
   "form_factor": "PCIe",
   "tdp_w": 150,
@@ -16863,14 +17470,33 @@
    "fp32": null,
    "tf32": null,
    "bf16": null,
-   "fp16": null,
+   "fp16": 288,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": 870
   },
   "tflops_sparse": {},
-  "datasheet": "https://qualcomm.com/data-center/products/cloud-ai-100-ultra"
+  "datasheet": "https://qualcomm.com/data-center/products/cloud-ai-100-ultra",
+  "spec_sources": {
+   "bus_width_bits": "https://quic.github.io/cloud-ai-sdk-pages/1.19/Getting-Started/Architecture",
+   "tflops.fp64": "https://www.qualcomm.com/artificial-intelligence/data-center/cloud-ai-100-ultra",
+   "tflops.tf32": "https://www.qualcomm.com/artificial-intelligence/data-center/cloud-ai-100-ultra",
+   "tflops.fp16": "https://www.qualcomm.com/artificial-intelligence/data-center/cloud-ai-100-ultra",
+   "tflops.fp4": "https://www.qualcomm.com/artificial-intelligence/data-center/cloud-ai-100-ultra"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Computed: 4 SoCs x 4 channels x 64-bit LPDDR4X (SDK architecture page); consistent with 548 GB/s at LPDDR4X-4266 (1024b x 4.266 GT/s / 8 = 546 GB/s)",
+   "tflops.fp64": "Datasheet lists only INT8 and FP16; no FP64 units documented",
+   "tflops.tf32": "Non-NVIDIA part; TF32 not listed",
+   "tflops.fp16": "Vendor: up to 288 TFLOPS FP16",
+   "tflops.fp4": "No FP4 support listed; 7nm 2021-era design"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "rebellions-atom-max",
@@ -16878,11 +17504,11 @@
   "vendor": "Rebellions",
   "family": "Rebellions ATOM-Max",
   "architecture": "ATOM",
-  "process_nm": null,
+  "process_nm": 5,
   "launch_year": 2024,
   "memory_gb": 64,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 512,
   "bandwidth_gbs": 1024,
   "form_factor": "PCIe",
   "tdp_w": 350,
@@ -16906,7 +17532,29 @@
    "int4": 1024
   },
   "tflops_sparse": {},
-  "datasheet": "https://rebellions.ai/rebellions-product/atom-max"
+  "datasheet": "https://rebellions.ai/rebellions-product/atom-max",
+  "spec_sources": {
+   "process_nm": "https://rebellions.ai/wp-content/uploads/2023/09/Rebellions_ATOMProduct_Brief_v.3.1.pdf",
+   "bus_width_bits": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf",
+   "tflops.fp64": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf",
+   "tflops.tf32": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf",
+   "tflops.fp8": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf",
+   "tflops.fp4": "https://rebellions.ai/wp-content/uploads/2024/11/Rebellions_ATOM-Max_CA25_Product-brief_2025.pdf"
+  },
+  "spec_notes": {
+   "process_nm": "ATOM SoC is 5nm Samsung EUV per vendor brief (Next Platform says TSMC 5nm; vendor brief used)",
+   "bus_width_bits": "Computed: 64GB at 1024 GB/s with 16 Gbps GDDR6 => 512-bit; matches 4x ATOM SoC (each 16GB, 256 GB/s, 128-bit) and 4x32 TFLOPS=128",
+   "tflops.fp64": "Datasheet lists FP16/INT8/INT4 only",
+   "tflops.tf32": "Non-NVIDIA part; TF32 not listed",
+   "tflops.fp8": "Vendor datasheets list FP16, INT8, INT4 only; no FP8",
+   "tflops.fp4": "Vendor datasheets list FP16, INT8, INT4 only; no FP4"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "rebellions-rebel100",
@@ -16915,12 +17563,12 @@
   "family": "Rebellions Rebel100",
   "architecture": "REBEL",
   "process_nm": 4,
-  "launch_year": null,
+  "launch_year": 2026,
   "memory_gb": 144,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 4800,
-  "form_factor": null,
+  "form_factor": "PCIe",
   "tdp_w": 600,
   "segment": "datacenter",
   "availability": "Announced",
@@ -16941,7 +17589,22 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://rebellions.ai/rebellions-product/rebel100"
+  "datasheet": "https://rebellions.ai/rebellions-product/rebel100",
+  "spec_sources": {
+   "launch_year": "https://www.jonpeddie.com/techwatch/rebellions-rebel100-npu/",
+   "bus_width_bits": "https://tollbit.nextplatform.com/compute/2025/12/23/rebellions-ai-puts-together-an-hbm-and-arm-alliance-to-take-on-nvidia/1703789",
+   "form_factor": "https://tollbit.nextplatform.com/compute/2025/12/23/rebellions-ai-puts-together-an-hbm-and-arm-alliance-to-take-on-nvidia/1703789",
+   "tflops.fp64": "https://rebellions.ai/rebellions-product/rebel100/"
+  },
+  "spec_notes": {
+   "launch_year": "Described as shipping on 2026-04-01; Quad sampling Dec 2025",
+   "bus_width_bits": "Computed: 4 HBM3E stacks x 1024-bit; 4.8 TB/s total = 1.2 TB/s per stack (9.6 Gbps)",
+   "form_factor": "Rebel Quad is a PCIe card (dual PCIe Gen5 x16); no OAM variant. Also https://www.servethehome.com/rebellions-rebel-quad-ucie-and-144gb-hbm3e-accelerator-at-hot-chips-2025/",
+   "tflops.fp64": "Only FP16/FP8 listed; no FP64 units documented"
+  },
+  "na": [
+   "tflops.fp64"
+  ]
  },
  {
   "slug": "sambanova-sn40l",
@@ -16950,12 +17613,12 @@
   "family": "SambaNova SN40L",
   "architecture": "RDU",
   "process_nm": 5,
-  "launch_year": null,
+  "launch_year": 2023,
   "memory_gb": 64,
   "memory_type": "HBM",
   "bus_width_bits": null,
   "bandwidth_gbs": 1800,
-  "form_factor": null,
+  "form_factor": "Custom",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": null,
@@ -16969,14 +17632,41 @@
    "fp32": null,
    "tf32": null,
    "bf16": 638,
-   "fp16": null,
+   "fp16": 638,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://arxiv.org/abs/2405.07518"
+  "datasheet": "https://arxiv.org/abs/2405.07518",
+  "spec_sources": {
+   "launch_year": "https://siliconangle.com/2023/09/19/sambanova-debuts-self-configuring-ai-chip-140-cores-high-speed-memory/",
+   "form_factor": "https://docs.sambanova.ai/docs/en/admin/resources/SN40L-16-hardware-reference",
+   "power_connector": "https://docs.sambanova.ai/docs/en/admin/resources/SN40L-16-hardware-reference",
+   "tflops.fp64": "https://arxiv.org/html/2405.07518v2",
+   "tflops.tf32": "https://arxiv.org/html/2405.07518v2",
+   "tflops.fp16": "https://tollbit.nextplatform.com/ai/2026/02/25/sambanova-pits-its-engineering-against-nvidia-for-agentic-ai/4092613",
+   "tflops.fp8": "https://tollbit.nextplatform.com/ai/2026/02/25/sambanova-pits-its-engineering-against-nvidia-for-agentic-ai/4092613",
+   "tflops.fp4": "https://arxiv.org/html/2405.07518v2"
+  },
+  "spec_notes": {
+   "launch_year": "Announced 2023-09-19",
+   "form_factor": "2 RDUs per XRDU module (2RU), 8 XRDUs per node; rack-deployed, not a PCIe card",
+   "power_connector": "Rack module; XRDU powered via dual C19/C20 inlets, no card connector",
+   "tflops.fp64": "PCU datapath lists FP32, BF16, INT32 only",
+   "tflops.tf32": "Non-NVIDIA; not listed",
+   "tflops.fp16": "Next Platform compares SN50 to SN40L 'FP16' performance; vendor's headline 638 TFLOPS peak is BF16, treated as the half-precision rate",
+   "tflops.fp8": "Next Platform: FP8 is new with SN50 (doubles throughput), SN40L lacks it",
+   "tflops.fp4": "Not supported"
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "sambanova-sn50",
@@ -16988,8 +17678,8 @@
   "launch_year": 2026,
   "memory_gb": 64,
   "memory_type": "HBM2e",
-  "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "bus_width_bits": 4096,
+  "bandwidth_gbs": 1840,
   "form_factor": "Custom",
   "tdp_w": null,
   "segment": "datacenter",
@@ -17004,14 +17694,38 @@
    "fp32": null,
    "tf32": null,
    "bf16": 1600,
-   "fp16": null,
+   "fp16": 1600,
    "fp8": 3200,
    "fp6": null,
    "fp4": null,
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://sambanova.ai/products/rdu-ai-chips"
+  "datasheet": "https://sambanova.ai/products/rdu-ai-chips",
+  "est": [
+   "bus_width_bits"
+  ],
+  "spec_sources": {
+   "bus_width_bits": "https://tollbit.nextplatform.com/ai/2026/02/25/sambanova-pits-its-engineering-against-nvidia-for-agentic-ai/4092613",
+   "bandwidth_gbs": "https://tollbit.nextplatform.com/ai/2026/02/25/sambanova-pits-its-engineering-against-nvidia-for-agentic-ai/4092613",
+   "power_connector": "https://tollbit.nextplatform.com/ai/2026/02/25/sambanova-pits-its-engineering-against-nvidia-for-agentic-ai/4092613",
+   "tflops.fp64": "https://sambanova.ai/hubfs/SambaNova%20SN50%20RDU.pdf",
+   "tflops.tf32": "https://sambanova.ai/hubfs/SambaNova%20SN50%20RDU.pdf",
+   "tflops.fp16": "https://tollbit.nextplatform.com/ai/2026/02/25/sambanova-pits-its-engineering-against-nvidia-for-agentic-ai/4092613"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Computed/inferred: 1.84 TB/s = 4 x HBM2E stacks x 1024-bit @ 3.6 Gbps (64GB = 4x16GB); stack count not stated by vendor",
+   "bandwidth_gbs": "Next Platform: 64GB HBM2E at 1.84 TB/s",
+   "power_connector": "Rack-deployed RDU (SambaRack), not a card",
+   "tflops.fp64": "No FP64 listed",
+   "tflops.tf32": "Non-NVIDIA; not listed",
+   "tflops.fp16": "Derived: Next Platform says SN50 = 2.5x SN40L FP16 (638 x 2.5 = 1595 ~ 1600, matches known BF16 1600)"
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "sophgo-sc11-fp300",
@@ -17185,20 +17899,20 @@
   "vendor": "Tenstorrent",
   "family": "Tenstorrent Blackhole",
   "architecture": "Blackhole",
-  "process_nm": null,
-  "launch_year": null,
+  "process_nm": 6,
+  "launch_year": 2025,
   "memory_gb": 28,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 224,
   "bandwidth_gbs": 448,
   "form_factor": "PCIe",
   "tdp_w": 300,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1350,
   "pcie": "5.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12V-2x6",
   "cooling": "Active",
   "tflops": {
    "fp64": null,
@@ -17212,7 +17926,21 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://tenstorrent.com/hardware/blackhole"
+  "datasheet": "https://tenstorrent.com/hardware/blackhole",
+  "spec_sources": {
+   "process_nm": "https://riscv.epcc.ed.ac.uk/assets/files/hpcasia25/Tenstorrent.pdf",
+   "launch_year": "https://techpowerup.com/335042/tenstorrent-launches-blackhole-developer-products-at-tenstorrent-dev-day",
+   "bus_width_bits": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "boost_clock_mhz": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "power_connector": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt"
+  },
+  "spec_notes": {
+   "process_nm": "Blackhole is 6nm (also TechPowerUp: cards moved to 6nm)",
+   "launch_year": "Launched at Tenstorrent Dev Day 2025-04-03",
+   "bus_width_bits": "Computed: 448 GB/s / (16 GT/s / 8) = 224-bit; 7 x 32-bit channels",
+   "boost_clock_mhz": "AI clock up to 1.35 GHz",
+   "power_connector": "Vendor: 1x 12+4-pin 12V-2x6, ATX 3.1 PSU"
+  }
  },
  {
   "slug": "tenstorrent-blackhole-p150a",
@@ -17220,20 +17948,20 @@
   "vendor": "Tenstorrent",
   "family": "Tenstorrent Blackhole",
   "architecture": "Blackhole",
-  "process_nm": null,
-  "launch_year": null,
+  "process_nm": 6,
+  "launch_year": 2025,
   "memory_gb": 32,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 256,
   "bandwidth_gbs": 512,
   "form_factor": "PCIe",
   "tdp_w": 300,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1350,
   "pcie": "5.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12V-2x6",
   "cooling": "Active",
   "tflops": {
    "fp64": null,
@@ -17247,7 +17975,21 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://tenstorrent.com/hardware/blackhole"
+  "datasheet": "https://tenstorrent.com/hardware/blackhole",
+  "spec_sources": {
+   "process_nm": "https://riscv.epcc.ed.ac.uk/assets/files/hpcasia25/Tenstorrent.pdf",
+   "launch_year": "https://techpowerup.com/335042/tenstorrent-launches-blackhole-developer-products-at-tenstorrent-dev-day",
+   "bus_width_bits": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "boost_clock_mhz": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt",
+   "power_connector": "https://docs.tenstorrent.com/_sources/aibs/blackhole/index.md.txt"
+  },
+  "spec_notes": {
+   "process_nm": "Blackhole is 6nm (also TechPowerUp: cards moved to 6nm)",
+   "launch_year": "Launched at Tenstorrent Dev Day 2025-04-03",
+   "bus_width_bits": "Computed: 512 GB/s / (16 GT/s / 8) = 256-bit; matches 8x32-bit channels in EPCC deck",
+   "boost_clock_mhz": "AI clock up to 1.35 GHz",
+   "power_connector": "Vendor: 1x 12+4-pin 12V-2x6, ATX 3.1 PSU"
+  }
  },
  {
   "slug": "tenstorrent-wormhole-n150s",
@@ -17255,11 +17997,11 @@
   "vendor": "Tenstorrent",
   "family": "Tenstorrent Wormhole",
   "architecture": "Wormhole",
-  "process_nm": null,
+  "process_nm": 12,
   "launch_year": 2024,
   "memory_gb": 12,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 192,
   "bandwidth_gbs": 288,
   "form_factor": "PCIe",
   "tdp_w": 160,
@@ -17274,7 +18016,7 @@
    "fp64": null,
    "fp32": null,
    "tf32": null,
-   "bf16": null,
+   "bf16": 74,
    "fp16": 74,
    "fp8": 262,
    "fp6": null,
@@ -17282,7 +18024,20 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://docs.tenstorrent.com/aibs/wormhole/specifications.html"
+  "datasheet": "https://docs.tenstorrent.com/aibs/wormhole/specifications.html",
+  "spec_sources": {
+   "process_nm": "https://newsletter.semianalysis.com/p/tenstorrent-wormhole-analysis-a-scale",
+   "bus_width_bits": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.bf16": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt"
+  },
+  "spec_notes": {
+   "process_nm": "GlobalFoundries 12nm (also EPCC Tenstorrent deck)",
+   "bus_width_bits": "Computed: 288 GB/s / (12 GT/s / 8) = 192-bit (matches 6x32-bit, SemiAnalysis 192-bit)",
+   "tflops.bf16": "Assumed equal to vendor FP16 row (74): Tensix FP16/BF16 share rate (cf. arXiv 2505.06085 lists Wormhole 131 TFLOPS BF16 = n300 FP16 131)"
+  },
+  "est": [
+   "tflops.bf16"
+  ]
  },
  {
   "slug": "tenstorrent-wormhole-n300s",
@@ -17290,11 +18045,11 @@
   "vendor": "Tenstorrent",
   "family": "Tenstorrent Wormhole",
   "architecture": "Wormhole",
-  "process_nm": null,
+  "process_nm": 12,
   "launch_year": 2024,
   "memory_gb": 24,
   "memory_type": "GDDR6",
-  "bus_width_bits": null,
+  "bus_width_bits": 384,
   "bandwidth_gbs": 576,
   "form_factor": "PCIe",
   "tdp_w": 300,
@@ -17309,7 +18064,7 @@
    "fp64": null,
    "fp32": null,
    "tf32": null,
-   "bf16": null,
+   "bf16": 131,
    "fp16": 131,
    "fp8": 466,
    "fp6": null,
@@ -17317,7 +18072,17 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://docs.tenstorrent.com/aibs/wormhole/specifications.html"
+  "datasheet": "https://docs.tenstorrent.com/aibs/wormhole/specifications.html",
+  "spec_sources": {
+   "process_nm": "https://newsletter.semianalysis.com/p/tenstorrent-wormhole-analysis-a-scale",
+   "bus_width_bits": "https://docs.tenstorrent.com/_sources/aibs/wormhole/index.md.txt",
+   "tflops.bf16": "https://arxiv.org/pdf/2505.06085v3"
+  },
+  "spec_notes": {
+   "process_nm": "GlobalFoundries 12nm (also EPCC Tenstorrent deck)",
+   "bus_width_bits": "Computed: 576 GB/s / (12 GT/s / 8) = 384-bit (2 ASICs x 192-bit)",
+   "tflops.bf16": "arXiv 2505.06085 gives Wormhole BF16 peak 131 TFLOPS, equal to vendor n300s FP16 row"
+  }
  },
  {
   "vendor": "NVIDIA",
