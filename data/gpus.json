@@ -532,7 +532,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": null,
-  "power_connector": null,
+  "power_connector": "Board power via OAM socket",
   "cooling": null,
   "tflops": {
    "fp64": 288,
@@ -580,7 +580,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": null,
-  "power_connector": null,
+  "power_connector": "Board power via OAM socket",
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -596,7 +596,9 @@
   "tflops_sparse": {},
   "datasheet": "https://amd.com/en/newsroom/press-releases/2026-1-5-amd-and-its-partners-share-their-vision-for-ai-ev.html",
   "spec_sources": {},
-  "spec_notes": {},
+  "spec_notes": {
+   "power_connector": "OAM form factor"
+  },
   "na": [],
   "est": []
  },
@@ -5191,12 +5193,16 @@
    "process_nm": "Listed as TSMC 7nm (third-party estimate; Cambricon has not published an official datasheet)",
    "memory_gb": "MLU-X2000 8-card system coverage states 80GB HBM2e per card; awesomeagents.ai (unverified/estimated) gives 192GB — the 80GB figure is corroborated by Chinese tech press and used here",
    "form_factor": "Reported as dual-slot PCIe card with passive cooling (third-party estimate, unverified by vendor)",
-   "pcie": "MLU-X2000 system coverage states PCIe 5.0"
+   "pcie": "MLU-X2000 system coverage states PCIe 5.0",
+   "tflops.fp64": "MLUarch05 is an AI accelerator architecture; no FP64 units reported in any source"
   },
   "est": [
    "process_nm",
    "memory_gb",
    "form_factor"
+  ],
+  "na": [
+   "tflops.fp64"
   ]
  },
  {
@@ -5289,7 +5295,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": null,
-  "power_connector": null,
+  "power_connector": "Board power via OAM socket",
   "cooling": "Air or liquid cooled",
   "tflops": {
    "fp64": null,
@@ -5310,7 +5316,8 @@
   },
   "spec_notes": {
    "bandwidth_gbs": "TrendForce reporting on Enflame's 2026 launch states 3.6TB/s bandwidth",
-   "tflops.fp64": "GCU-CARA 4 is an AI accelerator architecture targeting inference/training workloads; no FP64 units reported"
+   "tflops.fp64": "GCU-CARA 4 is an AI accelerator architecture targeting inference/training workloads; no FP64 units reported",
+   "power_connector": "OAM module form factor"
   },
   "na": [
    "tflops.fp64"
@@ -6221,7 +6228,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": null,
-  "power_connector": null,
+  "power_connector": "Board power via SXM/OAM socket",
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -6235,7 +6242,21 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://tomshardware.com/tech-industry/artificial-intelligence/huawei-details-its-ai-chip-roadmap-through-2028-960-and-970-targeting-blackwell-class-performance"
+  "datasheet": "https://tomshardware.com/tech-industry/artificial-intelligence/huawei-details-its-ai-chip-roadmap-through-2028-960-and-970-targeting-blackwell-class-performance",
+  "spec_sources": {
+   "power_connector": "https://www.techpowerup.com/344062/huawei-ascend-950-ai-accelerator-pictured",
+   "tflops.fp64": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints",
+   "tflops.tf32": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints"
+  },
+  "spec_notes": {
+   "power_connector": "form_factor is OAM, matching the rest of the Ascend 9xx series; OAM modules are powered through the OCP accelerator module socket.",
+   "tflops.fp64": "Every Ascend generation to date is an FP8/FP4/BF16/INT8-focused AI accelerator with no FP64 compute units.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "huawei-ascend-970",
@@ -6256,7 +6277,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": null,
-  "power_connector": null,
+  "power_connector": "Board power via SXM/OAM socket",
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -6270,7 +6291,21 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://tomshardware.com/tech-industry/artificial-intelligence/huawei-details-its-ai-chip-roadmap-through-2028-960-and-970-targeting-blackwell-class-performance"
+  "datasheet": "https://tomshardware.com/tech-industry/artificial-intelligence/huawei-details-its-ai-chip-roadmap-through-2028-960-and-970-targeting-blackwell-class-performance",
+  "spec_sources": {
+   "power_connector": "https://www.techpowerup.com/344062/huawei-ascend-950-ai-accelerator-pictured",
+   "tflops.fp64": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints",
+   "tflops.tf32": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints"
+  },
+  "spec_notes": {
+   "power_connector": "form_factor is OAM, matching the rest of the Ascend 9xx series; OAM modules are powered through the OCP accelerator module socket.",
+   "tflops.fp64": "Every Ascend generation to date is an FP8/FP4/BF16/INT8-focused AI accelerator with no FP64 compute units.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "huawei-ascend-980",
@@ -6305,7 +6340,19 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://huawei.com/en/news/2026/9/hc-wang-keynote"
+  "datasheet": "https://huawei.com/en/news/2026/9/hc-wang-keynote",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "spec_sources": {
+   "tflops.fp64": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints",
+   "tflops.tf32": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints"
+  },
+  "spec_notes": {
+   "tflops.fp64": "Every Ascend generation disclosed to date is an FP8/FP4/BF16/INT8-focused AI accelerator with no FP64 units; applying that consistent architectural pattern.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format never implemented on Da Vinci-lineage silicon, regardless of generation."
+  }
  },
  {
   "slug": "huawei-atlas-200i-a2-20-tops",
@@ -6625,8 +6672,12 @@
    "pcie": "https://evokernel-specs.pages.dev/en/hardware/iluvatar-bi/"
   },
   "spec_notes": {
-   "pcie": "Iluvatar BI-V100/Tiangai 100 product specs give PCIe Gen4 x16"
-  }
+   "pcie": "Iluvatar BI-V100/Tiangai 100 product specs give PCIe Gen4 x16",
+   "tflops.tf32": "Non-NVIDIA architecture; TF32 is an NVIDIA-specific tensor format, not listed among Iluvatar's supported precisions (FP16/BF16/INT8)"
+  },
+  "na": [
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "intel-arc-a310-4gb",
@@ -7434,7 +7485,21 @@
    "int8": 128
   },
   "tflops_sparse": {},
-  "datasheet": "https://kunlunxin.com/product/687.html"
+  "datasheet": "https://kunlunxin.com/product/687.html",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "XPU-K is an edge/inference accelerator; no FP64 units reported",
+   "tflops.tf32": "Non-NVIDIA XPU-K architecture; Kunlunxin lists only FP32/FP16/INT16/INT8, no TF32 mode",
+   "tflops.bf16": "Not among Kunlunxin's published precisions (FP32/FP16/INT16/INT8) for XPU-K",
+   "tflops.fp8": "Not supported on XPU-K (14nm, 2021-era) generation",
+   "tflops.fp4": "Not supported on this generation"
+  }
  },
  {
   "slug": "kunlunxin-k200",
@@ -7469,7 +7534,21 @@
    "int8": 256
   },
   "tflops_sparse": {},
-  "datasheet": "https://kunlunxin.com/product/686.html"
+  "datasheet": "https://kunlunxin.com/product/686.html",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "XPU-K is an edge/inference accelerator; no FP64 units reported",
+   "tflops.tf32": "Non-NVIDIA XPU-K architecture; Kunlunxin lists only FP32/FP16/INT16/INT8, no TF32 mode",
+   "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-K",
+   "tflops.fp8": "Not supported on this generation",
+   "tflops.fp4": "Not supported on this generation"
+  }
  },
  {
   "slug": "kunlunxin-r100",
@@ -7504,7 +7583,21 @@
    "int8": 170
   },
   "tflops_sparse": {},
-  "datasheet": "https://kunlunxin.com/product/2837.html"
+  "datasheet": "https://kunlunxin.com/product/2837.html",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "XPU-R inference accelerator; no FP64 units reported",
+   "tflops.tf32": "Non-NVIDIA XPU-R architecture; not among published precisions",
+   "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-R",
+   "tflops.fp8": "Not supported on this generation",
+   "tflops.fp4": "Not supported on this generation"
+  }
  },
  {
   "slug": "kunlunxin-r200",
@@ -7539,7 +7632,21 @@
    "int8": 256
   },
   "tflops_sparse": {},
-  "datasheet": "https://kunlunxin.com/product/274.html"
+  "datasheet": "https://kunlunxin.com/product/274.html",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "XPU-R inference accelerator; no FP64 units reported",
+   "tflops.tf32": "Non-NVIDIA XPU-R architecture; not among published precisions (FP32/FP16/INT16/INT8)",
+   "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-R",
+   "tflops.fp8": "Not supported on this generation",
+   "tflops.fp4": "Not supported on this generation"
+  }
  },
  {
   "slug": "kunlunxin-r200-8f",
@@ -7574,7 +7681,21 @@
    "int8": 256
   },
   "tflops_sparse": {},
-  "datasheet": "https://kunlunxin.com/product/274.html"
+  "datasheet": "https://kunlunxin.com/product/274.html",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "XPU-R inference accelerator; no FP64 units reported",
+   "tflops.tf32": "Non-NVIDIA XPU-R architecture; not among published precisions",
+   "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-R",
+   "tflops.fp8": "Not supported on this generation",
+   "tflops.fp4": "Not supported on this generation"
+  }
  },
  {
   "slug": "kunlunxin-rg800",
@@ -7609,7 +7730,21 @@
    "int8": 256
   },
   "tflops_sparse": {},
-  "datasheet": "https://kunlunxin.com/product/2842.html"
+  "datasheet": "https://kunlunxin.com/product/2842.html",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "XPU-R inference accelerator; no FP64 units reported",
+   "tflops.tf32": "Non-NVIDIA XPU-R architecture; not among published precisions (FP32/FP16/INT16/INT8)",
+   "tflops.bf16": "Not among Kunlunxin's published precisions for XPU-R",
+   "tflops.fp8": "Not supported on this generation",
+   "tflops.fp4": "Not supported on this generation"
+  }
  },
  {
   "slug": "meta-mtia-100",
@@ -7893,7 +8028,13 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "na": [
+   "pcie"
+  ],
+  "spec_notes": {
+   "pcie": "OAM module; uses MetaXLink interconnect rather than a PCIe host interface spec being disclosed"
+  }
  },
  {
   "slug": "metax-c588",
@@ -7928,7 +8069,13 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://metax-tech.com/prod.html"
+  "datasheet": "https://metax-tech.com/prod.html",
+  "na": [
+   "pcie"
+  ],
+  "spec_notes": {
+   "pcie": "OAM module form factor; no PCIe host interface spec disclosed"
+  }
  },
  {
   "slug": "metax-c600",
@@ -7938,8 +8085,8 @@
   "architecture": "XCORE 1.5",
   "process_nm": null,
   "launch_year": 2025,
-  "memory_gb": null,
-  "memory_type": null,
+  "memory_gb": 144,
+  "memory_type": "HBM3e",
   "bus_width_bits": null,
   "bandwidth_gbs": null,
   "form_factor": "OAM",
@@ -7963,7 +8110,14 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://metax-tech.com/prod.html"
+  "datasheet": "https://metax-tech.com/prod.html",
+  "spec_notes": {
+   "memory_type": "Widely reported (e.g. EE Times China, eastmoney via TrendForce) though not on MetaX's own spec page; see note on memory_gb",
+   "pcie": "OAM 2.0 module; uses MetaXLink/MetaXLink-E rather than disclosed PCIe host spec"
+  },
+  "na": [
+   "pcie"
+  ]
  },
  {
   "slug": "metax-c700",
@@ -8033,7 +8187,15 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://metax-tech.com/en/goods/prod.html"
+  "datasheet": "https://metax-tech.com/en/goods/prod.html",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "MXN (Xisi) is an AI inference architecture; no FP64 units reported",
+   "tflops.tf32": "Non-NVIDIA architecture; not among published precisions (FP16/BF16)"
+  }
  },
  {
   "slug": "microsoft-maia-100",
@@ -8173,7 +8335,17 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://mthreads.com/product/S3000"
+  "datasheet": "https://mthreads.com/product/S3000",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "MUSA ChunXiao is a graphics/AI architecture; no FP64 units reported",
+   "tflops.tf32": "Non-NVIDIA MUSA architecture; not among published precisions",
+   "tflops.fp4": "Not supported on this generation (2023 GDDR6 part)"
+  }
  },
  {
   "slug": "moore-threads-mtt-s4000",
@@ -8208,7 +8380,15 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://mthreads.com/product/S4000"
+  "datasheet": "https://mthreads.com/product/S4000",
+  "na": [
+   "tflops.fp64",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "MUSA 3rd Gen targets AI training/inference; no FP64 units reported",
+   "tflops.fp4": "Not among Moore Threads' listed supported precisions (FP32/TF32/FP16/INT8 Tensor) for MUSA 3rd Gen"
+  }
  },
  {
   "slug": "moore-threads-mtt-s5000",
@@ -8229,7 +8409,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": null,
-  "power_connector": null,
+  "power_connector": "Board power via OAM socket",
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -8243,7 +8423,14 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://news.mydrivers.com/1/1103/1103881.htm"
+  "datasheet": "https://news.mydrivers.com/1/1103/1103881.htm",
+  "spec_notes": {
+   "power_connector": "OAM module form factor",
+   "tflops.fp64": "MUSA 4th Gen targets AI training/inference; no FP64 units reported"
+  },
+  "na": [
+   "tflops.fp64"
+  ]
  },
  {
   "slug": "moore-threads-s80",
@@ -8278,7 +8465,17 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://mthreads.com/product/S80"
+  "datasheet": "https://mthreads.com/product/S80",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "MUSA ChunXiao is a graphics/AI architecture; no FP64 units reported",
+   "tflops.tf32": "Non-NVIDIA MUSA architecture; not among published precisions",
+   "tflops.fp4": "Not supported on this generation (2024 GDDR6 part)"
+  }
  },
  {
   "slug": "nvidia-a10-24gb",
@@ -12097,13 +12294,13 @@
   "tflops": {
    "fp64": 1.6,
    "fp32": 105,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 74.4,
+   "bf16": 148.9,
+   "fp16": 297,
+   "fp8": 594,
    "fp6": null,
    "fp4": 1188,
-   "int8": null
+   "int8": 594
   },
   "tflops_sparse": {
    "fp4": 2375
@@ -12111,6 +12308,20 @@
   "datasheet": "https://web.archive.org/web/20250420200909/https://www.nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d",
   "spec_sources": {
    "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  },
+  "est": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp16",
+   "tflops.fp8",
+   "tflops.int8"
+  ],
+  "spec_notes": {
+   "tflops.tf32": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense tf32 value (105) by 1188/1676 (same tensor ratios across Blackwell precisions)",
+   "tflops.bf16": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense bf16 value (210) by 1188/1676 (same tensor ratios across Blackwell precisions)",
+   "tflops.fp16": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense fp16 value (419) by 1188/1676 (same tensor ratios across Blackwell precisions)",
+   "tflops.fp8": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense fp8 value (838) by 1188/1676 (same tensor ratios across Blackwell precisions)",
+   "tflops.int8": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense int8 value (838) by 1188/1676 (same tensor ratios across Blackwell precisions)"
   }
  },
  {
@@ -12137,18 +12348,32 @@
   "tflops": {
    "fp64": 1.6,
    "fp32": 105,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 74.4,
+   "bf16": 148.9,
+   "fp16": 297,
+   "fp8": 594,
    "fp6": null,
    "fp4": 1188,
-   "int8": null
+   "int8": 594
   },
   "tflops_sparse": {
    "fp4": 2375
   },
-  "datasheet": "https://nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d-v2"
+  "datasheet": "https://nvidia.cn/geforce/graphics-cards/50-series/rtx-5090-d-v2",
+  "est": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp16",
+   "tflops.fp8",
+   "tflops.int8"
+  ],
+  "spec_notes": {
+   "tflops.tf32": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense tf32 value (105) by 1188/1676 (same tensor ratios across Blackwell precisions)",
+   "tflops.bf16": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense bf16 value (210) by 1188/1676 (same tensor ratios across Blackwell precisions)",
+   "tflops.fp16": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense fp16 value (419) by 1188/1676 (same tensor ratios across Blackwell precisions)",
+   "tflops.fp8": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense fp8 value (838) by 1188/1676 (same tensor ratios across Blackwell precisions)",
+   "tflops.int8": "Derived, not published: NVIDIA only publishes FP4 (1188 dense / 2375 sparse) for the D parts; scaled the RTX 5090 dense int8 value (838) by 1188/1676 (same tensor ratios across Blackwell precisions)"
+  }
  },
  {
   "slug": "nvidia-gh200-144gb-hbm3e",
@@ -13821,34 +14046,77 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Quadro T2000",
   "architecture": "Turing",
-  "process_nm": null,
-  "launch_year": null,
-  "memory_gb": null,
-  "memory_type": null,
-  "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "process_nm": 12,
+  "launch_year": 2019,
+  "memory_gb": 4,
+  "memory_type": "GDDR5",
+  "bus_width_bits": 128,
+  "bandwidth_gbs": 128,
   "form_factor": "Laptop",
-  "tdp_w": null,
+  "tdp_w": 60,
   "segment": "workstation",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 1785,
+  "pcie": "PCIe 3.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
-   "fp32": null,
+   "fp64": 0.114,
+   "fp32": 3.66,
    "tf32": null,
    "bf16": null,
-   "fp16": null,
+   "fp16": 7.31,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 14.6
   },
   "tflops_sparse": {},
-  "datasheet": "https://developer.nvidia.com/cuda/gpus"
+  "datasheet": "https://developer.nvidia.com/cuda/gpus",
+  "spec_sources": {
+   "process_nm": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "launch_year": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "memory_gb": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "memory_type": "https://www.notebookcheck.net/NVIDIA-Quadro-T2000-Laptop-Graphics-Card.423971.0.html",
+   "bus_width_bits": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "bandwidth_gbs": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "tdp_w": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "boost_clock_mhz": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "pcie": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "power_connector": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "tflops.fp32": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "tflops.fp64": "https://technical.city/en/gpu/Quadro-T2000-mobile",
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Quadro",
+   "tflops.int8": "https://www.notebookcheck.net/NVIDIA-Quadro-T2000-Laptop-Graphics-Card.423971.0.html",
+   "tflops.tf32": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+   "tflops.bf16": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+   "tflops.fp8": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+   "tflops.fp4": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf"
+  },
+  "spec_notes": {
+   "launch_year": "27 May 2019",
+   "tdp_w": "TGP",
+   "power_connector": "Laptop MXM/soldered GPU, no PCIe power connector",
+   "tflops.fp32": "1024 x2 x1.785 GHz = 3.656",
+   "tflops.fp64": "TU117 FP64 = 1/32 FP32 (Wikipedia Turing/ Wikipedia Quadro lists 3.656 FP32); 3.656/32",
+   "tflops.fp16": "TU117 runs FP16 at 2x FP32 (dedicated FP16 units, no tensor cores); consistent with T1000 known fp16=2x fp32",
+   "tflops.int8": "Estimate: TU117 has no tensor cores; DP4A INT8 at 4x FP32 rate assumed (same ratio as Pascal tuning guide); 3.656x4",
+   "tflops.tf32": "TU117 (Turing GTX16-class) has no tensor cores / datatype",
+   "tflops.bf16": "TU117 (Turing GTX16-class) has no tensor cores / datatype",
+   "tflops.fp8": "TU117 (Turing GTX16-class) has no tensor cores / datatype",
+   "tflops.fp4": "TU117 (Turing GTX16-class) has no tensor cores / datatype"
+  },
+  "na": [
+   "power_connector",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "est": [
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-rtx-2000-ada-16gb",
@@ -14040,25 +14308,51 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2580,
   "pcie": "4.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12V-2x6 (PCIe CEM5)",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.6,
    "fp32": 40,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 79.2,
+   "bf16": 158.5,
+   "fp16": 158.5,
    "fp8": 317,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 317
   },
   "tflops_sparse": {
    "fp8": 634
   },
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4500-datasheet.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4500-datasheet.pdf",
+  "est": [
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ],
+  "spec_sources": {
+   "tflops.fp16": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%204500%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.bf16": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%204500%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.tf32": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%204500%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.int8": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%204500%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.fp4": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%204500%20Ada%20Generation%20Datasheet.pdf",
+   "boost_clock_mhz": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%204500%20Ada%20Generation%20Datasheet.pdf",
+   "power_connector": "https://www.pugetsystems.com/parts/Video-Card/NVIDIA-RTX-4500-Ada-Generation-24GB-PCI-E-15033/"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Datasheet FP8 tensor sparse/2 = 317.0 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.bf16": "Datasheet FP8 tensor sparse/2 = 317.0 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.tf32": "Datasheet FP8 tensor sparse/2 = 317.0 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.int8": "Datasheet FP8 tensor sparse/2 = 317.0 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.fp4": "Ada Lovelace has no FP4 support (Blackwell introduced)",
+   "boost_clock_mhz": "Derived: FP32 39.6 TFLOPS / (7680 cores x2) -> ~2580 MHz (NVIDIA does not publish)"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-rtx-5000-ada-32gb",
@@ -14142,25 +14436,53 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2461,
   "pcie": "4.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12V-2x6 (PCIe CEM5)",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.08,
    "fp32": 69,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 138.6,
+   "bf16": 277.1,
+   "fp16": 277.1,
    "fp8": 554,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 554.2
   },
   "tflops_sparse": {
    "fp8": 1108
   },
-  "datasheet": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%205880%20Ada%20Generation%20Datasheet.pdf"
+  "datasheet": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%205880%20Ada%20Generation%20Datasheet.pdf",
+  "est": [
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ],
+  "spec_sources": {
+   "tflops.fp16": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%205880%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.bf16": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%205880%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.tf32": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%205880%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.int8": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%205880%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.fp4": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%205880%20Ada%20Generation%20Datasheet.pdf",
+   "boost_clock_mhz": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%205880%20Ada%20Generation%20Datasheet.pdf",
+   "power_connector": "https://www.tomshardware.com/pc-components/gpus/nvidia-launches-another-sanctions-compliant-gpu-for-china-rtx-5880-ada-debuts-with-14080-cuda-cores-48gb-gddr6",
+   "tflops.fp64": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%205880%20Ada%20Generation%20Datasheet.pdf"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Datasheet FP8 tensor sparse/2 = 554.2 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.bf16": "Datasheet FP8 tensor sparse/2 = 554.2 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.tf32": "Datasheet FP8 tensor sparse/2 = 554.2 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.int8": "Datasheet FP8 tensor sparse/2 = 554.2 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.fp4": "Ada Lovelace has no FP4 support (Blackwell introduced)",
+   "boost_clock_mhz": "Derived: FP32 69.3 TFLOPS / (14080 cores x2) -> ~2461 MHz (NVIDIA does not publish)",
+   "tflops.fp64": "Ada FP64 = 1/64 FP32; 69.3/64"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-rtx-6000-ada-48gb",
@@ -14171,33 +14493,64 @@
   "process_nm": 4,
   "launch_year": 2023,
   "memory_gb": 48,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 384,
   "bandwidth_gbs": 960,
   "form_factor": "PCIe",
   "tdp_w": 300,
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2505,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 16-pin 12V-2x6 (PCIe CEM5)",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 1.42,
    "fp32": 91,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 182.1,
+   "bf16": 364.2,
+   "fp16": 364.2,
    "fp8": 729,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 728.5
   },
   "tflops_sparse": {
    "fp8": 1457
   },
-  "datasheet": "https://nvidia.com/en-us/design-visualization/rtx-6000"
+  "datasheet": "https://nvidia.com/en-us/design-visualization/rtx-6000",
+  "est": [
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ],
+  "spec_sources": {
+   "tflops.fp16": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.bf16": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.tf32": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.int8": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.fp4": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "boost_clock_mhz": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "power_connector": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "tflops.fp64": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "memory_type": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "bus_width_bits": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf",
+   "pcie": "https://valuehub.hp.com/static/nvidia/docs/NVIDIA%20RTX%206000%20Ada%20Generation%20Datasheet.pdf"
+  },
+  "spec_notes": {
+   "tflops.fp16": "Datasheet FP8 tensor sparse/2 = 728.5 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.bf16": "Datasheet FP8 tensor sparse/2 = 728.5 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.tf32": "Datasheet FP8 tensor sparse/2 = 728.5 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.int8": "Datasheet FP8 tensor sparse/2 = 728.5 dense; FP16/BF16 = FP8/2, TF32 = FP8/4, INT8 = FP8 rate (Ada ratios, matches L40S)",
+   "tflops.fp4": "Ada Lovelace has no FP4 support (Blackwell introduced)",
+   "boost_clock_mhz": "Derived: FP32 91.1 TFLOPS / (18176 cores x2) -> ~2505 MHz (NVIDIA does not publish)",
+   "tflops.fp64": "Ada FP64 = 1/64 FP32; 91.1/64"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-rtx-a2000-12gb",
@@ -14316,34 +14669,75 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA RTX A3000",
   "architecture": "Ampere",
-  "process_nm": null,
-  "launch_year": null,
-  "memory_gb": null,
-  "memory_type": null,
-  "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "process_nm": 8,
+  "launch_year": 2021,
+  "memory_gb": 6,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 192,
+  "bandwidth_gbs": 264,
   "form_factor": "Laptop",
-  "tdp_w": null,
+  "tdp_w": 70,
   "segment": "workstation",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 1230,
+  "pcie": "PCIe 4.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
-   "fp32": null,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "fp64": 0.16,
+   "fp32": 10.08,
+   "tf32": 20.2,
+   "bf16": 40.3,
+   "fp16": 40.3,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 80.6
   },
   "tflops_sparse": {},
-  "datasheet": "https://developer.nvidia.com/cuda/gpus"
+  "datasheet": "https://developer.nvidia.com/cuda/gpus",
+  "spec_sources": {
+   "process_nm": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "launch_year": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "memory_gb": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "memory_type": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "bus_width_bits": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "bandwidth_gbs": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "tdp_w": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "boost_clock_mhz": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "pcie": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "power_connector": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "tflops.fp32": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "tflops.fp64": "https://www.notebookcheck.net/NVIDIA-RTX-A3000-Laptop-GPU-GPU-Benchmarks-and-Specs.532063.0.html",
+   "tflops.fp16": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "tflops.bf16": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "tflops.tf32": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "tflops.int8": "https://technical.city/en/gpu/RTX-A3000-mobile",
+   "tflops.fp8": "https://www.notebookcheck.net/NVIDIA-RTX-A3000-Laptop-GPU-GPU-Benchmarks-and-Specs.532063.0.html",
+   "tflops.fp4": "https://www.notebookcheck.net/NVIDIA-RTX-A3000-Laptop-GPU-GPU-Benchmarks-and-Specs.532063.0.html"
+  },
+  "spec_notes": {
+   "process_nm": "Samsung 8N",
+   "launch_year": "12 Apr 2021",
+   "memory_gb": "Original 6 GB config; 12 GB refresh exists 2022",
+   "tdp_w": "technical.city TDP; notebookcheck lists 60-115 W configurable TGP",
+   "boost_clock_mhz": "Vendor-variant: notebookcheck lists 1080-1560 MHz range",
+   "power_connector": "Laptop GPU, no PCIe power connector",
+   "tflops.fp32": "4096 x2 x1.230 GHz",
+   "tflops.fp64": "GA104 FP64 = 1/64 FP32; 10.08/64",
+   "tflops.fp16": "Tensor dense FP16 = 32 SMs x 1024 FLOP/clk x 1.23 GHz (same per-SM rate as A6000 datasheet: sparse/2); 4096 cores = 32 SMs",
+   "tflops.bf16": "same as FP16 tensor dense",
+   "tflops.tf32": "half of FP16 tensor dense",
+   "tflops.int8": "2x FP16 tensor dense",
+   "tflops.fp8": "Ampere has no FP8/FP4",
+   "tflops.fp4": "Ampere has no FP8/FP4"
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-rtx-a4000-16gb",
@@ -15217,9 +15611,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": false,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1395,
   "pcie": "3.0 x16",
-  "power_connector": null,
+  "power_connector": "None (slot powered, 50 W)",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.1,
@@ -15230,10 +15624,36 @@
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 10
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t1000-datasheet-1987414-r4.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t1000-datasheet-1987414-r4.pdf",
+  "spec_sources": {
+   "boost_clock_mhz": "https://technical.city/en/gpu/T1000",
+   "power_connector": "https://technical.city/en/gpu/T1000",
+   "tflops.tf32": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+   "tflops.bf16": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+   "tflops.fp8": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+   "tflops.fp4": "https://images.nvidia.com/aem-dam/en-zz/Solutions/design-visualization/technologies/turing-architecture/NVIDIA-Turing-Architecture-Whitepaper.pdf",
+   "tflops.int8": "https://technical.city/en/gpu/T1000"
+  },
+  "spec_notes": {
+   "power_connector": "Power connectors: none required; datasheet max 50 W: https://www.NVIDIA.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/nvidia-t1000-datasheet-1987414-r4.pdf",
+   "tflops.tf32": "TU117 has no tensor cores / datatype",
+   "tflops.bf16": "TU117 has no tensor cores / datatype",
+   "tflops.fp8": "TU117 has no tensor cores / datatype",
+   "tflops.fp4": "TU117 has no tensor cores / datatype",
+   "tflops.int8": "Estimate: no tensor cores on TU117; DP4A INT8 4x FP32 rate assumed; 2.5x4"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "est": [
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-t1000-8gb",
@@ -16626,7 +17046,15 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://sophgo.com/sophon-u/product/introduce/sc11_fp300.html"
+  "datasheet": "https://sophgo.com/sophon-u/product/introduce/sc11_fp300.html",
+  "na": [
+   "tflops.fp64",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp64": "Not listed among SOPHGO's supported precisions (FP8/FP16/BF16/FP32/TF32/INT8) for the SC11 FP300",
+   "tflops.fp4": "Not listed among SOPHGO's supported precisions"
+  }
  },
  {
   "slug": "t-head-zhenwu-810e",
@@ -16661,7 +17089,17 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://t-head.cn/product"
+  "datasheet": "https://t-head.cn/product",
+  "na": [
+   "form_factor",
+   "pcie",
+   "power_connector"
+  ],
+  "spec_notes": {
+   "form_factor": "Sold only as Alibaba Cloud compute capacity, not as a standalone discrete card/module; T-Head publishes no form factor spec",
+   "pcie": "Not sold as a standalone PCIe/OAM product; T-Head's spec page lists no host interface",
+   "power_connector": "Not sold as a standalone card; no power connector applicable/disclosed"
+  }
  },
  {
   "slug": "t-head-zhenwu-m890",
@@ -16696,7 +17134,15 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://t-head.cn/product"
+  "datasheet": "https://t-head.cn/product",
+  "na": [
+   "form_factor",
+   "power_connector"
+  ],
+  "spec_notes": {
+   "form_factor": "Not sold as a standalone component; reaches customers only as Panjiu AL128 supernode capacity",
+   "power_connector": "Not sold as a standalone card; no power connector applicable/disclosed"
+  }
  },
  {
   "slug": "t-head-zhenwu-v900",
