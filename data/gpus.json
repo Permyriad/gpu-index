@@ -5192,7 +5192,12 @@
    "memory_gb": "MLU-X2000 8-card system coverage states 80GB HBM2e per card; awesomeagents.ai (unverified/estimated) gives 192GB — the 80GB figure is corroborated by Chinese tech press and used here",
    "form_factor": "Reported as dual-slot PCIe card with passive cooling (third-party estimate, unverified by vendor)",
    "pcie": "MLU-X2000 system coverage states PCIe 5.0"
-  }
+  },
+  "est": [
+   "process_nm",
+   "memory_gb",
+   "form_factor"
+  ]
  },
  {
   "slug": "cerebras-wse-3",
@@ -5936,16 +5941,16 @@
   "launch_year": 2019,
   "memory_gb": 32,
   "memory_type": "HBM2",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 1228,
   "form_factor": "OAM",
   "tdp_w": 310,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2000,
   "pcie": null,
-  "power_connector": null,
+  "power_connector": "Board power via SXM/OAM socket",
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -5959,7 +5964,34 @@
    "int8": 512
   },
   "tflops_sparse": {},
-  "datasheet": "https://newsletter.semianalysis.com/p/huawei-ai-cluster-superpod-and-supercluster"
+  "datasheet": "https://newsletter.semianalysis.com/p/huawei-ai-cluster-superpod-and-supercluster",
+  "spec_sources": {
+   "bus_width_bits": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huaweis-homegrown-ai-chip-examined-chinese-fab-smic-produced-ascend-910b-is-massively-different-from-the-tsmc-produced-ascend-910",
+   "boost_clock_mhz": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "power_connector": "https://www.servethehome.com/huawei-ascend-910-provides-a-nvidia-ai-training-alternative/",
+   "tflops.fp64": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "tflops.tf32": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "tflops.bf16": "https://www.servethehome.com/huawei-ascend-910-provides-a-nvidia-ai-training-alternative/",
+   "tflops.fp8": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints",
+   "tflops.fp4": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Original Ascend 910 compute die has four 1024-bit HBM2 interfaces (one per HBM2E stack): 4 x 1024 = 4096 bits.",
+   "boost_clock_mhz": "Hot Chips 31 states the on-chip 1024-bit mesh NoC runs at 2GHz; no separate AI-core clock is published, this is the best documented clock figure.",
+   "power_connector": "form_factor is OAM; OAM modules receive power through the OCP accelerator module socket rather than discrete connectors.",
+   "tflops.fp64": "Da Vinci architecture AI cores have no FP64 compute units; this is an AI training/inference chip, not a general HPC GPU.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on non-NVIDIA Da Vinci silicon.",
+   "tflops.bf16": "2019 Da Vinci v1 architecture (as used in Ascend 910) predates bf16 support in Huawei's AI core ISA; only FP16/INT8 figures (256 TFLOPS/512 TOPS) were published at launch.",
+   "tflops.fp8": "FP8 throughput only starts appearing in Huawei's own published figures with the Da Vinci v3 / Ascend 950 generation; the 2019 Ascend 910 (Da Vinci v1) has no documented FP8 path.",
+   "tflops.fp4": "FP4 throughput only starts appearing in Huawei's own published figures with the Da Vinci v3 / Ascend 950 generation; the 2019 Ascend 910 (Da Vinci v1) has no documented FP4 path."
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "huawei-ascend-910b",
@@ -9106,7 +9138,12 @@
    "tflops.fp32": "31 TFLOPS CUDA FP32 per Hot Chips 2025"
   },
   "est": [
-   "tflops.int8"
+   "tflops.int8",
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp16",
+   "tflops.fp8"
   ]
  },
  {
@@ -9172,7 +9209,12 @@
    "power_connector": "SoC, no board power connector; DGX Spark system uses USB-C PD"
   },
   "est": [
-   "tflops.int8"
+   "tflops.int8",
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp16",
+   "tflops.fp8"
   ],
   "na": [
    "power_connector"
@@ -12004,7 +12046,8 @@
    "power_connector"
   ],
   "est": [
-   "tflops.bf16"
+   "tflops.bf16",
+   "tflops.tf32"
   ]
  },
  {
@@ -12065,7 +12108,8 @@
    "power_connector"
   ],
   "est": [
-   "tflops.bf16"
+   "tflops.bf16",
+   "tflops.tf32"
   ]
  },
  {
@@ -12126,7 +12170,8 @@
    "power_connector"
   ],
   "est": [
-   "tflops.bf16"
+   "tflops.bf16",
+   "tflops.tf32"
   ]
  },
  {
@@ -12195,7 +12240,8 @@
    "power_connector"
   ],
   "est": [
-   "tflops.bf16"
+   "tflops.bf16",
+   "tflops.tf32"
   ]
  },
  {
@@ -12261,7 +12307,8 @@
    "power_connector"
   ],
   "est": [
-   "tflops.bf16"
+   "tflops.bf16",
+   "tflops.tf32"
   ]
  },
  {
@@ -12327,7 +12374,8 @@
    "power_connector"
   ],
   "est": [
-   "tflops.bf16"
+   "tflops.bf16",
+   "tflops.tf32"
   ]
  },
  {
@@ -12988,6 +13036,9 @@
    "tflops.bf16",
    "tflops.fp8",
    "tflops.fp4"
+  ],
+  "est": [
+   "tflops.int8"
   ]
  },
  {
@@ -13291,7 +13342,13 @@
    "tflops.bf16": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
    "tflops.tf32": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
    "tflops.int8": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32"
-  }
+  },
+  "est": [
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-rtx-4000-sff-ada-20gb",
@@ -13349,7 +13406,13 @@
    "tflops.bf16": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
    "tflops.tf32": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
    "tflops.int8": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32"
-  }
+  },
+  "est": [
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-rtx-4500-ada-24gb",
@@ -13445,7 +13508,13 @@
    "tflops.bf16": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
    "tflops.tf32": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
    "tflops.int8": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32"
-  }
+  },
+  "est": [
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-rtx-5880-ada-48gb",
@@ -15184,7 +15253,8 @@
    "tflops.int8": "Computed: DP4A = 4x FP32 (12.15 TFLOPS from Wikipedia list x4); matches Tesla P40 ratio (47 TOPS at 11.8 TFLOPS)"
   },
   "est": [
-   "tflops.fp16"
+   "tflops.fp16",
+   "tflops.int8"
   ]
  },
  {
