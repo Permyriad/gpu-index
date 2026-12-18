@@ -53,7 +53,7 @@ const out = gpus.map((g) => {
   // A listing whose title states a different memory size is a different SKU, a mod or a scam.
   // Modded cards are sold under their stock memory size (CMP 170HX "8GB" unlocks to 64GB), so they're exempt.
   const memOk = (x) => {
-    const sizes = [...x.title.matchAll(/(\d+)\s*gb?(?![a-z])/gi)].map((m) => Number(m[1]));
+    const sizes = [...x.title.matchAll(/(?<![a-z0-9])(\d+)\s*(?:gb|g)(?![a-z0-9])/gi)].map((m) => Number(m[1]));
     return !sizes.length || g.memory_gb == null || g.mod != null || sizes.includes(g.memory_gb) || (g.card_memory_gb != null && sizes.includes(g.card_memory_gb)) || g.sold_in === "laptop";
   };
   const o = Object.fromEntries(Object.entries(offers[g.slug] || {}).map(([k, v]) => [k, v.filter(memOk)]));
