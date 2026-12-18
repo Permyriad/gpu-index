@@ -37,9 +37,11 @@ export interface Gpu {
   spec_notes?: Record<string, string>;
   na?: string[];
   est?: string[];
+  ai?: { score: number; decode: number; prefill: number; usableGb: number; noCompute?: boolean; tiers: { model: string; needGb: number; fits: boolean; tps: number }[] } | null;
   card_memory_gb?: number;
   sold_as?: string;
   sold_in?: "board" | "laptop" | "system";
+  gpus_per_board?: number;
   availability: string | null;
   sparsity: boolean | null;
   tflops: Partial<Record<Precision, number | null>>;

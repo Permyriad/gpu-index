@@ -21,6 +21,10 @@ export function price(g: Gpu, basis: PriceBasis): number | null {
 }
 export const currency = (_b?: PriceBasis) => "$";
 
+// Electricity assumptions for the running-cost column; set from UI state by App.
+export const ENERGY = { price: 0.2, hours: 24, load: 0.6 };
+export const annualCost = (g: Gpu) => (g.tdp_w ? (g.tdp_w * ENERGY.hours * 365 * ENERGY.load / 1000) * ENERGY.price : null);
+
 export interface Column {
   id: string;
   label: string;
@@ -64,6 +68,7 @@ export const COLUMNS: Column[] = [
   { id: "int8", label: "INT8", group: "Compute", numeric: true, get: tf("int8"), fmt: dec(0), title: "Dense TOPS" },
 
   { id: "tdp_w", label: "TDP", group: "Power", numeric: true, get: (g) => g.tdp_w, fmt: (v) => `${int(v)} W`, defaultOn: true },
+  { id: "power_cost", label: "Power $/yr", group: "Power", numeric: true, get: (g) => annualCost(g), fmt: (v) => `$${int(v)}`, title: "Expected annual electricity cost = TDP × hours/day × 365 × load × $/kWh (settings in the sidebar). Systems use whole-machine power.", defaultOn: true },
   { id: "fp16_per_w", label: "FP16/W", group: "Power", numeric: true, get: (g) => per(g.tflops?.fp16 ?? null, g.tdp_w), fmt: dec(2), title: "Dense FP16 TFLOPS per watt of TDP" },
 
   { id: "price", label: "Price", group: "Price", numeric: true, get: (g, b) => price(g, b), fmt: money, defaultOn: true },
@@ -74,6 +79,8 @@ export const COLUMNS: Column[] = [
   { id: "msrp", label: "MSRP", group: "Price", numeric: true, get: (g) => g.prices.msrp, fmt: (v) => `$${int(v)}` },
   { id: "sources", label: "Sources", group: "Price", get: (g) => (g.prices.sources?.length ? g.prices.sources.join(", ") : null), title: "Marketplaces and resellers behind the price" },
 
+  { id: "ai_score", label: "AI score", group: "Value", numeric: true, get: (g) => g.ai?.score ?? null, fmt: dec(0), title: "0–100: how well it runs local LLMs. 80% decode (which of 8B…405B Q4 models fit, and at what tok/s vs a 25 tok/s target, from bandwidth) + 20% prefill (log-scaled FP16 TFLOPS). Hover a cell for the breakdown.", defaultOn: true },
+  { id: "ai_per_k", label: "AI per $1k", group: "Value", numeric: true, get: (g, b) => per(g.ai?.score ?? null, price(g, b), 1000), fmt: dec(1), title: "AI score per $1,000 of the selected price basis", defaultOn: true },
   { id: "per_gb", label: "Price/GB", group: "Value", numeric: true, get: (g, b) => per(price(g, b), g.memory_gb), fmt: (v, b) => currency(b) + dec(1)(v), title: "Price per GB of VRAM (lower is better)", defaultOn: true },
   { id: "fp16_per_k", label: "FP16 per $1k", group: "Value", numeric: true, get: (g, b) => per(g.tflops?.fp16 ?? null, price(g, b), 1000), fmt: dec(1), title: "Dense FP16 TFLOPS per $1,000", defaultOn: true },
   { id: "bw_per_k", label: "GB/s per $1k", group: "Value", numeric: true, get: (g, b) => per(g.bandwidth_gbs, price(g, b), 1000), fmt: int, title: "Memory bandwidth (GB/s) per $1,000: the usual LLM-decode bottleneck", defaultOn: true },

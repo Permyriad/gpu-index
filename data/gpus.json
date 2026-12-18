@@ -18764,7 +18764,10 @@
    "tflops.fp4",
    "tflops.int8",
    "tflops.fp16"
-  ]
+  ],
+  "gpus_per_board": 2,
+  "sold_as": "Dual-GPU board (2× GK210, 12GB each); bandwidth shown is the board total",
+  "sold_in": "board"
  },
  {
   "slug": "nvidia-tesla-p4-8gb",

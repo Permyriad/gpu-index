@@ -83,3 +83,8 @@ footer { padding: 12px 20px; color: var(--muted); font-size: 12px; border-top: 1
 .grid thead th .resizer { position: absolute; top: 0; right: -3px; width: 7px; height: 100%; cursor: col-resize; z-index: 2; touch-action: none; }
 .grid thead th .resizer:hover, .grid thead th .resizer:active { background: var(--accent, #4c8bf5); opacity: 0.5; }
 .grid td.clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.energy { display: flex; gap: 6px; flex-wrap: wrap; }
+.energy label { display: flex; flex-direction: column; font-size: 11px; color: var(--muted); }
+.energy input { width: 64px; }
+.hint { font-size: 11px; color: var(--muted); margin: 4px 0 0; }

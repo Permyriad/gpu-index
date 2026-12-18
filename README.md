@@ -72,3 +72,24 @@ Initial spec dataset seeded from [flopper.io](https://flopper.io), an excellent 
 ## License
 
 Code: MIT. Data: CC BY 4.0.
+
+## AI score (0–100)
+
+How well a card runs local LLM inference. Computed in `scripts/ai-score.mjs`:
+
+    score = 100 × (0.8 × decode + 0.2 × prefill)
+
+- **decode**: weighted credit over reference dense models at ~Q4 (0.6 bytes/param + 10% KV/runtime overhead):
+  8B (w 0.5), 14B (0.75), 32B (1.5), 70B (2), 123B (1.5), 405B (1).
+  A model scores 0 if it doesn't fit in usable memory. If it fits, decode speed ≈ 0.6 × bandwidth / model bytes,
+  and its credit is min(1, tok/s ÷ 25). Unified-memory systems (Apple, Strix Halo, GB10) get 75% of RAM as usable;
+  multi-GPU boards (e.g. K80) add capacity but decode at one GPU's bandwidth (layer split).
+- **prefill**: log-scaled dense FP16/BF16 tensor TFLOPS, 0 at ≤5 and 1 at ≥400.
+
+So a card with lots of slow memory scores low: it fits big models but can't run them at a usable speed.
+**AI per $1k** divides the score by the selected price basis. Hover an AI score cell for the per-model breakdown.
+
+## Power $/yr
+
+`TDP × hours/day × 365 × load × $/kWh`, with the three inputs set in the sidebar (default 24 h, 60%, $0.20/kWh).
+For laptops and complete systems the TDP is whole-machine power and is marked as an estimate.

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Dataset, Gpu } from "./types";
-import { COL, COLUMNS, PRICE_BASES, type Column, type PriceBasis } from "./columns";
+import { COL, COLUMNS, ENERGY, PRICE_BASES, type Column, type PriceBasis } from "./columns";
 import { DEFAULT, FACETS, FACET_LABEL, PRESETS, RANGE_COLS, fromHash, toHash, type Facet, type State } from "./state";
 
 const REPO = import.meta.env.VITE_REPO_URL as string | undefined;
@@ -55,8 +55,16 @@ function cmp(a: Gpu, b: Gpu, s: State) {
 const PREC = new Set(["fp64", "fp32", "tf32", "bf16", "fp16", "fp8", "fp4", "int8", "int4"]);
 const fieldOf = (id: string) => (PREC.has(id) ? `tflops.${id}` : id);
 
+function aiTip(g: Gpu): string | undefined {
+  const a = g.ai; if (!a) return undefined;
+  const lines = a.tiers.map((t) => `${t.model} Q4 (${t.needGb} GB): ${t.fits ? `${t.tps} tok/s` : "doesn't fit"}`);
+  return [`AI score ${a.score} = 80% decode (${Math.round(a.decode * 100)}%) + 20% prefill (${Math.round(a.prefill * 100)}%${a.noCompute ? ", no FP16 figure" : ""})`, `Usable memory ${a.usableGb} GB`, ...lines].join("\n");
+}
+
 function cell(c: Column, g: Gpu, basis: PriceBasis) {
   const v = c.get(g, basis);
+  if (c.id === "ai_score" && v != null) return <span title={aiTip(g)}>{c.fmt ? c.fmt(v as number, basis) : String(v)}</span>;
+  if (c.id === "power_cost" && v != null && g.est?.includes("tdp_w")) return <span className="est" title={`Estimate: TDP is ${g.spec_notes?.tdp_w ?? "an estimate"}`}>≈{c.fmt!(v as number, basis)}</span>;
   const f = fieldOf(c.id);
   const note = g.spec_notes?.[f];
   const src = g.spec_sources?.[f];
@@ -82,6 +90,7 @@ function exportCsv(rows: Gpu[], cols: Column[], basis: PriceBasis) {
 export default function App() {
   const [data, setData] = useState<Dataset | null>(null);
   const [s, update] = useHashState();
+  ENERGY.price = s.kwh; ENERGY.hours = s.hours; ENERGY.load = s.load;
   const [showCols, setShowCols] = useState(false);
   const [widths, setWidths] = useState<Record<string, number>>(() => { try { return JSON.parse(localStorage.getItem("gpuidx_colw") || "{}"); } catch { return {}; } });
   useEffect(() => { try { localStorage.setItem("gpuidx_colw", JSON.stringify(widths)); } catch { /* storage unavailable */ } }, [widths]);
@@ -172,6 +181,16 @@ export default function App() {
               {PRICE_BASES.map((b) => <option key={b.id} value={b.id} title={b.hint}>{b.label}</option>)}
             </select>
             <label className="check"><input type="checkbox" checked={s.hasPrice} onChange={(e) => update((p) => ({ ...p, hasPrice: e.target.checked }))} /> Only GPUs with a price</label>
+          </section>
+
+          <section>
+            <h3>Electricity</h3>
+            <div className="energy">
+              <label title="Electricity price per kWh in USD">$/kWh <input type="number" step="0.01" min="0" value={s.kwh} onChange={(e) => update((p) => ({ ...p, kwh: Math.max(0, Number(e.target.value) || 0) }))} /></label>
+              <label title="Hours per day the card runs">h/day <input type="number" step="1" min="0" max="24" value={s.hours} onChange={(e) => update((p) => ({ ...p, hours: Math.min(24, Math.max(0, Number(e.target.value) || 0)) }))} /></label>
+              <label title="Average power draw as a share of TDP while running">load % <input type="number" step="5" min="0" max="100" value={Math.round(s.load * 100)} onChange={(e) => update((p) => ({ ...p, load: Math.min(1, Math.max(0, (Number(e.target.value) || 0) / 100)) }))} /></label>
+            </div>
+            <p className="hint">Power $/yr = TDP × h/day × 365 × load × $/kWh</p>
           </section>
 
           <section>

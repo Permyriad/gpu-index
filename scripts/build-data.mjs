@@ -5,6 +5,7 @@
 // Prices are taken as listed: no VAT, shipping or import adjustments, and no regional split.
 // This is a database of what cards sell for, not a shopping guide for one country.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { aiScore } from "./ai-score.mjs";
 import { parseCsv, median } from "./csv.mjs";
 
 const gpus = JSON.parse(await readFile("data/gpus.json", "utf8"));
@@ -81,7 +82,7 @@ const out = gpus.map((g) => {
   };
   // "Best" street price for ratio columns: sold > used ask > community used > new > community new.
   prices.street = prices.sold ?? prices.used ?? prices.community_used ?? prices.new ?? prices.community_new ?? null;
-  return { ...g, prices, offers: { used: ou?.cheapest ?? [], new: on?.cheapest ?? [] } };
+  return { ...g, prices, offers: { used: ou?.cheapest ?? [], new: on?.cheapest ?? [] }, ai: aiScore(g) };
 });
 
 await mkdir("public", { recursive: true });

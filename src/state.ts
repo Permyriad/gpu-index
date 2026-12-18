@@ -17,6 +17,9 @@ export interface State {
   cols: string[];
   hasPrice: boolean;
   cmp: string[];
+  kwh: number;
+  hours: number;
+  load: number;
 }
 
 export const DEFAULT: State = {
@@ -28,11 +31,18 @@ export const DEFAULT: State = {
   cols: COLUMNS.filter((c) => c.defaultOn).map((c) => c.id),
   hasPrice: false,
   cmp: [],
+  kwh: 0.2,
+  hours: 24,
+  load: 0.6,
 };
 
 export const PRESETS: { label: string; hint: string; state: Partial<State> }[] = [
   { label: "Local LLM bang-for-buck", hint: "≥24 GB, priced, ranked by bandwidth per $1k",
     state: { ranges: { memory_gb: [24, null] }, hasPrice: true, sort: [{ id: "bw_per_k", dir: -1 }] } },
+  { label: "Best AI per $", hint: "Priced cards ranked by AI score per $1k",
+    state: { hasPrice: true, sort: [{ id: "ai_per_k", dir: -1 }] } },
+  { label: "Best AI score", hint: "All cards ranked by AI score",
+    state: { sort: [{ id: "ai_score", dir: -1 }] } },
   { label: "Cheapest VRAM", hint: "Priced cards ranked by $/GB",
     state: { hasPrice: true, sort: [{ id: "per_gb", dir: 1 }] } },
   { label: "Most FP16 per $", hint: "Priced cards ranked by FP16 TFLOPS per $1k",
@@ -55,6 +65,9 @@ export function toHash(s: State): string {
   if (s.cols.join() !== DEFAULT.cols.join()) p.set("cols", s.cols.join(","));
   if (s.hasPrice) p.set("priced", "1");
   if (s.cmp.length) p.set("cmp", s.cmp.join(","));
+  if (s.kwh !== DEFAULT.kwh) p.set("kwh", String(s.kwh));
+  if (s.hours !== DEFAULT.hours) p.set("hrs", String(s.hours));
+  if (s.load !== DEFAULT.load) p.set("load", String(s.load));
   return p.toString();
 }
 export function fromHash(h: string): State {
@@ -68,5 +81,7 @@ export function fromHash(h: string): State {
   const c = p.get("cols"); if (c) s.cols = c.split(",").filter((id) => COLUMNS.some((col) => col.id === id));
   s.hasPrice = p.get("priced") === "1";
   const cmp = p.get("cmp"); if (cmp) s.cmp = cmp.split(",");
+  const num = (k: string, d: number) => { const v = Number(p.get(k)); return p.get(k) != null && isFinite(v) ? v : d; };
+  s.kwh = num("kwh", DEFAULT.kwh); s.hours = num("hrs", DEFAULT.hours); s.load = num("load", DEFAULT.load);
   return s;
 }
