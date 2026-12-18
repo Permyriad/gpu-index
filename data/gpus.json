@@ -6846,7 +6846,7 @@
   "launch_year": 2024,
   "memory_gb": 64,
   "memory_type": "HBM2e",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 1600,
   "form_factor": "OAM",
   "tdp_w": 400,
@@ -6875,14 +6875,16 @@
    "tflops.fp64": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huaweis-homegrown-ai-chip-examined-chinese-fab-smic-produced-ascend-910b-is-massively-different-from-the-tsmc-produced-ascend-910",
    "tflops.tf32": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huaweis-homegrown-ai-chip-examined-chinese-fab-smic-produced-ascend-910b-is-massively-different-from-the-tsmc-produced-ascend-910",
    "tflops.fp8": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints",
-   "tflops.fp4": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints"
+   "tflops.fp4": "https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints",
+   "bus_width_bits": "https://evokernel-specs.pages.dev/en/hardware/ascend-910b/"
   },
   "spec_notes": {
    "power_connector": "form_factor is OAM; OAM modules are powered through the OCP accelerator module socket.",
    "tflops.fp64": "Da Vinci architecture AI cores (all generations) have no FP64 compute units.",
    "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon.",
    "tflops.fp8": "The 910B (Da Vinci v2, 2024) only has published bf16/fp16/int8 figures; FP8 throughput first appears in Huawei's public numbers with the Da Vinci v3 / Ascend 950 generation.",
-   "tflops.fp4": "FP4 throughput first appears in Huawei's public numbers with the Da Vinci v3 / Ascend 950 generation; no FP4 path is documented for the 910B (Da Vinci v2)."
+   "tflops.fp4": "FP4 throughput first appears in Huawei's public numbers with the Da Vinci v3 / Ascend 950 generation; no FP4 path is documented for the 910B (Da Vinci v2).",
+   "bus_width_bits": "derived: page lists 64 GB HBM2e across 4 stacks; 4 x 1024-bit = 4096."
   },
   "na": [
    "tflops.fp64",
@@ -7300,7 +7302,7 @@
   "launch_year": 2022,
   "memory_gb": 48,
   "memory_type": "LPDDR4X",
-  "bus_width_bits": null,
+  "bus_width_bits": 768,
   "bandwidth_gbs": 408,
   "form_factor": "PCIe",
   "tdp_w": 150,
@@ -7327,16 +7329,21 @@
   "spec_sources": {
    "power_connector": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/5ce71eff/power-management",
    "tflops.fp64": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
-   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
+   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
+   "bus_width_bits": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
   },
   "spec_notes": {
    "power_connector": "Huawei's user guide describes an 8-pin auxiliary power connector (pins 1-4: 12V, pins 5-8: ground), matching the standard 8-pin PCIe auxiliary power connector pinout.",
    "tflops.fp64": "Ascend 310P (Da Vinci) inference chips have no FP64 compute units.",
-   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon.",
+   "bus_width_bits": "derived: 408 GB/s total x 8 / 4266 MT/s (assumed LPDDR4X-4266) = ~765, i.e. 2 x 384-bit; estimate."
   },
   "na": [
    "tflops.fp64",
    "tflops.tf32"
+  ],
+  "est": [
+   "bus_width_bits"
   ]
  },
  {
@@ -7349,7 +7356,7 @@
   "launch_year": 2022,
   "memory_gb": 96,
   "memory_type": "LPDDR4X",
-  "bus_width_bits": null,
+  "bus_width_bits": 768,
   "bandwidth_gbs": 408,
   "form_factor": "PCIe",
   "tdp_w": 150,
@@ -7376,16 +7383,21 @@
   "spec_sources": {
    "power_connector": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/5ce71eff/power-management",
    "tflops.fp64": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
-   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
+   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
+   "bus_width_bits": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
   },
   "spec_notes": {
    "power_connector": "Huawei's user guide describes an 8-pin auxiliary power connector (pins 1-4: 12V, pins 5-8: ground), matching the standard 8-pin PCIe auxiliary power connector pinout.",
    "tflops.fp64": "Ascend 310P (Da Vinci) inference chips have no FP64 compute units.",
-   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon.",
+   "bus_width_bits": "derived: 408 GB/s total x 8 / 4266 MT/s (assumed LPDDR4X-4266) = ~765, i.e. 2 x 384-bit; estimate."
   },
   "na": [
    "tflops.fp64",
    "tflops.tf32"
+  ],
+  "est": [
+   "bus_width_bits"
   ]
  },
  {
@@ -7398,10 +7410,10 @@
   "launch_year": 2021,
   "memory_gb": 24,
   "memory_type": "LPDDR4X",
-  "bus_width_bits": null,
+  "bus_width_bits": 384,
   "bandwidth_gbs": 204.8,
   "form_factor": "PCIe",
-  "tdp_w": null,
+  "tdp_w": 72,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
@@ -7428,12 +7440,19 @@
   ],
   "spec_sources": {
    "tflops.fp64": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
-   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
+   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
+   "tdp_w": "https://e.huawei.com/cn/products/computing/ascend/atlas-300-ai",
+   "bus_width_bits": "https://e.huawei.com/cn/products/computing/ascend/atlas-300-ai"
   },
   "spec_notes": {
    "tflops.fp64": "Ascend 310P (Da Vinci) inference chips have no FP64 compute units.",
-   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
-  }
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon.",
+   "tdp_w": "Huawei product page lists max power 72 W for Atlas 300I Pro (24GB LPDDR4X, 204.8 GB/s, PCIe x16 Gen4.0).",
+   "bus_width_bits": "derived: 204.8 GB/s x 8 / 4266 MT/s (LPDDR4X-4266) = 384 bit; estimate because data rate is assumed, not stated on page."
+  },
+  "est": [
+   "bus_width_bits"
+  ]
  },
  {
   "slug": "huawei-atlas-300v",
