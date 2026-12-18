@@ -4929,7 +4929,7 @@
    "tflops.fp4": "https://tech.ifeng.com/c/8uuTJBkdnE5"
   },
   "spec_notes": {
-   "memory_gb": "ifeng coverage states 96GB HBM; flopper rejects the HBM3e marketing claim but TechInsights die analysis and press agree on the 96GB figure",
+   "memory_gb": "ifeng coverage states 96GB HBM; HBM3e marketing claim disputed, but TechInsights die analysis and press agree on the 96GB figure",
    "form_factor": "Deployed in 8-card accelerator boxes/clusters consistent with OAM baseboard design; no vendor form-factor spec sheet published",
    "tflops.fp64": "3rd-gen XPU-P is an AI training/inference accelerator; no FP64 units reported in any coverage",
    "tflops.tf32": "ifeng coverage lists only FP8, FP16 and FP32 support; no TF32 mode reported",
@@ -5188,7 +5188,7 @@
    "pcie": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html"
   },
   "spec_notes": {
-   "process_nm": "Listed as TSMC 7nm (third-party estimate; Cambricon has not published an official datasheet per Flopper)",
+   "process_nm": "Listed as TSMC 7nm (third-party estimate; Cambricon has not published an official datasheet)",
    "memory_gb": "MLU-X2000 8-card system coverage states 80GB HBM2e per card; awesomeagents.ai (unverified/estimated) gives 192GB — the 80GB figure is corroborated by Chinese tech press and used here",
    "form_factor": "Reported as dual-slot PCIe card with passive cooling (third-party estimate, unverified by vendor)",
    "pcie": "MLU-X2000 system coverage states PCIe 5.0"
