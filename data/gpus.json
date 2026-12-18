@@ -6585,7 +6585,19 @@
    "int8": 140
   },
   "tflops_sparse": {},
-  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300-ai"
+  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300-ai",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "spec_sources": {
+   "tflops.fp64": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
+   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
+  },
+  "spec_notes": {
+   "tflops.fp64": "Ascend 310P (Da Vinci) inference chips have no FP64 compute units.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  }
  },
  {
   "slug": "huawei-atlas-300v",
@@ -6620,7 +6632,19 @@
    "int8": 100
   },
   "tflops_sparse": {},
-  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300v"
+  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300v",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "spec_sources": {
+   "tflops.fp64": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
+   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
+  },
+  "spec_notes": {
+   "tflops.fp64": "Ascend 310P (Da Vinci) inference chips have no FP64 compute units.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  }
  },
  {
   "slug": "huawei-atlas-300v-pro",
@@ -6655,7 +6679,19 @@
    "int8": 140
   },
   "tflops_sparse": {},
-  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300v-pro"
+  "datasheet": "https://e.huawei.com/cn/products/computing/ascend/atlas-300v-pro",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "spec_sources": {
+   "tflops.fp64": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications",
+   "tflops.tf32": "https://support.huawei.com/enterprise/en/doc/EDOC1100285916/181ae99a/specifications"
+  },
+  "spec_notes": {
+   "tflops.fp64": "Ascend 310P (Da Vinci) inference chips have no FP64 compute units.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  }
  },
  {
   "slug": "huawei-atlas-350",
@@ -6663,7 +6699,7 @@
   "vendor": "Huawei",
   "family": "Huawei Atlas 350",
   "architecture": "Da Vinci v3",
-  "process_nm": null,
+  "process_nm": 5,
   "launch_year": 2026,
   "memory_gb": 112,
   "memory_type": "HiBL 1.0",
@@ -6690,7 +6726,21 @@
    "int8": 804
   },
   "tflops_sparse": {},
-  "datasheet": "https://hiascend.com/hardware/accelerator-card"
+  "datasheet": "https://hiascend.com/hardware/accelerator-card",
+  "spec_sources": {
+   "process_nm": "https://www.trendforce.com/news/2026/03/23/news-huawei-debuts-atlas-350-on-ascend-950pr-with-in-house-hbm-touting-2-8x-h20-performance/",
+   "tflops.fp64": "https://www.tomshardware.com/pc-components/gpus/huawei-unveils-new-atlas-350-ai-accelerator-with-1-56-pflops-of-fp4-compute-and-up-to-112gb-of-hbm-claims-2-8x-more-performance-than-nvidias-h20",
+   "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/huawei-unveils-new-atlas-350-ai-accelerator-with-1-56-pflops-of-fp4-compute-and-up-to-112gb-of-hbm-claims-2-8x-more-performance-than-nvidias-h20"
+  },
+  "spec_notes": {
+   "process_nm": "Atlas 350 is built on the Ascend 950PR chip, which market inference (via SMIC N+3, cited by TechNews) places at a 5nm-class node; not officially confirmed by Huawei.",
+   "tflops.fp64": "Da Vinci v3 (Ascend 950-based) is an AI accelerator with no FP64 compute units, consistent with every prior Ascend generation.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format not implemented on Da Vinci silicon."
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "iluvatar-corex-bi-v100",
@@ -9764,17 +9814,17 @@
   "process_nm": 4,
   "launch_year": 2024,
   "memory_gb": 192,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM3e",
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 8000,
   "form_factor": "SXM",
   "tdp_w": 700,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1837,
+  "pcie": "SXM (NVLink 5, 1.8 TB/s; PCIe 5.0 x16 host)",
+  "power_connector": "Board power via SXM socket",
   "cooling": null,
   "tflops": {
    "fp64": 30,
@@ -9788,7 +9838,18 @@
    "int8": 3500
   },
   "tflops_sparse": {},
-  "datasheet": "https://datacrunch.io/blog/nvidia-blackwell-b100-b200-gpu"
+  "datasheet": "https://datacrunch.io/blog/nvidia-blackwell-b100-b200-gpu",
+  "spec_sources": {
+   "memory_type": "https://techpowerup.com/gpu-specs/b100.c4275",
+   "bus_width_bits": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/b100.c4275",
+   "pcie": "https://techpowerup.com/gpu-specs/b100.c4275",
+   "power_connector": "https://techpowerup.com/gpu-specs/b100.c4275"
+  },
+  "spec_notes": {
+   "bus_width_bits": "8 HBM3e stacks x 1024-bit per Blackwell GPU package (TechPowerUp lists 4096-bit per die)",
+   "power_connector": "TechPowerUp gives form factor SXM module, no connector types"
+  }
  },
  {
   "slug": "nvidia-b200-sxm-180gb",
@@ -9799,17 +9860,17 @@
   "process_nm": 4,
   "launch_year": 2024,
   "memory_gb": 180,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM3e",
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 7700,
   "form_factor": "SXM",
   "tdp_w": 1000,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1830,
+  "pcie": "SXM (NVLink 5, 1.8 TB/s; PCIe 5.0 x16 host)",
+  "power_connector": "Board power via SXM socket",
   "cooling": null,
   "tflops": {
    "fp64": 37,
@@ -9831,7 +9892,19 @@
    "fp4": 18000,
    "int8": 9000
   },
-  "datasheet": "https://anandtech.com/show/21310/nvidia-blackwell-architecture-and-b200b100-accelerators-announced"
+  "datasheet": "https://anandtech.com/show/21310/nvidia-blackwell-architecture-and-b200b100-accelerators-announced",
+  "spec_sources": {
+   "memory_type": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
+   "bus_width_bits": "https://technical.city/en/gpu/B200-SXM6",
+   "boost_clock_mhz": "https://technical.city/en/gpu/B200-SXM6",
+   "pcie": "https://www.tomshardware.com/pc-components/gpus/nvidia-shares-blackwell-ultras-secrets-nvfp4-boost-detailed-and-pcie-6-0-support",
+   "power_connector": "https://technical.city/en/gpu/B200-SXM6"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Also consistent with 8 HBM3e stacks (The Register)",
+   "pcie": "Tom's Hardware table: B200 PCIe 5.x (64 GB/s); technical.city lists 6.0",
+   "power_connector": "Power connector: none required"
+  }
  },
  {
   "slug": "nvidia-b300-sxm-288gb",
@@ -9843,16 +9916,16 @@
   "launch_year": 2025,
   "memory_gb": 262.5,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 8000,
   "form_factor": "SXM",
   "tdp_w": 1400,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2032,
+  "pcie": "SXM (NVLink 5, 1.8 TB/s; PCIe 6.0 x16 host)",
+  "power_connector": "Board power via SXM socket",
   "cooling": "Air-cooled",
   "tflops": {
    "fp64": 1.3,
@@ -9874,7 +9947,18 @@
    "fp4": 18000,
    "int8": 375
   },
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+   "boost_clock_mhz": "https://fpsbench.com/gpu/nvidia-b300",
+   "pcie": "https://www.tomshardware.com/pc-components/gpus/nvidia-shares-blackwell-ultras-secrets-nvfp4-boost-detailed-and-pcie-6-0-support",
+   "power_connector": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "16 x 512-bit controllers = 8192-bit",
+   "boost_clock_mhz": "Third-party database value; NVIDIA does not publish clocks",
+   "power_connector": "SXM module, no discrete connector"
+  }
  },
  {
   "slug": "nvidia-b30a",
@@ -9882,14 +9966,14 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA B30A",
   "architecture": "Blackwell Ultra",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
-  "memory_gb": null,
-  "memory_type": null,
-  "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "memory_gb": 144,
+  "memory_type": "HBM3e",
+  "bus_width_bits": 4096,
+  "bandwidth_gbs": 4000,
   "form_factor": null,
-  "tdp_w": null,
+  "tdp_w": 700,
   "segment": "datacenter",
   "availability": "Rumoured",
   "sparsity": true,
@@ -9898,18 +9982,66 @@
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
-   "fp32": null,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "fp64": 0.65,
+   "fp32": 40,
+   "tf32": 625,
+   "bf16": 1250,
+   "fp16": 1250,
+   "fp8": 2500,
    "fp6": null,
-   "fp4": null,
-   "int8": null
+   "fp4": 7500,
+   "int8": 82.5
   },
   "tflops_sparse": {},
-  "datasheet": "https://tech.yahoo.com/ai/articles/exclusive-nvidia-working-ai-chip-065435574.html"
+  "datasheet": "https://tech.yahoo.com/ai/articles/exclusive-nvidia-working-ai-chip-065435574.html",
+  "est": [
+   "process_nm",
+   "memory_gb",
+   "memory_type",
+   "bus_width_bits",
+   "bandwidth_gbs",
+   "tdp_w",
+   "tflops.fp64",
+   "tflops.fp32",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp16",
+   "tflops.fp8",
+   "tflops.fp4",
+   "tflops.int8"
+  ],
+  "spec_sources": {
+   "process_nm": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+   "memory_gb": "https://www.tomshardware.com/pc-components/gpus/nvidia-could-be-readying-b30a-accelerator-for-chinese-market-new-blackwell-chip-reportedly-beats-h20-and-even-h100-while-complying-with-u-s-export-controls",
+   "memory_type": "https://www.tomshardware.com/pc-components/gpus/nvidia-could-be-readying-b30a-accelerator-for-chinese-market-new-blackwell-chip-reportedly-beats-h20-and-even-h100-while-complying-with-u-s-export-controls",
+   "bus_width_bits": "https://www.tomshardware.com/pc-components/gpus/nvidia-could-be-readying-b30a-accelerator-for-chinese-market-new-blackwell-chip-reportedly-beats-h20-and-even-h100-while-complying-with-u-s-export-controls",
+   "bandwidth_gbs": "https://www.tomshardware.com/pc-components/gpus/nvidia-could-be-readying-b30a-accelerator-for-chinese-market-new-blackwell-chip-reportedly-beats-h20-and-even-h100-while-complying-with-u-s-export-controls",
+   "tdp_w": "https://www.tomshardware.com/pc-components/gpus/nvidia-could-be-readying-b30a-accelerator-for-chinese-market-new-blackwell-chip-reportedly-beats-h20-and-even-h100-while-complying-with-u-s-export-controls",
+   "tflops.fp64": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+   "tflops.fp32": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+   "tflops.tf32": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+   "tflops.bf16": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+   "tflops.fp16": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+   "tflops.fp8": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/",
+   "tflops.fp4": "https://www.tomshardware.com/pc-components/gpus/nvidia-could-be-readying-b30a-accelerator-for-chinese-market-new-blackwell-chip-reportedly-beats-h20-and-even-h100-while-complying-with-u-s-export-controls",
+   "tflops.int8": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+  },
+  "spec_notes": {
+   "process_nm": "Assumed TSMC 4NP like all Blackwell Ultra; unconfirmed for B30A",
+   "memory_gb": "Rumored",
+   "memory_type": "Rumored",
+   "bus_width_bits": "4 HBM stacks x 1024-bit (rumor says four stacks)",
+   "bandwidth_gbs": "Rumored 4 TB/s",
+   "tdp_w": "Rumored, marked with a question mark in source",
+   "tflops.fp64": "ESTIMATE: B30A is unannounced; Tom's Hardware (Reuters sources) says compute is about half of B300 (single die vs two). Value = half of the GB300 dense figure on https://www.nvidia.com/en-us/data-cent",
+   "tflops.fp32": "ESTIMATE: B30A is unannounced; Tom's Hardware (Reuters sources) says compute is about half of B300 (single die vs two). Value = half of the GB300 dense figure on https://www.nvidia.com/en-us/data-cent",
+   "tflops.tf32": "ESTIMATE: B30A is unannounced; Tom's Hardware (Reuters sources) says compute is about half of B300 (single die vs two). Value = half of the GB300 dense figure on https://www.nvidia.com/en-us/data-cent",
+   "tflops.bf16": "ESTIMATE: B30A is unannounced; Tom's Hardware (Reuters sources) says compute is about half of B300 (single die vs two). Value = half of the GB300 dense figure on https://www.nvidia.com/en-us/data-cent",
+   "tflops.fp16": "ESTIMATE: B30A is unannounced; Tom's Hardware (Reuters sources) says compute is about half of B300 (single die vs two). Value = half of the GB300 dense figure on https://www.nvidia.com/en-us/data-cent",
+   "tflops.fp8": "ESTIMATE: B30A is unannounced; Tom's Hardware (Reuters sources) says compute is about half of B300 (single die vs two). Value = half of the GB300 dense figure on https://www.nvidia.com/en-us/data-cent",
+   "tflops.fp4": "Rumored 7.5 PFLOPS FP4 (half of B300 15 PF dense), per Tom's Hardware",
+   "tflops.int8": "ESTIMATE: B30A is unannounced; Tom's Hardware (Reuters sources) says compute is about half of B300 (single die vs two). Value = half of the GB300 dense figure on https://www.nvidia.com/en-us/data-cent"
+  }
  },
  {
   "slug": "nvidia-dgx-spark",
@@ -10067,15 +10199,15 @@
   "launch_year": 2024,
   "memory_gb": 372,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 16384,
   "bandwidth_gbs": 16000,
   "form_factor": "Superchip",
-  "tdp_w": null,
+  "tdp_w": 2700,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "NVLink-C2C (900 GB/s) to Grace; NVLink 5 3.6 TB/s",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -10098,7 +10230,24 @@
    "fp4": 40000,
    "int8": 20000
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/gb200-nvl72"
+  "datasheet": "https://nvidia.com/en-us/data-center/gb200-nvl72",
+  "spec_sources": {
+   "bus_width_bits": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
+   "tdp_w": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
+   "pcie": "https://www.nvidia.com/en-us/data-center/gb200-superchip/",
+   "power_connector": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "2 Blackwell GPUs x 8 HBM3e stacks x 1024-bit",
+   "tdp_w": "The Register back-of-envelope estimate (2x1200 W GPUs + Grace); NVIDIA has not published an official figure",
+   "power_connector": "Superchip is a board-level module in a liquid-cooled compute tray; no discrete PCIe power connector"
+  },
+  "est": [
+   "tdp_w"
+  ],
+  "na": [
+   "power_connector"
+  ]
  },
  {
   "slug": "nvidia-gb200-nvl72-gpu-186gb",
@@ -10110,16 +10259,16 @@
   "launch_year": 2024,
   "memory_gb": 186,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 8000,
   "form_factor": "SXM",
-  "tdp_w": null,
+  "tdp_w": 1200,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "NVLink 5 (1.8 TB/s per GPU); NVLink-C2C to Grace",
+  "power_connector": "Board power via compute-tray socket",
   "cooling": "Liquid-cooled",
   "tflops": {
    "fp64": 40,
@@ -10141,7 +10290,18 @@
    "fp4": 20000,
    "int8": 10000
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/gb200-nvl72"
+  "datasheet": "https://nvidia.com/en-us/data-center/gb200-nvl72",
+  "spec_sources": {
+   "bus_width_bits": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
+   "tdp_w": "https://tollbit.theregister.com/on-prem/2024/03/18/nvidia-turns-up-the-ai-heat-with-1200w-blackwell-gpus/1215461?td=rt-9b",
+   "pcie": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+   "power_connector": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "8 HBM3e stacks x 1024-bit per GPU",
+   "tdp_w": "Liquid-cooled B200-class GPU up to 1200 W",
+   "power_connector": "Liquid-cooled NVL72 compute tray; no discrete connector"
+  }
  },
  {
   "slug": "nvidia-gb300-grace-blackwell-ultra-superchip-252gb",
@@ -10153,7 +10313,7 @@
   "launch_year": 2025,
   "memory_gb": 252,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 7168,
   "bandwidth_gbs": 7100,
   "form_factor": "Superchip",
   "tdp_w": null,
@@ -10161,7 +10321,7 @@
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "NVLink-C2C (900 GB/s) to Grace; system has PCIe Gen5 x16 slots",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -10184,7 +10344,19 @@
    "fp4": 20000,
    "int8": 330
   },
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
+   "pcie": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
+   "power_connector": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "252GB HBM3e = 7 x 36GB 12-Hi stacks active of 8 (7.1 TB/s); 7 x 1024-bit. Derived from capacity/stack size (stack size per NVIDIA Blackwell Ultra blog)",
+   "power_connector": "Integrated superchip on DGX Station motherboard; system power 1,600 W via wall circuit, no discrete GPU connector"
+  },
+  "na": [
+   "power_connector"
+  ]
  },
  {
   "slug": "nvidia-gb300-nvl72-gpu-288gb",
@@ -10196,16 +10368,16 @@
   "launch_year": 2025,
   "memory_gb": 288,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 8192,
   "bandwidth_gbs": 8000,
   "form_factor": "SXM",
-  "tdp_w": null,
+  "tdp_w": 1400,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "NVLink 5 (1.8 TB/s); NVLink-C2C to Grace; PCIe Gen6 x16",
+  "power_connector": "Board power via compute-tray socket",
   "cooling": "Liquid-cooled",
   "tflops": {
    "fp64": 1.4,
@@ -10227,7 +10399,17 @@
    "fp4": 20000,
    "int8": 330
   },
-  "datasheet": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html"
+  "datasheet": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html",
+  "spec_sources": {
+   "bus_width_bits": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+   "tdp_w": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+   "pcie": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+   "power_connector": "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
+  },
+  "spec_notes": {
+   "tdp_w": "Up to 1,400 W TGP for Blackwell Ultra",
+   "power_connector": "Liquid-cooled rack; no discrete connector"
+  }
  },
  {
   "slug": "nvidia-geforce-gtx-1070-8gb",
@@ -12956,16 +13138,16 @@
   "launch_year": 2024,
   "memory_gb": 144,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 6144,
   "bandwidth_gbs": 4900,
   "form_factor": "Superchip",
   "tdp_w": 1000,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1980,
+  "pcie": "NVLink-C2C (900 GB/s); Grace side PCIe Gen5 (4x x16)",
+  "power_connector": "Board power via module (450-1000 W programmable)",
   "cooling": null,
   "tflops": {
    "fp64": 34,
@@ -12986,7 +13168,23 @@
    "fp8": 3958,
    "int8": 3958
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/grace-hopper-superchip"
+  "datasheet": "https://nvidia.com/en-us/data-center/grace-hopper-superchip",
+  "spec_sources": {
+   "bus_width_bits": "https://www.servethehome.com/a-quick-introduction-to-the-nvidia-gh200-aka-grace-hopper-arm/",
+   "boost_clock_mhz": "https://technical.city/en/gpu/H100-SXM5-80-GB",
+   "pcie": "https://www.servethehome.com/a-quick-introduction-to-the-nvidia-gh200-aka-grace-hopper-arm/",
+   "power_connector": "https://www.amax.com/content/files/2023/12/NVIDIA_GH200_Grace_Hopper_Superchip_Datasheet.pdf",
+   "tflops.fp4": "https://www.amax.com/content/files/2023/12/NVIDIA_GH200_Grace_Hopper_Superchip_Datasheet.pdf"
+  },
+  "spec_notes": {
+   "bus_width_bits": "144GB HBM3e = 6 stacks x 24GB; 6 x 1024-bit (same six-stack package as the 96GB part)",
+   "boost_clock_mhz": "GH100 die as H100 SXM5; not separately published",
+   "power_connector": "Superchip module, no discrete connector",
+   "tflops.fp4": "Hopper GPU; FP8 is lowest float format"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-gh200-grace-hopper-superchip",
@@ -12998,16 +13196,16 @@
   "launch_year": 2023,
   "memory_gb": 96,
   "memory_type": "HBM3",
-  "bus_width_bits": null,
+  "bus_width_bits": 6144,
   "bandwidth_gbs": 4000,
   "form_factor": "Superchip",
   "tdp_w": 1000,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1980,
+  "pcie": "NVLink-C2C (900 GB/s); Grace side PCIe Gen5 (4x x16)",
+  "power_connector": "Board power via module (450-1000 W programmable)",
   "cooling": null,
   "tflops": {
    "fp64": 34,
@@ -13028,7 +13226,23 @@
    "fp8": 3958,
    "int8": 3958
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/grace-hopper-superchip"
+  "datasheet": "https://nvidia.com/en-us/data-center/grace-hopper-superchip",
+  "spec_sources": {
+   "bus_width_bits": "https://www.servethehome.com/a-quick-introduction-to-the-nvidia-gh200-aka-grace-hopper-arm/",
+   "boost_clock_mhz": "https://technical.city/en/gpu/H100-SXM5-80-GB",
+   "pcie": "https://www.servethehome.com/a-quick-introduction-to-the-nvidia-gh200-aka-grace-hopper-arm/",
+   "power_connector": "https://www.amax.com/content/files/2023/12/NVIDIA_GH200_Grace_Hopper_Superchip_Datasheet.pdf",
+   "tflops.fp4": "https://www.amax.com/content/files/2023/12/NVIDIA_GH200_Grace_Hopper_Superchip_Datasheet.pdf"
+  },
+  "spec_notes": {
+   "bus_width_bits": "96GB version has all six HBM stacks populated; 6 x 1024-bit",
+   "boost_clock_mhz": "GH200 uses the GH100 die as H100 SXM5; GH200 boost not separately published",
+   "power_connector": "Superchip module, no discrete connector",
+   "tflops.fp4": "Hopper GPU; FP8 is lowest float format (3958 sparse / 1979 dense)"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-groq-3-lpu",
@@ -13036,13 +13250,13 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Groq 3 LPU",
   "architecture": "Groq LPU",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2026,
   "memory_gb": null,
   "memory_type": "On-die SRAM",
   "bus_width_bits": null,
   "bandwidth_gbs": null,
-  "form_factor": null,
+  "form_factor": "LPX tray module (8 LPUs per 1U liquid-cooled tray)",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": null,
@@ -13063,7 +13277,35 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "process_nm": "https://www.sammobile.com/news/samsung-foundry-mass-production-nvidia-groq-3-lpx-chip/",
+   "bus_width_bits": "https://tollbit.theregister.com/2026/03/19/nvidia_lpx_deep_dive",
+   "form_factor": "https://www.servethehome.com/decoding-the-future-of-inference-at-nvidia-groq-lpus-join-vera-rubin-platform-for-low-latency-inference/2/",
+   "pcie": "https://tollbit.theregister.com/2026/03/19/nvidia_lpx_deep_dive",
+   "power_connector": "https://www.servethehome.com/decoding-the-future-of-inference-at-nvidia-groq-lpus-join-vera-rubin-platform-for-low-latency-inference/2/",
+   "tflops.fp64": "https://tollbit.theregister.com/2026/03/19/nvidia_lpx_deep_dive",
+   "tflops.tf32": "https://tollbit.theregister.com/2026/03/19/nvidia_lpx_deep_dive",
+   "tflops.fp4": "https://tollbit.theregister.com/2026/03/19/nvidia_lpx_deep_dive"
+  },
+  "spec_notes": {
+   "process_nm": "Samsung Foundry 4nm (SF4X family per ServeTheHome)",
+   "bus_width_bits": "On-die SRAM only; no external memory bus",
+   "form_factor": "No standalone card; 256 LPUs per LPX rack",
+   "pcie": "Chips link via 96 SerDes lanes at 112 Gbps (2.5 TB/s scale-up C2C), not PCIe; host connects via tray NIC/host CPU",
+   "power_connector": "Rack-level tray, no discrete power connector",
+   "tflops.fp64": "Dataflow inference chip; only FP8 compute is quoted, no FP64",
+   "tflops.tf32": "Not a NVIDIA-tensor-core design; no TF32 format listed",
+   "tflops.fp4": "Register/STH: 4-bit formats (MX, NVFP4) not supported until the LP35"
+  },
+  "na": [
+   "bus_width_bits",
+   "pcie",
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-h100-nvl-94gb",
@@ -13075,28 +13317,28 @@
   "launch_year": 2023,
   "memory_gb": 94,
   "memory_type": "HBM3",
-  "bus_width_bits": null,
+  "bus_width_bits": 6016,
   "bandwidth_gbs": 3900,
   "form_factor": "PCIe",
   "tdp_w": 400,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1785,
+  "pcie": "PCIe 5.0 x16",
+  "power_connector": "1x 16-pin",
   "cooling": null,
   "tflops": {
    "fp64": 30,
    "fp64_tensor": 60,
    "fp32": 60,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 417.5,
+   "bf16": 835.5,
+   "fp16": 835.5,
+   "fp8": 1670.5,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 1670.5
   },
   "tflops_sparse": {
    "tf32": 835,
@@ -13105,7 +13347,31 @@
    "fp8": 3341,
    "int8": 3341
   },
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://technical.city/en/gpu/H100-NVL-94-GB",
+   "boost_clock_mhz": "https://technical.city/en/gpu/H100-NVL-94-GB",
+   "pcie": "https://technical.city/en/gpu/H100-NVL-94-GB",
+   "power_connector": "https://technical.city/en/gpu/H100-NVL-94-GB",
+   "tflops.tf32": "https://www.nvidia.com/en-us/data-center/h100/",
+   "tflops.bf16": "https://www.nvidia.com/en-us/data-center/h100/",
+   "tflops.fp16": "https://www.nvidia.com/en-us/data-center/h100/",
+   "tflops.fp8": "https://www.nvidia.com/en-us/data-center/h100/",
+   "tflops.int8": "https://www.nvidia.com/en-us/data-center/h100/",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h100/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "94GB HBM3 on a 6016-bit interface per technical.city",
+   "tflops.tf32": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (835/2)",
+   "tflops.bf16": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (1671/2)",
+   "tflops.fp16": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (1671/2)",
+   "tflops.fp8": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (3341/2)",
+   "tflops.int8": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (3341/2)",
+   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-h100-pcie-80gb",
@@ -13124,9 +13390,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1755,
+  "pcie": "PCIe 5.0 x16",
+  "power_connector": "1x 16-pin",
   "cooling": null,
   "tflops": {
    "fp64": 26,
@@ -13143,7 +13409,17 @@
   "datasheet": "https://nvidia.com/en-us/data-center/h100",
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/h100-pcie-80-gb.c3899",
+   "pcie": "https://techpowerup.com/gpu-specs/h100-pcie-80-gb.c3899",
+   "power_connector": "https://techpowerup.com/gpu-specs/h100-pcie-80-gb.c3899",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h100/"
+  },
+  "na": [
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware"
   }
  },
  {
@@ -13163,9 +13439,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1980,
+  "pcie": "SXM5 (NVLink 4, 900 GB/s; PCIe Gen5 host)",
+  "power_connector": "Board power via SXM5 socket",
   "cooling": null,
   "tflops": {
    "fp64": 34,
@@ -13189,8 +13465,19 @@
   "datasheet": "https://nvidia.com/en-us/data-center/h100",
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/H100-SXM5-80-GB",
+   "pcie": "https://www.nvidia.com/en-us/data-center/h100/",
+   "power_connector": "https://technical.city/en/gpu/H100-SXM5-80-GB",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h100/"
+  },
+  "spec_notes": {
+   "power_connector": "Supplementary power connectors: none",
+   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-h20-141gb",
@@ -13202,7 +13489,7 @@
   "launch_year": 2025,
   "memory_gb": 141,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 6144,
   "bandwidth_gbs": 4000,
   "form_factor": "SXM",
   "tdp_w": 400,
@@ -13210,8 +13497,8 @@
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "SXM (NVLink 900 GB/s; PCIe 5.0 x16 host)",
+  "power_connector": "Board power via SXM socket",
   "cooling": null,
   "tflops": {
    "fp64": 1,
@@ -13227,7 +13514,20 @@
   "tflops_sparse": {
    "fp8": 592
   },
-  "datasheet": "https://techzephyr.substack.com/p/implications-of-h20-coming-back"
+  "datasheet": "https://techzephyr.substack.com/p/implications-of-h20-coming-back",
+  "spec_sources": {
+   "bus_width_bits": "https://www.nvidia.com/en-us/data-center/h200/",
+   "pcie": "https://getdeploying.com/reference/cloud-gpu/nvidia-h20",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h100/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Same 141GB HBM3e / 4.8 TB/s class as H200 (6144-bit per technical.city H200 page); derived",
+   "power_connector": "SXM form factor",
+   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-h20-96gb",
@@ -13239,7 +13539,7 @@
   "launch_year": 2024,
   "memory_gb": 96,
   "memory_type": "HBM3",
-  "bus_width_bits": null,
+  "bus_width_bits": 6144,
   "bandwidth_gbs": 4000,
   "form_factor": "SXM",
   "tdp_w": 400,
@@ -13247,8 +13547,8 @@
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "SXM (NVLink 900 GB/s; PCIe 5.0 x16 host)",
+  "power_connector": "Board power via SXM socket",
   "cooling": null,
   "tflops": {
    "fp64": 1,
@@ -13264,7 +13564,19 @@
   "tflops_sparse": {
    "fp8": 592
   },
-  "datasheet": null
+  "datasheet": null,
+  "spec_notes": {
+   "bus_width_bits": "96GB HBM3 = 6 stacks x 1024-bit; 4.0 TB/s bandwidth consistent (6144 x ~5.2 Gbps). Derived, not directly published",
+   "power_connector": "SXM form factor",
+   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware"
+  },
+  "spec_sources": {
+   "pcie": "https://getdeploying.com/reference/cloud-gpu/nvidia-h20",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h100/"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-h200-nvl-141gb",
@@ -13276,28 +13588,28 @@
   "launch_year": 2024,
   "memory_gb": 141,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 6144,
   "bandwidth_gbs": 4800,
   "form_factor": "PCIe",
   "tdp_w": 600,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1785,
+  "pcie": "PCIe 5.0 x16 (2/4-way NVLink bridge)",
+  "power_connector": "1x 8-pin EPS",
   "cooling": null,
   "tflops": {
    "fp64": 30,
    "fp64_tensor": 60,
    "fp32": 60,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 417.5,
+   "bf16": 835.5,
+   "fp16": 835.5,
+   "fp8": 1670.5,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 1670.5
   },
   "tflops_sparse": {
    "tf32": 835,
@@ -13306,7 +13618,32 @@
    "fp8": 3341,
    "int8": 3341
   },
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "bus_width_bits": "https://technical.city/en/gpu/H200-SXM-141-GB",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/h200-nvl.c4254",
+   "pcie": "https://techpowerup.com/gpu-specs/h200-nvl.c4254",
+   "power_connector": "https://techpowerup.com/gpu-specs/h200-nvl.c4254",
+   "tflops.tf32": "https://www.nvidia.com/en-us/data-center/h200/",
+   "tflops.bf16": "https://www.nvidia.com/en-us/data-center/h200/",
+   "tflops.fp16": "https://www.nvidia.com/en-us/data-center/h200/",
+   "tflops.fp8": "https://www.nvidia.com/en-us/data-center/h200/",
+   "tflops.int8": "https://www.nvidia.com/en-us/data-center/h200/",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h200/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "Same GH100 6-stack HBM3e config as H200 SXM (4.8 TB/s on both per NVIDIA page; 6144-bit x 6.25 Gbps = 4.8 TB/s). TechPowerUp NVL page lists 5120-bit, which does not fit 4.8 TB/s",
+   "power_connector": "Per TechPowerUp; note H100 NVL is listed with 16-pin elsewhere, so verify against board",
+   "tflops.tf32": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (835/2)",
+   "tflops.bf16": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (1671/2)",
+   "tflops.fp16": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (1671/2)",
+   "tflops.fp8": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (3341/2)",
+   "tflops.int8": "NVIDIA lists this figure \"with sparsity\" (footnote); dense = listed value / 2 (3341/2)",
+   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-h200-sxm-141gb",
@@ -13325,9 +13662,9 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 1980,
+  "pcie": "SXM5 (NVLink 4, 900 GB/s; PCIe Gen5 host)",
+  "power_connector": "Board power via SXM5 socket",
   "cooling": null,
   "tflops": {
    "fp64": 34,
@@ -13350,8 +13687,19 @@
   "datasheet": "https://nvidia.com/en-us/data-center/h200",
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/H200-SXM-141-GB",
+   "pcie": "https://www.nvidia.com/en-us/data-center/h200/",
+   "power_connector": "https://www.nvidia.com/en-us/data-center/h200/",
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/h200/"
+  },
+  "spec_notes": {
+   "power_connector": "SXM module; technical.city lists \"8-pin EPS\" which does not apply to SXM boards",
+   "tflops.fp4": "Hopper tensor cores top out at FP8 (NVIDIA spec table lists FP8 as lowest float format); no FP4 hardware"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-h800-pcie-80gb",
@@ -15597,28 +15945,50 @@
   "segment": "workstation",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1957,
   "pcie": "5.0 x8",
-  "power_connector": null,
+  "power_connector": "None (slot powered, 70 W)",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.27,
    "fp32": 17,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 34.1,
+   "bf16": 68.2,
+   "fp16": 68.2,
+   "fp8": 136.5,
    "fp6": null,
    "fp4": 273,
-   "int8": null
+   "int8": 136.5
   },
   "tflops_sparse": {
    "fp4": 545
   },
   "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-2000/workstation-datasheet-blackwell-rtx-pro-2000-nvidia-us-4016661.pdf",
   "spec_sources": {
-   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/RTX-PRO-2000-Blackwell",
+   "power_connector": "https://technical.city/en/gpu/RTX-PRO-2000-Blackwell",
+   "tflops.fp8": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/NVIDIA-RTX-PRO-2000-Blackwell-Datasheet.pdf",
+   "tflops.fp16": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/NVIDIA-RTX-PRO-2000-Blackwell-Datasheet.pdf",
+   "tflops.bf16": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/NVIDIA-RTX-PRO-2000-Blackwell-Datasheet.pdf",
+   "tflops.tf32": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/NVIDIA-RTX-PRO-2000-Blackwell-Datasheet.pdf",
+   "tflops.int8": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/NVIDIA-RTX-PRO-2000-Blackwell-Datasheet.pdf"
+  },
+  "spec_notes": {
+   "power_connector": "No supplementary connector; datasheet max 70 W: https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/NVIDIA-RTX-PRO-2000-Blackwell-Datasheet.pdf",
+   "tflops.fp8": "Blackwell dense ratios from known dense FP4 273 (datasheet 545 sparse /2): FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.fp16": "Blackwell dense ratios from known dense FP4 273 (datasheet 545 sparse /2): FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.bf16": "Blackwell dense ratios from known dense FP4 273 (datasheet 545 sparse /2): FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.tf32": "Blackwell dense ratios from known dense FP4 273 (datasheet 545 sparse /2): FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.int8": "Blackwell dense ratios from known dense FP4 273 (datasheet 545 sparse /2): FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate"
+  },
+  "est": [
+   "tflops.fp8",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-rtx-pro-4000-blackwell-24gb",
@@ -15637,28 +16007,49 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2055,
   "pcie": "5.0 x16",
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.73,
    "fp32": 37,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 73.6,
+   "bf16": 147.2,
+   "fp16": 147.2,
+   "fp8": 294.5,
    "fp6": null,
    "fp4": 589,
-   "int8": null
+   "int8": 294.5
   },
   "tflops_sparse": {
    "fp4": 1178
   },
   "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000/workstation-datasheet-rtx-pro-4000-nvidia-us-web.pdf",
   "spec_sources": {
-   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell",
+   "tflops.fp8": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell",
+   "tflops.fp16": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell",
+   "tflops.bf16": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell",
+   "tflops.tf32": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell",
+   "tflops.int8": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "NVIDIA's current product page quotes 40 TFLOPS FP32 / 1290 FP4 sparse TOPS, which would imply a higher clock; known values (36.83 TFLOPS / 589 dense FP4) kept for consistency",
+   "tflops.fp8": "Blackwell dense ratios from known dense FP4 589: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.fp16": "Blackwell dense ratios from known dense FP4 589: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.bf16": "Blackwell dense ratios from known dense FP4 589: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.tf32": "Blackwell dense ratios from known dense FP4 589: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.int8": "Blackwell dense ratios from known dense FP4 589: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate"
+  },
+  "est": [
+   "tflops.fp8",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-rtx-pro-4000-blackwell-sff-24gb",
@@ -15677,27 +16068,48 @@
   "segment": "workstation",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1432,
   "pcie": "5.0 x8",
-  "power_connector": null,
+  "power_connector": "None (slot powered, 70 W)",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.38,
    "fp32": 24,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 48.1,
+   "bf16": 96.2,
+   "fp16": 96.2,
+   "fp8": 192.5,
    "fp6": null,
    "fp4": 385,
-   "int8": null
+   "int8": 192.5
   },
   "tflops_sparse": {
    "fp4": 770
   },
   "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-4000-sff/workstation-datasheet-blackwell-rtx-pro-4000-sff-nvidia-us-4016700.pdf",
   "spec_sources": {
-   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell-SFF",
+   "power_connector": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell-SFF",
+   "tflops.fp8": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell-SFF",
+   "tflops.fp16": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell-SFF",
+   "tflops.bf16": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell-SFF",
+   "tflops.tf32": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell-SFF",
+   "tflops.int8": "https://technical.city/en/gpu/RTX-PRO-4000-Blackwell-SFF"
+  },
+  "est": [
+   "tflops.fp8",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ],
+  "spec_notes": {
+   "tflops.fp8": "Blackwell dense ratios from known dense FP4 385: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.fp16": "Blackwell dense ratios from known dense FP4 385: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.bf16": "Blackwell dense ratios from known dense FP4 385: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.tf32": "Blackwell dense ratios from known dense FP4 385: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.int8": "Blackwell dense ratios from known dense FP4 385: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate"
   }
  },
  {
@@ -15717,7 +16129,7 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2407,
   "pcie": "5.0 x16",
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Active",
@@ -15730,7 +16142,7 @@
    "fp8": 406,
    "fp6": null,
    "fp4": 809,
-   "int8": null
+   "int8": 406
   },
   "tflops_sparse": {
    "tf32": 203,
@@ -15741,7 +16153,12 @@
   },
   "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-4500-blackwell/workstation-datasheet-blackwell-rtx-pro-4500-we-nvidia-us-5108623-web.pdf",
   "spec_sources": {
-   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/RTX-PRO-4500-Blackwell",
+   "tflops.int8": "https://www.nvidia.com/en-eu/data-center/rtx-pro-4500-blackwell-server-edition.md"
+  },
+  "spec_notes": {
+   "tflops.int8": "INT8 dense = FP8 dense rate (406, known)"
   }
  },
  {
@@ -15761,12 +16178,12 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2430,
   "pcie": "5.0 x16",
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Passive",
   "tflops": {
-   "fp64": null,
+   "fp64": 0.8,
    "fp32": 51,
    "tf32": 102,
    "bf16": 203,
@@ -15774,7 +16191,7 @@
    "fp8": 406,
    "fp6": null,
    "fp4": 800,
-   "int8": null
+   "int8": 406
   },
   "tflops_sparse": {
    "tf32": 203,
@@ -15783,7 +16200,17 @@
    "fp8": 811,
    "fp4": 1600
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/rtx-pro-4500-blackwell-server-edition"
+  "datasheet": "https://nvidia.com/en-us/data-center/rtx-pro-4500-blackwell-server-edition",
+  "spec_sources": {
+   "boost_clock_mhz": "https://www.nvidia.com/en-eu/data-center/rtx-pro-4500-blackwell-server-edition.md",
+   "tflops.fp64": "https://www.nvidia.com/en-eu/data-center/rtx-pro-4500-blackwell-server-edition.md",
+   "tflops.int8": "https://www.nvidia.com/en-eu/data-center/rtx-pro-4500-blackwell-server-edition.md"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "Derived: 51 TFLOPS FP32 / (10496 cores x 2) = 2.43 GHz; NVIDIA publishes no clock",
+   "tflops.fp64": "Blackwell FP64 = 1/64 FP32; 51/64 (page lists no FP64)",
+   "tflops.int8": "INT8 dense = FP8 dense rate; page FP8 811 sparse -> 406 dense"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-5000-blackwell-48gb",
@@ -15802,27 +16229,47 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2377,
   "pcie": "5.0 x16",
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Active",
   "tflops": {
    "fp64": 1.15,
    "fp32": 65,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 129,
+   "bf16": 258,
+   "fp16": 258,
+   "fp8": 516,
    "fp6": null,
    "fp4": 1032,
-   "int8": null
+   "int8": 516
   },
   "tflops_sparse": {
    "fp4": 2064
   },
   "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-gtc25-spring-nvidia-3658700.pdf",
   "spec_sources": {
-   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/RTX-PRO-5000-Blackwell",
+   "tflops.fp8": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf",
+   "tflops.fp16": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf",
+   "tflops.bf16": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf",
+   "tflops.tf32": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf",
+   "tflops.int8": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf"
+  },
+  "est": [
+   "tflops.fp8",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ],
+  "spec_notes": {
+   "tflops.fp8": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.fp16": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.bf16": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.tf32": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.int8": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate"
   }
  },
  {
@@ -15842,27 +16289,47 @@
   "segment": "workstation",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2377,
   "pcie": "5.0 x16",
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Active",
   "tflops": {
    "fp64": 1.15,
    "fp32": 65,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 129,
+   "bf16": 258,
+   "fp16": 258,
+   "fp8": 516,
    "fp6": null,
    "fp4": 1032,
-   "int8": null
+   "int8": 516
   },
   "tflops_sparse": {
    "fp4": 2064
   },
   "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/professional-desktop-gpus/rtx-pro-5000-blackwell/workstation-datasheet-blackwell-rtx-pro-5000-gtc25-spring-nvidia-3658700.pdf",
   "spec_sources": {
-   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "boost_clock_mhz": "https://technical.city/en/gpu/RTX-PRO-5000-Blackwell",
+   "tflops.fp8": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf",
+   "tflops.fp16": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf",
+   "tflops.bf16": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf",
+   "tflops.tf32": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf",
+   "tflops.int8": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-pro-5000-blackwell.pdf"
+  },
+  "est": [
+   "tflops.fp8",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ],
+  "spec_notes": {
+   "tflops.fp8": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.fp16": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.bf16": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.tf32": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate",
+   "tflops.int8": "Blackwell dense ratios from datasheet 2064 FP4 sparse /2 = 1032 dense: FP8=FP4/2, FP16/BF16=FP4/4, TF32=FP4/8, INT8=FP8 rate"
   }
  },
  {
@@ -15882,23 +16349,56 @@
   "segment": "workstation",
   "availability": "Announced",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2407,
   "pcie": "5.0 x16",
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Active",
   "tflops": {
-   "fp64": null,
-   "fp32": null,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "fp64": 1.64,
+   "fp32": 104.7,
+   "tf32": 209.5,
+   "bf16": 419,
+   "fp16": 419,
+   "fp8": 838,
    "fp6": null,
-   "fp4": null,
-   "int8": null
+   "fp4": 1676,
+   "int8": 838
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5500"
+  "datasheet": "https://nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5500",
+  "est": [
+   "boost_clock_mhz",
+   "tflops.fp32",
+   "tflops.fp64",
+   "tflops.fp4",
+   "tflops.fp8",
+   "tflops.fp16",
+   "tflops.bf16",
+   "tflops.tf32",
+   "tflops.int8"
+  ],
+  "spec_sources": {
+   "boost_clock_mhz": "https://www.pny.com/nvidia-rtx-pro-5500-blackwell",
+   "tflops.fp32": "https://www.pny.com/nvidia-rtx-pro-5500-blackwell",
+   "tflops.fp64": "https://www.pny.com/nvidia-rtx-pro-5500-blackwell",
+   "tflops.fp4": "https://www.pny.com/nvidia-rtx-pro-5500-blackwell",
+   "tflops.fp8": "https://www.pny.com/nvidia-rtx-pro-5500-blackwell",
+   "tflops.fp16": "https://www.pny.com/nvidia-rtx-pro-5500-blackwell",
+   "tflops.bf16": "https://www.pny.com/nvidia-rtx-pro-5500-blackwell",
+   "tflops.tf32": "https://www.pny.com/nvidia-rtx-pro-5500-blackwell",
+   "tflops.int8": "https://www.pny.com/nvidia-rtx-pro-5500-blackwell"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "ESTIMATE: NVIDIA publishes no boost/FP32/AI TOPS for 5500 yet. Assumes RTX 5090 boost 2407 MHz (same 21760-core GB202 config, rated 600 W). Treat as unconfirmed",
+   "tflops.fp32": "ESTIMATE: NVIDIA publishes no boost/FP32/AI TOPS for 5500 yet. Assumes RTX 5090 boost 2407 MHz (same 21760-core GB202 config, rated 600 W). 21760 x2 x2.407 GHz",
+   "tflops.fp64": "ESTIMATE: NVIDIA publishes no boost/FP32/AI TOPS for 5500 yet. Assumes RTX 5090 boost 2407 MHz (same 21760-core GB202 config, rated 600 W). 1/64 FP32",
+   "tflops.fp4": "ESTIMATE: NVIDIA publishes no boost/FP32/AI TOPS for 5500 yet. Assumes RTX 5090 boost 2407 MHz (same 21760-core GB202 config, rated 600 W). Scaled from 4500 Blackwell dense FP4/(cores x clock)=0.032 -",
+   "tflops.fp8": "ESTIMATE: NVIDIA publishes no boost/FP32/AI TOPS for 5500 yet. Assumes RTX 5090 boost 2407 MHz (same 21760-core GB202 config, rated 600 W). Dense ratios from FP4 1676: FP8=/2, FP16/BF16=/4, TF32=/8, I",
+   "tflops.fp16": "ESTIMATE: NVIDIA publishes no boost/FP32/AI TOPS for 5500 yet. Assumes RTX 5090 boost 2407 MHz (same 21760-core GB202 config, rated 600 W). Dense ratios from FP4 1676: FP8=/2, FP16/BF16=/4, TF32=/8, I",
+   "tflops.bf16": "ESTIMATE: NVIDIA publishes no boost/FP32/AI TOPS for 5500 yet. Assumes RTX 5090 boost 2407 MHz (same 21760-core GB202 config, rated 600 W). Dense ratios from FP4 1676: FP8=/2, FP16/BF16=/4, TF32=/8, I",
+   "tflops.tf32": "ESTIMATE: NVIDIA publishes no boost/FP32/AI TOPS for 5500 yet. Assumes RTX 5090 boost 2407 MHz (same 21760-core GB202 config, rated 600 W). Dense ratios from FP4 1676: FP8=/2, FP16/BF16=/4, TF32=/8, I",
+   "tflops.int8": "ESTIMATE: NVIDIA publishes no boost/FP32/AI TOPS for 5500 yet. Assumes RTX 5090 boost 2407 MHz (same 21760-core GB202 config, rated 600 W). Dense ratios from FP4 1676: FP8=/2, FP16/BF16=/4, TF32=/8, I"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition",
@@ -15959,12 +16459,12 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2493,
   "pcie": "5.0 x16",
   "power_connector": "1x PCIe CEM5 16-pin",
   "cooling": "Passive",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.9,
    "fp32": 120,
    "tf32": 234,
    "bf16": 500,
@@ -15972,7 +16472,7 @@
    "fp8": 1000,
    "fp6": null,
    "fp4": 2000,
-   "int8": null
+   "int8": 1000
   },
   "tflops_sparse": {
    "bf16": 1000,
@@ -15980,7 +16480,17 @@
    "fp8": 2000,
    "fp4": 4000
   },
-  "datasheet": "https://nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition"
+  "datasheet": "https://nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition",
+  "spec_sources": {
+   "boost_clock_mhz": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/",
+   "tflops.fp64": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/",
+   "tflops.int8": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/"
+  },
+  "spec_notes": {
+   "boost_clock_mhz": "Derived: 120 TFLOPS FP32 / (24064 cores x 2) = 2.49 GHz; NVIDIA publishes no clock",
+   "tflops.fp64": "Blackwell FP64 = 1/64 FP32; 120/64 (not listed on page)",
+   "tflops.int8": "INT8 dense = FP8 dense rate; page FP8 2 PFLOPS sparse -> 1000 dense"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-6000-blackwell-workstation-edition",
@@ -15999,9 +16509,9 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2617,
+  "pcie": "PCIe 5.0 x16",
+  "power_connector": "1x 16-pin 12V-2x6 (PCIe CEM5)",
   "cooling": null,
   "tflops": {
    "fp64": 2,
@@ -16022,7 +16532,15 @@
    "fp4": 4030,
    "int8": 2015
   },
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "boost_clock_mhz": "https://technical.city/en/gpu/RTX-PRO-6000-Blackwell",
+   "pcie": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+   "power_connector": "https://technical.city/en/gpu/RTX-PRO-6000-Blackwell"
+  },
+  "spec_notes": {
+   "pcie": "Page says PCIe Gen 5; x16 slot form factor"
+  }
  },
  {
   "slug": "nvidia-rtx-pro-6000d-84gb",
@@ -16030,34 +16548,65 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA RTX PRO 6000D",
   "architecture": "Blackwell",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 84,
   "memory_type": "GDDR7",
   "bus_width_bits": 448,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 1568,
   "form_factor": "PCIe",
-  "tdp_w": null,
+  "tdp_w": 600,
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 2430,
+  "pcie": "PCIe 5.0 x16",
   "power_connector": null,
   "cooling": "Passive",
   "tflops": {
-   "fp64": null,
+   "fp64": 1.52,
    "fp32": 97,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 194,
+   "bf16": 388,
+   "fp16": 388,
+   "fp8": 776,
    "fp6": null,
-   "fp4": null,
-   "int8": null
+   "fp4": 1553,
+   "int8": 776
   },
   "tflops_sparse": {},
-  "datasheet": "https://club386.com/nvidia-rtx-6000d-teardown-shows-84gb-vram-using-3gb-memory-chips"
+  "datasheet": "https://club386.com/nvidia-rtx-6000d-teardown-shows-84gb-vram-using-3gb-memory-chips",
+  "spec_sources": {
+   "process_nm": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d",
+   "bandwidth_gbs": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d",
+   "tdp_w": "https://windowsreport.com/?p=1487781",
+   "boost_clock_mhz": "https://wccftech.com/nvidia-rtx-6000d-blackwell-pro-for-china-tested-lower-cores-vram-clocks/amp/",
+   "pcie": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d",
+   "tflops.fp64": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d",
+   "tflops.fp16": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d",
+   "tflops.bf16": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d",
+   "tflops.tf32": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d",
+   "tflops.fp8": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d",
+   "tflops.fp4": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d",
+   "tflops.int8": "https://getdeploying.com/gpus/nvidia-rtx-pro-6000d"
+  },
+  "spec_notes": {
+   "process_nm": "TSMC 4N",
+   "bandwidth_gbs": "448-bit x 28 Gbps /8; also wccftech",
+   "tdp_w": "Rated 600 W (measured peak ~419 W); getdeploying lists 400 W",
+   "boost_clock_mhz": "Reported, unconfirmed; consistent with 97 TFLOPS / (19968x2)",
+   "pcie": "PCIe 5.0 host interface; x16 assumed",
+   "tflops.fp64": "Blackwell 1/64 FP32; 97/64 (not listed)",
+   "tflops.fp16": "dense figure listed",
+   "tflops.bf16": "bf16=fp16; tf32=fp16/2",
+   "tflops.tf32": "bf16=fp16; tf32=fp16/2",
+   "tflops.fp8": "dense figure listed",
+   "tflops.fp4": "dense figure listed",
+   "tflops.int8": "dense figure listed"
+  },
+  "est": [
+   "pcie"
+  ]
  },
  {
   "slug": "nvidia-rubin-cpx",
@@ -17921,7 +18470,19 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://t-head.cn/product"
+  "datasheet": "https://t-head.cn/product",
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "spec_sources": {
+   "tflops.fp64": "https://hwbusters.com/news/alibabas-zhenwu-v900-brings-216gb-and-500000-chip-clusters-but-not-a-single-flops-figure/",
+   "tflops.tf32": "https://hwbusters.com/news/alibabas-zhenwu-v900-brings-216gb-and-500000-chip-clusters-but-not-a-single-flops-figure/"
+  },
+  "spec_notes": {
+   "tflops.fp64": "Per TrendForce (cited in the article), the V900's disclosed precision support is limited to FP8 and FP4, an inference/training-focused design with no stated FP64 path.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format; the V900 is a non-NVIDIA (T-Head/Alibaba) design and does not implement it."
+  }
  },
  {
   "slug": "tenstorrent-blackhole-p100a",
