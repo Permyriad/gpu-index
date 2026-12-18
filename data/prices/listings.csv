@@ -2322,7 +2322,6 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,intel-arc-a580-8gb,used,324,USD,private,ebay.com,https://www.ebay.com/itm/920260784828,ASRock Intel Arc A580 Challenger 8GB OC GDDR6 PCIe 4.0 Graphics Card Tested
 2026-12-18,intel-arc-a770-8gb,used,320,USD,private,ebay.com,https://www.ebay.com/itm/236179399072,ASRock Intel Arc A770 Phantom Gaming D 8GB OC ArcA770 GDDR6
 2026-12-18,intel-data-center-gpu-flex-140-12gb,new,1285.81,USD,private,ebay.com,https://www.ebay.com/itm/840230717524,Lenovo ThinkSystem Intel Data Center GPU Flex 140 12GB PCIe 4X67A86130 NEW OVP
-2026-12-18,intel-data-center-gpu-flex-170-16gb,used,1239.99,USD,private,ebay.com,https://www.ebay.com/itm/327240542647,Intel Data Center GPU Flex 170 16GB GDDR6 PCIe G4 *READ*
 2026-12-18,intel-data-center-gpu-flex-170-16gb,used,1249.99,USD,private,ebay.com,https://www.ebay.com/itm/327389950202,HP Intel Data Center GPU Flex 170 16GB GDDR6 PCIe P50405-001
 2026-12-18,intel-data-center-gpu-flex-170-16gb,used,1394.5,USD,private,ebay.com,https://www.ebay.com/itm/307184566248,Intel Flex 170 16GB GDDR6 PCIe 4.0 x16 150W Data Center GPU Accelerator Card
 2026-12-18,intel-data-center-gpu-max-1100-48gb,used,1999.99,USD,private,ebay.com,https://www.ebay.com/itm/327119960744,Intel Data Center Max 1100 48GB HBM2e 300W PCIe5 x16 GPU M50151-306
@@ -2455,7 +2454,6 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,nvidia-geforce-rtx-2060-super-8gb,used,194.99,USD,private,ebay.com,https://www.ebay.com/itm/407437876048,Nvidia GeForce RTX 2060 Super 8GB GPU Very Good TESTED!! FREE SHIPPING
 2026-12-18,nvidia-geforce-rtx-2060-super-8gb,used,195,USD,private,ebay.com,https://www.ebay.com/itm/227665215831,Dell NVIDIA RTX 2060 Super 8GB GDDR6 GPU Graphics Card
 2026-12-18,nvidia-geforce-rtx-2070-8gb,used,180,USD,private,ebay.com,https://www.ebay.com/itm/206347741247,"ZOTAC GeForce RTX 2070 8GB GDDR6 PCIe x16 GPU, HDMI/DP/DVI, CUDA"
-2026-12-18,nvidia-geforce-rtx-2070-8gb,used,185,USD,private,ebay.com,https://www.ebay.com/itm/307340483080,"EVGA GeForce RTX 2070 8GB GDDR6 USB-C, DisplayPort GPU | 08G-P4-1071-KR *READ"
 2026-12-18,nvidia-geforce-rtx-2070-8gb,used,210,USD,private,ebay.com,https://www.ebay.com/itm/820427114929,DELL NVIDIA GEFORCE RTX 2070 8GB GDDR6 PCIE 3.0 OEM P/N: RTX2070DE 0JK88G HDMI
 2026-12-18,nvidia-geforce-rtx-2070-super-8gb,used,200,USD,private,ebay.com,https://www.ebay.com/itm/375372228074,ASUS NVIDIA GeForce RTX 2070 8GB GDDR6 Graphics Card (DUALRTX2070SO8GEVO)
 2026-12-18,nvidia-geforce-rtx-2070-super-8gb,used,200,USD,private,ebay.com,https://www.ebay.com/itm/365539591327,ASUS NVIDIA GeForce RTX 2070 Turbo 8GB GDDR6 Graphics Card (TURBORTX2070S8GEVO)
@@ -2467,3 +2465,6 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,nvidia-geforce-rtx-4070-super-12gb,used,689.99,USD,private,ebay.com,https://www.ebay.com/itm/326764867874,PNY GeForce RTX 4070 Super 12GB GDDR6X PCIE 4.0 OC Dual Fan Graphics Card
 2026-12-18,nvidia-geforce-rtx-4070-super-12gb,new,699,USD,private,ebay.com,https://www.ebay.com/itm/147734429030,Asus 4070 Super Evo OC Edition 12GB
 2026-12-18,nvidia-geforce-rtx-4070-ti-12gb,new,769.99,USD,private,ebay.com,https://www.ebay.com/itm/298319236395,MSI Ventus GeForce RTX 4070 Ti 12GB GDDR6X PCI Express 4.0 Video Card RTX 4070 T
+2026-12-18,nvidia-geforce-rtx-2080-super-8gb,used,250,USD,private,ebay.com,https://www.ebay.com/itm/860242149911,MSI GeForce RTX 2080 SUPER Gaming X Trio 8GB GDDR6 graphics card.
+2026-12-18,nvidia-geforce-rtx-2080-super-8gb,used,265,USD,private,ebay.com,https://www.ebay.com/itm/366876260095,Gigabyte GeForce RTX 2080 SUPER GAMING OC 8G WHITE
+2026-12-18,nvidia-geforce-rtx-2080-super-8gb,new,266.11,USD,private,ebay.com,https://www.ebay.com/itm/165857553781,NEW HP Envy 32-a1 NVIDIA RTX 2080 Super 8GB Video Card L83906-005 DANZFTH7CA0
