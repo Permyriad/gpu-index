@@ -532,7 +532,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": null,
-  "power_connector": "Board power via OAM socket",
+  "power_connector": null,
   "cooling": null,
   "tflops": {
    "fp64": 288,
@@ -553,14 +553,13 @@
   ],
   "spec_sources": {
    "process_nm": "https://aiwiki.ai/wiki/amd_mi400",
-   "power_connector": "https://flopper.io/gpu/amd-instinct-mi430x-oam",
    "bus_width_bits": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf"
   },
   "spec_notes": {
    "process_nm": "Not stated by AMD for MI430X; inferred from MI455X (TSMC N2 compute dies, N3 I/O; AMD CDNA5 whitepaper https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.",
-   "power_connector": "OAM form factor per flopper/known data",
    "bus_width_bits": "Computed: 432 GB HBM4 = 12 stacks x 36 GB (aiwiki) x 2048-bit per stack (CDNA5 whitepaper). Assumes MI430X uses same 12-stack config as MI455X"
-  }
+  },
+  "na": []
  },
  {
   "slug": "amd-instinct-mi440x-oam",
@@ -581,7 +580,7 @@
   "sparsity": null,
   "boost_clock_mhz": null,
   "pcie": null,
-  "power_connector": "Board power via OAM socket",
+  "power_connector": null,
   "cooling": null,
   "tflops": {
    "fp64": null,
@@ -596,12 +595,10 @@
   },
   "tflops_sparse": {},
   "datasheet": "https://amd.com/en/newsroom/press-releases/2026-1-5-amd-and-its-partners-share-their-vision-for-ai-ev.html",
-  "spec_sources": {
-   "power_connector": "https://flopper.io/gpu/amd-instinct-mi440x-oam"
-  },
-  "spec_notes": {
-   "power_connector": "OAM form factor"
-  }
+  "spec_sources": {},
+  "spec_notes": {},
+  "na": [],
+  "est": []
  },
  {
   "slug": "amd-instinct-mi450x",
@@ -4898,11 +4895,11 @@
   "architecture": "XPU-P (3rd-gen)",
   "process_nm": 7,
   "launch_year": 2024,
-  "memory_gb": null,
+  "memory_gb": 96,
   "memory_type": "GDDR6",
   "bus_width_bits": null,
   "bandwidth_gbs": null,
-  "form_factor": null,
+  "form_factor": "OAM",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": null,
@@ -4923,7 +4920,26 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://techinsights.com/blog/baidu-kunlunxin-p800-ai-accelerator-processor-floorplan-analysis"
+  "datasheet": "https://techinsights.com/blog/baidu-kunlunxin-p800-ai-accelerator-processor-floorplan-analysis",
+  "spec_sources": {
+   "memory_gb": "https://tech.ifeng.com/c/8uuTJBkdnE5",
+   "form_factor": "https://www.aol.com/news/baidu-launches-ai-model-amid-021731770.html",
+   "tflops.fp64": "https://www.techinsights.com/node/61526",
+   "tflops.tf32": "https://tech.ifeng.com/c/8uuTJBkdnE5",
+   "tflops.fp4": "https://tech.ifeng.com/c/8uuTJBkdnE5"
+  },
+  "spec_notes": {
+   "memory_gb": "ifeng coverage states 96GB HBM; flopper rejects the HBM3e marketing claim but TechInsights die analysis and press agree on the 96GB figure",
+   "form_factor": "Deployed in 8-card accelerator boxes/clusters consistent with OAM baseboard design; no vendor form-factor spec sheet published",
+   "tflops.fp64": "3rd-gen XPU-P is an AI training/inference accelerator; no FP64 units reported in any coverage",
+   "tflops.tf32": "ifeng coverage lists only FP8, FP16 and FP32 support; no TF32 mode reported",
+   "tflops.fp4": "Not among the precisions (FP8/FP16/FP32) Baidu has disclosed for P800"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "biren-br100",
@@ -5053,17 +5069,29 @@
    "memory_type": "https://tech.ifeng.com/c/83DBgzVFQuW",
    "pcie": "https://tech.ifeng.com/c/83DBgzVFQuW",
    "power_connector": "https://tech.ifeng.com/c/83DBgzVFQuW",
-   "tflops.fp64": "https://chenzomi12.github.io/_downloads/9829e3a78858634ae43b053f5147b434/04CambriconProduct.pdf"
+   "tflops.fp64": "https://chenzomi12.github.io/_downloads/9829e3a78858634ae43b053f5147b434/04CambriconProduct.pdf",
+   "tflops.tf32": "https://chenzomi12.github.io/_downloads/9829e3a78858634ae43b053f5147b434/04CambriconProduct.pdf",
+   "tflops.bf16": "https://chenzomi12.github.io/_downloads/9829e3a78858634ae43b053f5147b434/04CambriconProduct.pdf",
+   "tflops.fp8": "https://chenzomi12.github.io/_downloads/9829e3a78858634ae43b053f5147b434/04CambriconProduct.pdf",
+   "tflops.fp4": "https://chenzomi12.github.io/_downloads/9829e3a78858634ae43b053f5147b434/04CambriconProduct.pdf"
   },
   "spec_notes": {
    "process_nm": "TSMC 7nm",
    "memory_gb": "32GB HBM2",
    "pcie": "PCIe 4.0 per vendor launch coverage; OAM module",
    "power_connector": "OAM form factor",
-   "tflops.fp64": "MLU290 spec lists INT4/INT8/INT16/CINT32 and FP16/FP32 only; no FP64 given"
+   "tflops.fp64": "MLU290 spec lists INT4/INT8/INT16/CINT32 and FP16/FP32 only; no FP64 given",
+   "tflops.tf32": "MLU02 architecture (2019-era) predates Cambricon's TF32-equivalent support; not listed among its precisions",
+   "tflops.bf16": "MLU02/MLU290 generation does not list BF16 support; BF16 support begins with MLU370 (MLUarch03)",
+   "tflops.fp8": "MLU02 architecture predates FP8 tensor support in Cambricon's lineup",
+   "tflops.fp4": "Not supported by this generation"
   },
   "na": [
-   "tflops.fp64"
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
   ]
  },
  {
@@ -5124,19 +5152,19 @@
   "vendor": "Cambricon",
   "family": "Cambricon MLU590",
   "architecture": "MLUarch05",
-  "process_nm": null,
+  "process_nm": 7,
   "launch_year": 2023,
-  "memory_gb": null,
-  "memory_type": null,
+  "memory_gb": 80,
+  "memory_type": "HBM2e",
   "bus_width_bits": null,
   "bandwidth_gbs": null,
-  "form_factor": null,
+  "form_factor": "PCIe",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 5.0",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -5151,7 +5179,20 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://pdf.dfcfw.com/pdf/H3_AP202311171611399974_1.pdf"
+  "datasheet": "https://pdf.dfcfw.com/pdf/H3_AP202311171611399974_1.pdf",
+  "spec_sources": {
+   "process_nm": "https://awesomeagents.ai/hardware/cambricon-mlu590/",
+   "memory_gb": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html",
+   "memory_type": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html",
+   "form_factor": "https://awesomeagents.ai/hardware/cambricon-mlu590/",
+   "pcie": "https://damodev.csdn.net/6a43386610ee7a33f2845caa.html"
+  },
+  "spec_notes": {
+   "process_nm": "Listed as TSMC 7nm (third-party estimate; Cambricon has not published an official datasheet per Flopper)",
+   "memory_gb": "MLU-X2000 8-card system coverage states 80GB HBM2e per card; awesomeagents.ai (unverified/estimated) gives 192GB — the 80GB figure is corroborated by Chinese tech press and used here",
+   "form_factor": "Reported as dual-slot PCIe card with passive cooling (third-party estimate, unverified by vendor)",
+   "pcie": "MLU-X2000 system coverage states PCIe 5.0"
+  }
  },
  {
   "slug": "cerebras-wse-3",
@@ -5235,7 +5276,7 @@
   "memory_gb": 144,
   "memory_type": null,
   "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 3600,
   "form_factor": "OAM",
   "tdp_w": 700,
   "segment": "datacenter",
@@ -5257,7 +5298,18 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://static.sse.com.cn/stock/disclosure/announcement/c/202606/002175_20260608_VHEH.pdf"
+  "datasheet": "https://static.sse.com.cn/stock/disclosure/announcement/c/202606/002175_20260608_VHEH.pdf",
+  "spec_sources": {
+   "bandwidth_gbs": "https://www.trendforce.com/news/2025/07/29/news-chinese-ai-chip-unicorns-enflame-metax-unveil-next-gen-chips-shortly-after-nvidias-h20-return/",
+   "tflops.fp64": "https://www.trendforce.com/news/2025/07/29/news-chinese-ai-chip-unicorns-enflame-metax-unveil-next-gen-chips-shortly-after-nvidias-h20-return/"
+  },
+  "spec_notes": {
+   "bandwidth_gbs": "TrendForce reporting on Enflame's 2026 launch states 3.6TB/s bandwidth",
+   "tflops.fp64": "GCU-CARA 4 is an AI accelerator architecture targeting inference/training workloads; no FP64 units reported"
+  },
+  "na": [
+   "tflops.fp64"
+  ]
  },
  {
   "slug": "enflame-yunsui-i20",
@@ -5292,7 +5344,22 @@
    "int8": 256
   },
   "tflops_sparse": {},
-  "datasheet": "https://chinaaet.com/article/3000144122"
+  "datasheet": "https://chinaaet.com/article/3000144122",
+  "na": [
+   "tflops.fp64",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_sources": {
+   "tflops.fp64": "https://www.donews.com/news/detail/8/3184987.html",
+   "tflops.fp8": "https://www.donews.com/news/detail/8/3184987.html",
+   "tflops.fp4": "https://www.donews.com/news/detail/8/3184987.html"
+  },
+  "spec_notes": {
+   "tflops.fp64": "GCU/DTU 2.5 inference accelerator; no FP64 units reported in vendor launch coverage",
+   "tflops.fp8": "Not listed among supported precisions (FP32/TF32/BF16/FP16/INT8) for this 2021-era part",
+   "tflops.fp4": "Not supported on this generation"
+  }
  },
  {
   "slug": "enflame-yunsui-t20",
@@ -5327,7 +5394,22 @@
    "int8": 269
   },
   "tflops_sparse": {},
-  "datasheet": "https://eefocus.com/article/498969.html"
+  "datasheet": "https://eefocus.com/article/498969.html",
+  "na": [
+   "tflops.fp64",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_sources": {
+   "tflops.fp64": "https://tech.ifeng.com/c/7sK5IJHO7TG",
+   "tflops.fp8": "https://tech.ifeng.com/c/7sK5IJHO7TG",
+   "tflops.fp4": "https://tech.ifeng.com/c/7sK5IJHO7TG"
+  },
+  "spec_notes": {
+   "tflops.fp64": "GCU/DTU 2.0 inference accelerator; no FP64 units reported",
+   "tflops.fp8": "Not among supported precisions (FP32/TF32/BF16/FP16/INT8) for this 2021-era part",
+   "tflops.fp4": "Not supported on this generation"
+  }
  },
  {
   "slug": "furiosa-rngd",
@@ -5818,7 +5900,31 @@
    "int8": 16
   },
   "tflops_sparse": {},
-  "datasheet": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf"
+  "datasheet": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_sources": {
+   "power_connector": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "tflops.fp64": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "tflops.tf32": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "tflops.bf16": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "tflops.fp8": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf",
+   "tflops.fp4": "https://old.hotchips.org/hc31/HC31_1.11_Huawei.Davinci.HengLiao_v4.0.pdf"
+  },
+  "spec_notes": {
+   "power_connector": "Ascend 310 is a bare SoC (form_factor: SoC) rated at 8W total package power; it has no discrete power connector of its own.",
+   "tflops.fp64": "Da Vinci v1 cube (matrix) unit only implements FP16/INT8; the architecture has no FP64 compute path.",
+   "tflops.tf32": "TF32 is an NVIDIA-specific tensor format; Huawei's Da Vinci architecture does not implement it.",
+   "tflops.bf16": "The Ascend 310 (2018, Da Vinci v1) predates bf16 support in Huawei's Da Vinci AI core ISA; no bf16 path is documented.",
+   "tflops.fp8": "No FP8 format exists on this 2018-era Da Vinci v1 architecture; only FP16/INT8 are documented.",
+   "tflops.fp4": "No FP4 format exists on this 2018-era Da Vinci v1 architecture; only FP16/INT8 are documented."
+  }
  },
  {
   "slug": "huawei-ascend-910a",
@@ -6398,7 +6504,7 @@
   "availability": null,
   "sparsity": null,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 4.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -6413,7 +6519,13 @@
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://iluvatar.com/productDetails"
+  "datasheet": "https://iluvatar.com/productDetails",
+  "spec_sources": {
+   "pcie": "https://evokernel-specs.pages.dev/en/hardware/iluvatar-bi/"
+  },
+  "spec_notes": {
+   "pcie": "Iluvatar BI-V100/Tiangai 100 product specs give PCIe Gen4 x16"
+  }
  },
  {
   "slug": "intel-arc-a310-4gb",
@@ -8939,33 +9051,63 @@
   "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 128,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "LPDDR5X",
+  "bus_width_bits": 256,
   "bandwidth_gbs": 273,
   "form_factor": "Desktop Workstation",
   "tdp_w": 140,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2400,
+  "pcie": "PCIe 5.0 x8 (SoC to ConnectX-7 NIC)",
+  "power_connector": "USB Type-C PD input (240 W external PSU)",
   "cooling": null,
   "tflops": {
-   "fp64": null,
-   "fp32": null,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "fp64": 0.48,
+   "fp32": 31,
+   "tf32": 62.5,
+   "bf16": 125,
+   "fp16": 125,
+   "fp8": 250,
    "fp6": null,
    "fp4": 500,
-   "int8": null
+   "int8": 250
   },
   "tflops_sparse": {
    "fp4": 1000
   },
-  "datasheet": "https://nvidia.com/en-us/products/workstations/dgx-spark"
+  "datasheet": "https://nvidia.com/en-us/products/workstations/dgx-spark",
+  "spec_sources": {
+   "bus_width_bits": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+   "boost_clock_mhz": "https://www.nvidia.com/content/dam/en-zz/Solutions/dgx-spark/nvidia-gb10-superchip-whitepaper.pdf",
+   "pcie": "https://www.hc2025.hotchips.org/assets/program/conference/day2/21_nvidia_skende_final.pdf",
+   "tflops.fp64": "https://forums.developer.nvidia.com/t/dgx-spark-fp64-performance/346607",
+   "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "tflops.bf16": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "tflops.fp16": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "tflops.fp8": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "tflops.int8": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "memory_type": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+   "power_connector": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+   "tflops.fp32": "https://www.servethehome.com/nvidia-outlines-gb10-soc-architecture-at-hot-chips-2025/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "256-bit LPDDR5X, 273 GB/s",
+   "boost_clock_mhz": "GPU boost 2.4 GHz per whitepaper (31 TFLOPS FP32 headline implies ~2.5 GHz)",
+   "pcie": "SoC exposes 16 shared lanes Gen4/5 per whitepaper",
+   "tflops.fp64": "NVIDIA has not published FP64; ~31/64 (1/64 rate) matches user-measured ~0.48 TFLOPS. Estimate",
+   "tflops.tf32": "derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes no per-precision GB10 peaks; community mmapeak m",
+   "tflops.bf16": "derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes no per-precision GB10 peaks; community mmapeak m",
+   "tflops.fp16": "derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes no per-precision GB10 peaks; community mmapeak m",
+   "tflops.fp8": "derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes no per-precision GB10 peaks; community mmapeak m",
+   "tflops.int8": "derived: INT8 tensor assumed equal to FP8 rate; derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes ",
+   "power_connector": "One of four USB-C ports is for power delivery; 240 W supply included",
+   "tflops.fp32": "31 TFLOPS CUDA FP32 per Hot Chips 2025"
+  },
+  "est": [
+   "tflops.int8"
+  ]
  },
  {
   "slug": "nvidia-gb10-grace-blackwell",
@@ -8973,36 +9115,68 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA GB10 Grace Blackwell",
   "architecture": "Blackwell",
-  "process_nm": null,
+  "process_nm": 3,
   "launch_year": 2025,
   "memory_gb": 128,
   "memory_type": "LPDDR5X",
-  "bus_width_bits": null,
+  "bus_width_bits": 256,
   "bandwidth_gbs": 273,
   "form_factor": "Integrated",
   "tdp_w": 180,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 2400,
+  "pcie": "PCIe 5.0 x8 (SoC to ConnectX-7 NIC)",
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.48,
    "fp32": 31,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
-   "fp8": null,
+   "tf32": 62.5,
+   "bf16": 125,
+   "fp16": 125,
+   "fp8": 250,
    "fp6": null,
    "fp4": 500,
-   "int8": null
+   "int8": 250
   },
   "tflops_sparse": {
    "fp4": 1000
   },
-  "datasheet": "https://dlcdnwebimgs.asus.com/files/media/202506/5c0fb57c-4e48-4e96-8c97-04bf8df2677c/asus-ascent-gx10-datasheet.pdf"
+  "datasheet": "https://dlcdnwebimgs.asus.com/files/media/202506/5c0fb57c-4e48-4e96-8c97-04bf8df2677c/asus-ascent-gx10-datasheet.pdf",
+  "spec_sources": {
+   "bus_width_bits": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html",
+   "boost_clock_mhz": "https://www.nvidia.com/content/dam/en-zz/Solutions/dgx-spark/nvidia-gb10-superchip-whitepaper.pdf",
+   "pcie": "https://www.hc2025.hotchips.org/assets/program/conference/day2/21_nvidia_skende_final.pdf",
+   "tflops.fp64": "https://forums.developer.nvidia.com/t/dgx-spark-fp64-performance/346607",
+   "tflops.tf32": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "tflops.bf16": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "tflops.fp16": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "tflops.fp8": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "tflops.int8": "https://www.tomshardware.com/pc-components/gpus/nvidia-dgx-spark-review/2",
+   "process_nm": "https://www.hc2025.hotchips.org/assets/program/conference/day2/21_nvidia_skende_final.pdf",
+   "power_connector": "https://docs.nvidia.com/dgx/dgx-spark/hardware.html"
+  },
+  "spec_notes": {
+   "bus_width_bits": "256-bit LPDDR5X, 273 GB/s",
+   "boost_clock_mhz": "GPU boost 2.4 GHz per whitepaper (31 TFLOPS FP32 headline implies ~2.5 GHz)",
+   "pcie": "SoC exposes 16 shared lanes Gen4/5 per whitepaper",
+   "tflops.fp64": "NVIDIA has not published FP64; ~31/64 (1/64 rate) matches user-measured ~0.48 TFLOPS. Estimate",
+   "tflops.tf32": "derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes no per-precision GB10 peaks; community mmapeak m",
+   "tflops.bf16": "derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes no per-precision GB10 peaks; community mmapeak m",
+   "tflops.fp16": "derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes no per-precision GB10 peaks; community mmapeak m",
+   "tflops.fp8": "derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes no per-precision GB10 peaks; community mmapeak m",
+   "tflops.int8": "derived: INT8 tensor assumed equal to FP8 rate; derived: NVIDIA 1 PFLOP NVFP4 is sparse, so dense FP4=500 (Tom's HW); each higher precision halves: FP8=250, FP16/BF16=125, TF32=62.5. NVIDIA publishes ",
+   "process_nm": "TSMC 3nm S-die and G-die",
+   "power_connector": "SoC, no board power connector; DGX Spark system uses USB-C PD"
+  },
+  "est": [
+   "tflops.int8"
+  ],
+  "na": [
+   "power_connector"
+  ]
  },
  {
   "slug": "nvidia-gb200-grace-blackwell-superchip-372gb",
@@ -10368,7 +10542,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.46,
   "pcie": "4.0",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.2,
@@ -10384,8 +10558,17 @@
   "tflops_sparse": {},
   "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti",
   "spec_sources": {
-   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA FE spec: 1x PCIe 8-pin (adapter in box); some partner 4060 models use 6-pin",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4060-ti-16gb",
@@ -10406,7 +10589,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.54,
   "pcie": "4.0",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.3,
@@ -10422,8 +10605,17 @@
   "tflops_sparse": {},
   "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti",
   "spec_sources": {
-   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA FE spec: 1x PCIe 8-pin (adapter in box); some partner 4060 models use 6-pin",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4060-ti-8gb",
@@ -10444,7 +10636,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.54,
   "pcie": "4.0",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.3,
@@ -10460,8 +10652,17 @@
   "tflops_sparse": {},
   "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti",
   "spec_sources": {
-   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA FE spec: 1x PCIe 8-pin (adapter in box); some partner 4060 models use 6-pin",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4070-12gb",
@@ -10482,7 +10683,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.48,
   "pcie": "4.0",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.5,
@@ -10502,7 +10703,18 @@
    "fp8": 233,
    "int8": 466
   },
-  "datasheet": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+  "datasheet": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf",
+  "spec_sources": {
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA FE spec: 12VHPWR via 2x 8-pin adapter in box, or 300W+ PCIe Gen5 cable; some partner models use 1x 8-pin",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4070-super-12gb",
@@ -10523,7 +10735,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.48,
   "pcie": "4.0",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.6,
@@ -10539,8 +10751,17 @@
   "tflops_sparse": {},
   "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family",
   "spec_sources": {
-   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA FE spec: 12VHPWR via 2x 8-pin adapter in box, or 300W+ PCIe Gen5 cable; some partner models use 1x 8-pin",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4070-ti-12gb",
@@ -10559,9 +10780,9 @@
   "segment": "consumer",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2610,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": null,
   "tflops": {
    "fp64": 0.6,
@@ -10580,8 +10801,21 @@
   "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-ti",
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "boost_clock_mhz": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "pcie": "https://en.wikipedia.org/wiki/GeForce_40_series",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA spec: 2x 8-pin adapter in box or 300W+ PCIe Gen5 cable; partner cards vary",
+   "boost_clock_mhz": "NVIDIA lists 2.61 GHz",
+   "pcie": "Wikipedia: 4070 and up use 16 lanes; Ada is PCIe 4.0",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4070-ti-super-16gb",
@@ -10602,7 +10836,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.61,
   "pcie": "4.0",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.7,
@@ -10618,8 +10852,17 @@
   "tflops_sparse": {},
   "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family",
   "spec_sources": {
-   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA FE spec: 12VHPWR via 2x 8-pin adapter in box, or 300W+ PCIe Gen5 cable; some partner models use 1x 8-pin",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4080-16gb",
@@ -10638,9 +10881,9 @@
   "segment": "consumer",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2505,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": null,
   "tflops": {
    "fp64": 0.7,
@@ -10659,8 +10902,20 @@
   "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080",
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/",
+   "boost_clock_mhz": "https://www.techpowerup.com/gpu-specs/geforce-rtx-4080.c3888",
+   "pcie": "https://www.techpowerup.com/gpu-specs/geforce-rtx-4080.c3888",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA: 3x 8-pin adapter in box or 450W+ PCIe Gen5 cable",
+   "boost_clock_mhz": "TPU 2505 MHz (NVIDIA rounds to 2.51 GHz)",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4080-super-16gb",
@@ -10679,9 +10934,9 @@
   "segment": "consumer",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2550,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": null,
   "tflops": {
    "fp64": 0.8,
@@ -10698,8 +10953,21 @@
   "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-super",
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/",
+   "boost_clock_mhz": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4080-family/",
+   "pcie": "https://en.wikipedia.org/wiki/GeForce_40_series",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA: 3x 8-pin adapter in box or 450W+ PCIe Gen5 cable",
+   "boost_clock_mhz": "NVIDIA lists 2.55 GHz",
+   "pcie": "Wikipedia: 16 lanes; Ada is PCIe 4.0",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4090-24gb",
@@ -10718,9 +10986,9 @@
   "segment": "consumer",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2520,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": null,
   "tflops": {
    "fp64": 1.3,
@@ -10739,8 +11007,21 @@
   "datasheet": "https://techpowerup.com/gpu-specs/geforce-rtx-4090.c3889",
   "spec_sources": {
    "bus_width_bits": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
-   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "memory_type": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+   "boost_clock_mhz": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+   "pcie": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA: 3x 8-pin adapter in box or 450W+ PCIe Gen5 cable; later revised to 12V-2x6",
+   "boost_clock_mhz": "NVIDIA lists 2.52 GHz",
+   "pcie": "NVIDIA: supports PCI Express Gen 4",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-4090-d-24gb",
@@ -10761,7 +11042,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.52,
   "pcie": "4.0",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": "Active",
   "tflops": {
    "fp64": 1.1,
@@ -10777,8 +11058,17 @@
   "tflops_sparse": {},
   "datasheet": "https://nvidia.cn/geforce/graphics-cards/40-series/rtx-4090-d",
   "spec_sources": {
-   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "bandwidth_gbs": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "4090 D is a China cut-down 4090 on the same board design; connector taken from the 4090 spec; partner cards vary",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  },
+  "na": [
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-geforce-rtx-5050-8gb",
@@ -10836,7 +11126,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.5,
   "pcie": "5.0",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.3,
@@ -10852,7 +11142,13 @@
   "tflops_sparse": {
    "fp4": 614
   },
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family",
+  "spec_sources": {
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA FE spec: 1x PCIe 8-pin or 300W+ Gen5 cable; partner models vary"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-5060-ti-16gb",
@@ -10873,7 +11169,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.57,
   "pcie": "5.0",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.4,
@@ -10889,7 +11185,13 @@
   "tflops_sparse": {
    "fp4": 759
   },
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family",
+  "spec_sources": {
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA FE spec: 1x PCIe 8-pin or 300W+ Gen5 cable; partner models vary"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-5060-ti-8gb",
@@ -10910,7 +11212,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.57,
   "pcie": "5.0",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.4,
@@ -10926,7 +11228,13 @@
   "tflops_sparse": {
    "fp4": 759
   },
-  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family"
+  "datasheet": "https://nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family",
+  "spec_sources": {
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA FE spec: 1x PCIe 8-pin or 300W+ Gen5 cable; partner models vary"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-5070-12gb",
@@ -10947,7 +11255,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.51,
   "pcie": "5.0",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12V-2x6",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.5,
@@ -10968,7 +11276,13 @@
    "fp4": 988,
    "int8": 494
   },
-  "datasheet": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+  "datasheet": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf",
+  "spec_sources": {
+   "power_connector": "https://en.wikipedia.org/wiki/GeForce_50_series"
+  },
+  "spec_notes": {
+   "power_connector": "Wikipedia: 1x 12V-2x6; NVIDIA lists 2x 8-pin adapter in box or 300W+ Gen5 cable (https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/)"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-5070-ti-16gb",
@@ -10989,7 +11303,7 @@
   "sparsity": true,
   "boost_clock_mhz": 2.45,
   "pcie": "5.0",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12V-2x6",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.7,
@@ -11010,7 +11324,13 @@
    "fp4": 1406,
    "int8": 703
   },
-  "datasheet": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf"
+  "datasheet": "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf",
+  "spec_sources": {
+   "power_connector": "https://en.wikipedia.org/wiki/GeForce_50_series"
+  },
+  "spec_notes": {
+   "power_connector": "Wikipedia: 1x 12V-2x6; NVIDIA lists 2x 8-pin adapter in box or 300W+ Gen5 cable (https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/)"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-5080-16gb",
@@ -11030,8 +11350,8 @@
   "availability": "Available",
   "sparsity": true,
   "boost_clock_mhz": 2.62,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "PCIe 5.0 x16",
+  "power_connector": "1x 16-pin 12V-2x6",
   "cooling": null,
   "tflops": {
    "fp64": 0.9,
@@ -11048,7 +11368,14 @@
    "tf32": 113,
    "bf16": 225
   },
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/",
+   "pcie": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA: 3x 8-pin adapter in box or 450W+ Gen5 cable; Wikipedia lists 12V-2x6"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-5090-32gb",
@@ -11068,8 +11395,8 @@
   "availability": "Available",
   "sparsity": true,
   "boost_clock_mhz": 2.41,
-  "pcie": null,
-  "power_connector": null,
+  "pcie": "PCIe 5.0 x16",
+  "power_connector": "1x 16-pin 12V-2x6",
   "cooling": null,
   "tflops": {
    "fp64": 1.6,
@@ -11086,7 +11413,14 @@
    "tf32": 210,
    "bf16": 419
   },
-  "datasheet": null
+  "datasheet": null,
+  "spec_sources": {
+   "power_connector": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+   "pcie": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/"
+  },
+  "spec_notes": {
+   "power_connector": "NVIDIA: 4x 8-pin adapter in box or 600W Gen5 cable"
+  }
  },
  {
   "slug": "nvidia-geforce-rtx-5090-d-32gb",
@@ -11613,7 +11947,7 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Jetson AGX Orin",
   "architecture": "Ampere",
-  "process_nm": null,
+  "process_nm": 8,
   "launch_year": 2021,
   "memory_gb": 64,
   "memory_type": "LPDDR5",
@@ -11625,14 +11959,14 @@
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": 1.3,
-  "pcie": null,
+  "pcie": "PCIe 4.0 (22 lanes, root port/endpoint)",
   "power_connector": null,
   "cooling": null,
   "tflops": {
    "fp64": null,
    "fp32": 5.3,
-   "tf32": null,
-   "bf16": null,
+   "tf32": 21.5,
+   "bf16": 43,
    "fp16": 43,
    "fp8": null,
    "fp6": null,
@@ -11643,7 +11977,35 @@
    "fp16": 85,
    "int8": 170
   },
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+  "spec_sources": {
+   "process_nm": "https://hc34.hotchips.org/assets/program/conference/day2/ADAS%20and%20Grace/HC2022.NVIDIA.Mike_Ditty.v6.pdf",
+   "tflops.fp64": "https://forums.developer.nvidia.com/t/jetson-agx-orin-tops-cuda-cores-explained/252426",
+   "tflops.fp8": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+   "tflops.fp4": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+   "tflops.bf16": "https://forums.developer.nvidia.com/t/jetson-agx-orin-tops-cuda-cores-explained/252426",
+   "tflops.tf32": "https://forums.developer.nvidia.com/t/jetson-agx-orin-tops-cuda-cores-explained/252426",
+   "pcie": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+   "power_connector": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf"
+  },
+  "spec_notes": {
+   "process_nm": "Samsung 8nm (8N)",
+   "tflops.fp64": "Orin GPU has no FP64 CUDA cores (NVIDIA staff)",
+   "tflops.fp8": "Ampere tensor cores have no FP8 support",
+   "tflops.fp4": "Ampere tensor cores have no FP4 support",
+   "tflops.bf16": "BF16 tensor assumed same rate as FP16 on Ampere; NVIDIA publishes no separate Orin BF16 figure",
+   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense (Ampere ratio); NVIDIA publishes no Orin TF32 figure. Estimate",
+   "power_connector": "Module; power via 699-pin module connector on carrier board"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp8",
+   "tflops.fp4",
+   "power_connector"
+  ],
+  "est": [
+   "tflops.bf16"
+  ]
  },
  {
   "slug": "nvidia-jetson-agx-thor-t4000-64gb",
@@ -11651,7 +12013,7 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Jetson AGX Thor",
   "architecture": "Blackwell",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2026,
   "memory_gb": 64,
   "memory_type": "LPDDR5X",
@@ -11663,15 +12025,15 @@
   "availability": "Available",
   "sparsity": true,
   "boost_clock_mhz": 1.53,
-  "pcie": null,
+  "pcie": "PCIe 5.0 (up to x8)",
   "power_connector": null,
   "cooling": null,
   "tflops": {
    "fp64": null,
    "fp32": 4.7,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 75,
+   "bf16": 150,
+   "fp16": 150,
    "fp8": 300,
    "fp6": null,
    "fp4": 600,
@@ -11682,7 +12044,29 @@
    "fp4": 1200,
    "int8": 600
   },
-  "datasheet": "https://developer.download.nvidia.com/assets/embedded/secure/jetson/thor/docs/Jetson_Thor_Series_Modules_Datasheet_DS-11945-001v1.5.pdf"
+  "datasheet": "https://developer.download.nvidia.com/assets/embedded/secure/jetson/thor/docs/Jetson_Thor_Series_Modules_Datasheet_DS-11945-001v1.5.pdf",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Tegra",
+   "pcie": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor.md",
+   "power_connector": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor.md",
+   "tflops.fp16": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
+   "tflops.bf16": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
+   "tflops.tf32": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md"
+  },
+  "spec_notes": {
+   "process_nm": "Wikipedia lists Thor at 4 nm (TSMC 4N)",
+   "pcie": "NVIDIA lists up to Gen5 x8 for T5000; T4000 uses the same SoC",
+   "power_connector": "Module; power via module connector on carrier/devkit",
+   "tflops.fp16": "Dense FP16 = sparse FP16 (=dense FP8 300) / 2",
+   "tflops.bf16": "BF16 assumed same rate as FP16 on Blackwell tensor cores",
+   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense; not published. Estimate"
+  },
+  "na": [
+   "power_connector"
+  ],
+  "est": [
+   "tflops.bf16"
+  ]
  },
  {
   "slug": "nvidia-jetson-agx-thor-t5000-128gb",
@@ -11690,7 +12074,7 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Jetson AGX Thor",
   "architecture": "Blackwell",
-  "process_nm": null,
+  "process_nm": 4,
   "launch_year": 2025,
   "memory_gb": 128,
   "memory_type": "LPDDR5X",
@@ -11702,15 +12086,15 @@
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": 1.57,
-  "pcie": null,
+  "pcie": "PCIe 5.0 (up to x8)",
   "power_connector": null,
   "cooling": null,
   "tflops": {
    "fp64": null,
    "fp32": 8.1,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 129.2,
+   "bf16": 258.5,
+   "fp16": 258.5,
    "fp8": 517,
    "fp6": null,
    "fp4": 1035,
@@ -11721,7 +12105,29 @@
    "fp4": 2070,
    "int8": 1035
   },
-  "datasheet": "https://developer.download.nvidia.com/assets/embedded/secure/jetson/thor/docs/Jetson_Thor_Series_Modules_Datasheet_DS-11945-001v1.5.pdf"
+  "datasheet": "https://developer.download.nvidia.com/assets/embedded/secure/jetson/thor/docs/Jetson_Thor_Series_Modules_Datasheet_DS-11945-001v1.5.pdf",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Tegra",
+   "pcie": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor.md",
+   "power_connector": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor.md",
+   "tflops.fp16": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
+   "tflops.bf16": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
+   "tflops.tf32": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md"
+  },
+  "spec_notes": {
+   "process_nm": "Wikipedia lists Thor at 4 nm (TSMC 4N)",
+   "pcie": "NVIDIA lists up to Gen5 x8 for T5000; T4000 uses the same SoC",
+   "power_connector": "Module; power via module connector on carrier/devkit",
+   "tflops.fp16": "Dense FP16 = sparse FP16 (=dense FP8 517) / 2",
+   "tflops.bf16": "BF16 assumed same rate as FP16 on Blackwell tensor cores",
+   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense; not published. Estimate"
+  },
+  "na": [
+   "power_connector"
+  ],
+  "est": [
+   "tflops.bf16"
+  ]
  },
  {
   "slug": "nvidia-jetson-orin-nano-super-8gb",
@@ -11729,7 +12135,7 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Jetson Orin Nano Super",
   "architecture": "Ampere",
-  "process_nm": null,
+  "process_nm": 8,
   "launch_year": 2024,
   "memory_gb": 8,
   "memory_type": "LPDDR5",
@@ -11741,15 +12147,15 @@
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": 1.02,
-  "pcie": null,
+  "pcie": "PCIe 3.0 (x4 + x2 on devkit M.2 slots)",
   "power_connector": null,
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "fp32": 2.09,
+   "tf32": 8.5,
+   "bf16": 17,
+   "fp16": 17,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -11758,7 +12164,39 @@
   "tflops_sparse": {
    "int8": 67
   },
-  "datasheet": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost"
+  "datasheet": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Tegra",
+   "tflops.fp64": "https://forums.developer.nvidia.com/t/jetson-agx-orin-tops-cuda-cores-explained/252426",
+   "tflops.fp8": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+   "tflops.fp4": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+   "tflops.bf16": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
+   "tflops.tf32": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
+   "tflops.fp16": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
+   "tflops.fp32": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/",
+   "pcie": "https://cdn-reichelt.de/documents/datenblatt/A300/JETSON-ORIN-DATASHEET-NANO-DEVELOPER-KIT-3575392-R24.pdf",
+   "power_connector": "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/"
+  },
+  "spec_notes": {
+   "process_nm": "Samsung 8nm (8N)",
+   "tflops.fp64": "Orin GPU has no FP64 CUDA cores (NVIDIA staff)",
+   "tflops.fp8": "Ampere tensor cores have no FP8 support",
+   "tflops.fp4": "Ampere tensor cores have no FP4 support",
+   "tflops.bf16": "BF16 tensor assumed same rate as FP16 on Ampere; NVIDIA publishes no separate Orin BF16 figure",
+   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense (Ampere ratio); NVIDIA publishes no Orin TF32 figure. Estimate",
+   "tflops.fp16": "Dense FP16 tensor TFLOPS in Super mode (1020 MHz)",
+   "tflops.fp32": "1024 CUDA cores x 2 x 1.02 GHz = 2.09 TFLOPS (cores: https://cdn-reichelt.de/documents/datenblatt/A300/JETSON-ORIN-DATASHEET-NANO-DEVELOPER-KIT-3575392-R24.pdf)",
+   "power_connector": "Module; power via 260-pin SODIMM-style connector on carrier board"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp8",
+   "tflops.fp4",
+   "power_connector"
+  ],
+  "est": [
+   "tflops.bf16"
+  ]
  },
  {
   "slug": "nvidia-jetson-orin-nx-16gb",
@@ -11766,7 +12204,7 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Jetson Orin NX",
   "architecture": "Ampere",
-  "process_nm": null,
+  "process_nm": 8,
   "launch_year": 2022,
   "memory_gb": 16,
   "memory_type": "LPDDR5",
@@ -11784,9 +12222,9 @@
   "tflops": {
    "fp64": null,
    "fp32": 2.4,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 9.5,
+   "bf16": 19,
+   "fp16": 19,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -11795,7 +12233,36 @@
   "tflops_sparse": {
    "int8": 77
   },
-  "datasheet": "https://developer.nvidia.com/downloads/jetson-orin-nx-module-series-data-sheet"
+  "datasheet": "https://developer.nvidia.com/downloads/jetson-orin-nx-module-series-data-sheet",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Tegra",
+   "tflops.fp64": "https://forums.developer.nvidia.com/t/jetson-agx-orin-tops-cuda-cores-explained/252426",
+   "tflops.fp8": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+   "tflops.fp4": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+   "tflops.bf16": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules",
+   "tflops.tf32": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules",
+   "tflops.fp16": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules",
+   "power_connector": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules"
+  },
+  "spec_notes": {
+   "process_nm": "Samsung 8nm (8N)",
+   "tflops.fp64": "Orin GPU has no FP64 CUDA cores (NVIDIA staff)",
+   "tflops.fp8": "Ampere tensor cores have no FP8 support",
+   "tflops.fp4": "Ampere tensor cores have no FP4 support",
+   "tflops.bf16": "BF16 tensor assumed same rate as FP16 on Ampere; NVIDIA publishes no separate Orin BF16 figure",
+   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense (Ampere ratio); NVIDIA publishes no Orin TF32 figure. Estimate",
+   "tflops.fp16": "Dense FP16 TFLOPS in Super mode (1173 MHz)",
+   "power_connector": "Module; power via 260-pin SODIMM-style connector on carrier board"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp8",
+   "tflops.fp4",
+   "power_connector"
+  ],
+  "est": [
+   "tflops.bf16"
+  ]
  },
  {
   "slug": "nvidia-jetson-orin-nx-8gb",
@@ -11803,7 +12270,7 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Jetson Orin NX",
   "architecture": "Ampere",
-  "process_nm": null,
+  "process_nm": 8,
   "launch_year": 2022,
   "memory_gb": 8,
   "memory_type": "LPDDR5",
@@ -11821,9 +12288,9 @@
   "tflops": {
    "fp64": null,
    "fp32": 2.4,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 9.5,
+   "bf16": 19,
+   "fp16": 19,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -11832,7 +12299,36 @@
   "tflops_sparse": {
    "int8": 77
   },
-  "datasheet": "https://developer.nvidia.com/downloads/jetson-orin-nx-module-series-data-sheet"
+  "datasheet": "https://developer.nvidia.com/downloads/jetson-orin-nx-module-series-data-sheet",
+  "spec_sources": {
+   "process_nm": "https://en.wikipedia.org/wiki/Tegra",
+   "tflops.fp64": "https://forums.developer.nvidia.com/t/jetson-agx-orin-tops-cuda-cores-explained/252426",
+   "tflops.fp8": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+   "tflops.fp4": "https://nvidia.com/content/dam/en-zz/Solutions/gtcf21/jetson-orin/nvidia-jetson-agx-orin-technical-brief.pdf",
+   "tflops.bf16": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules",
+   "tflops.tf32": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules",
+   "tflops.fp16": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules",
+   "power_connector": "https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules"
+  },
+  "spec_notes": {
+   "process_nm": "Samsung 8nm (8N)",
+   "tflops.fp64": "Orin GPU has no FP64 CUDA cores (NVIDIA staff)",
+   "tflops.fp8": "Ampere tensor cores have no FP8 support",
+   "tflops.fp4": "Ampere tensor cores have no FP4 support",
+   "tflops.bf16": "BF16 tensor assumed same rate as FP16 on Ampere; NVIDIA publishes no separate Orin BF16 figure",
+   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense (Ampere ratio); NVIDIA publishes no Orin TF32 figure. Estimate",
+   "tflops.fp16": "Dense FP16 TFLOPS in Super mode (1173 MHz)",
+   "power_connector": "Module; power via 260-pin SODIMM-style connector on carrier board"
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.fp8",
+   "tflops.fp4",
+   "power_connector"
+  ],
+  "est": [
+   "tflops.bf16"
+  ]
  },
  {
   "slug": "nvidia-l2",
@@ -12368,34 +12864,74 @@
   "vendor": "NVIDIA",
   "family": "NVIDIA Quadro RTX 3000",
   "architecture": "Turing",
-  "process_nm": null,
-  "launch_year": null,
-  "memory_gb": null,
-  "memory_type": null,
-  "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "process_nm": 12,
+  "launch_year": 2019,
+  "memory_gb": 6,
+  "memory_type": "GDDR6",
+  "bus_width_bits": 192,
+  "bandwidth_gbs": 336,
   "form_factor": "Laptop",
-  "tdp_w": null,
+  "tdp_w": 80,
   "segment": "workstation",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
-  "pcie": null,
+  "boost_clock_mhz": 1380,
+  "pcie": "PCIe 3.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
-   "fp32": null,
+   "fp64": 0.17,
+   "fp32": 5.3,
    "tf32": null,
    "bf16": null,
-   "fp16": null,
+   "fp16": 42.4,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 84.8
   },
   "tflops_sparse": {},
-  "datasheet": "https://developer.nvidia.com/cuda/gpus"
+  "datasheet": "https://developer.nvidia.com/cuda/gpus",
+  "spec_sources": {
+   "process_nm": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "launch_year": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "memory_gb": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "memory_type": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "bus_width_bits": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "bandwidth_gbs": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "tdp_w": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "pcie": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "power_connector": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "tflops.fp32": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "tflops.fp64": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "tflops.fp16": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "tflops.int8": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "tflops.tf32": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "tflops.bf16": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "tflops.fp8": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428",
+   "tflops.fp4": "https://techpowerup.com/gpu-specs/quadro-rtx-3000-mobile.c3428"
+  },
+  "spec_notes": {
+   "launch_year": "Release May 27, 2019",
+   "bandwidth_gbs": "Computed: 14 Gbps x 192 bit / 8",
+   "power_connector": "Laptop/MXM module, no external power connector",
+   "tflops.fp32": "1920 shaders x 2 x 1.38 GHz / 1000 = 5.30",
+   "tflops.fp64": "Turing FP64 is 1/32 of FP32: 5.30/32",
+   "tflops.fp16": "Tensor FP16: 240 tensor cores x 128 FLOP/clk x 1.38 GHz; same method reproduces Quadro RTX 4000 57 TFLOPS",
+   "tflops.int8": "2x tensor FP16 rate (Turing INT8 tensor)",
+   "tflops.tf32": "Turing tensor cores support FP16/INT8/INT4 only",
+   "tflops.bf16": "Turing tensor cores support FP16/INT8/INT4 only",
+   "tflops.fp8": "Turing tensor cores support FP16/INT8/INT4 only",
+   "tflops.fp4": "Turing tensor cores support FP16/INT8/INT4 only"
+  },
+  "na": [
+   "power_connector",
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-quadro-rtx-4000-8gb",
@@ -12414,9 +12950,9 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": false,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1545,
   "pcie": "3.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 8-pin PCIe",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.2,
@@ -12427,10 +12963,32 @@
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 114
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-4000-data-sheet-us-nvidia-830682-r6-web.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-4000-data-sheet-us-nvidia-830682-r6-web.pdf",
+  "spec_sources": {
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/quadro-rtx-4000.c3336",
+   "power_connector": "https://techpowerup.com/gpu-specs/quadro-rtx-4000.c3336",
+   "tflops.int8": "https://techpowerup.com/gpu-specs/quadro-rtx-4000.c3336",
+   "tflops.tf32": "https://www.nvidia.com/en-eu/products/workstations/quadro/rtx-5000/",
+   "tflops.bf16": "https://www.nvidia.com/en-eu/products/workstations/quadro/rtx-5000/",
+   "tflops.fp8": "https://www.nvidia.com/en-eu/products/workstations/quadro/rtx-5000/",
+   "tflops.fp4": "https://www.nvidia.com/en-eu/products/workstations/quadro/rtx-5000/"
+  },
+  "spec_notes": {
+   "tflops.int8": "2x tensor FP16 (57) per Turing INT8 tensor ratio; 288 tensor cores x 256 x 1.545 GHz",
+   "tflops.tf32": "Turing tensor cores support FP16/INT8/INT4 only",
+   "tflops.bf16": "Turing tensor cores support FP16/INT8/INT4 only",
+   "tflops.fp8": "Turing tensor cores support FP16/INT8/INT4 only",
+   "tflops.fp4": "Turing tensor cores support FP16/INT8/INT4 only"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "nvidia-quadro-rtx-5000-16gb",
@@ -12451,7 +13009,7 @@
   "sparsity": false,
   "boost_clock_mhz": 1.81,
   "pcie": "3.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 6-pin + 1x 8-pin PCIe",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.3,
@@ -12466,7 +13024,26 @@
    "int4": 357
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-5000-data-sheet-us-nvidia-704120-r4-web.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/quadro-rtx-5000-data-sheet-us-nvidia-704120-r4-web.pdf",
+  "spec_sources": {
+   "power_connector": "https://techpowerup.com/gpu-specs/quadro-rtx-5000.c3308",
+   "tflops.tf32": "https://www.nvidia.com/en-eu/products/workstations/quadro/rtx-5000/",
+   "tflops.bf16": "https://www.nvidia.com/en-eu/products/workstations/quadro/rtx-5000/",
+   "tflops.fp8": "https://www.nvidia.com/en-eu/products/workstations/quadro/rtx-5000/",
+   "tflops.fp4": "https://www.nvidia.com/en-eu/products/workstations/quadro/rtx-5000/"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.tf32": "Turing tensor cores support FP16/INT8/INT4 only",
+   "tflops.bf16": "Turing tensor cores support FP16/INT8/INT4 only",
+   "tflops.fp8": "Turing tensor cores support FP16/INT8/INT4 only",
+   "tflops.fp4": "Turing tensor cores support FP16/INT8/INT4 only"
+  }
  },
  {
   "slug": "nvidia-quadro-rtx-6000-24gb",
@@ -12646,7 +13223,19 @@
    "int8": 48
   },
   "tflops_sparse": {},
-  "datasheet": null
+  "datasheet": null,
+  "na": [
+   "power_connector",
+   "tflops.fp4"
+  ],
+  "spec_sources": {
+   "power_connector": "https://techpowerup.com/gpu-specs/rtx-2000-ada-generation.c4199",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series"
+  },
+  "spec_notes": {
+   "power_connector": "No external connector, slot powered (70 W)",
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell"
+  }
  },
  {
   "slug": "nvidia-rtx-4000-ada-20gb",
@@ -12665,25 +13254,44 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 2175,
   "pcie": "4.0 x16",
-  "power_connector": null,
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": "Active",
   "tflops": {
    "fp64": 0.4,
    "fp32": 27,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 53.5,
+   "bf16": 107,
+   "fp16": 107,
    "fp8": 214,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 214
   },
   "tflops_sparse": {
    "fp8": 428
   },
-  "datasheet": "https://nvidia.com/en-us/design-visualization/rtx-4000"
+  "datasheet": "https://nvidia.com/en-us/design-visualization/rtx-4000",
+  "na": [
+   "tflops.fp4"
+  ],
+  "spec_sources": {
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series",
+   "boost_clock_mhz": "https://techpowerup.com/gpu-specs/rtx-4000-ada-generation.c4171",
+   "power_connector": "https://techpowerup.com/gpu-specs/rtx-4000-ada-generation.c4171",
+   "tflops.fp16": "https://www.nvidia.com/en-us/design-visualization/rtx-4000/",
+   "tflops.bf16": "https://www.nvidia.com/en-us/design-visualization/rtx-4000/",
+   "tflops.tf32": "https://www.nvidia.com/en-us/design-visualization/rtx-4000/",
+   "tflops.int8": "https://www.nvidia.com/en-us/design-visualization/rtx-4000/"
+  },
+  "spec_notes": {
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell",
+   "tflops.fp16": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
+   "tflops.bf16": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
+   "tflops.tf32": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
+   "tflops.int8": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32"
+  }
  },
  {
   "slug": "nvidia-rtx-4000-sff-ada-20gb",
@@ -12702,25 +13310,46 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1560,
   "pcie": "4.0 x16",
   "power_connector": null,
   "cooling": "Active",
   "tflops": {
    "fp64": 0.3,
    "fp32": 19,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 38.2,
+   "bf16": 76.5,
+   "fp16": 76.5,
    "fp8": 153,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 153
   },
   "tflops_sparse": {
    "fp8": 307
   },
-  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf"
+  "datasheet": "https://nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf",
+  "na": [
+   "tflops.fp4",
+   "power_connector"
+  ],
+  "spec_sources": {
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series",
+   "boost_clock_mhz": "https://www.techpowerup.com/gpu-specs/rtx-4000-sff-ada-generation.c4139",
+   "power_connector": "https://www.techpowerup.com/gpu-specs/rtx-4000-sff-ada-generation.c4139",
+   "tflops.fp16": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf",
+   "tflops.bf16": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf",
+   "tflops.tf32": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf",
+   "tflops.int8": "https://www.nvidia.com/content/dam/en-zz/Solutions/products/workstations/nvidia-rtx-4000-sff-datasheet.pdf"
+  },
+  "spec_notes": {
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell",
+   "power_connector": "No external connector, slot powered (70 W)",
+   "tflops.fp16": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
+   "tflops.bf16": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
+   "tflops.tf32": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
+   "tflops.int8": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32"
+  }
  },
  {
   "slug": "nvidia-rtx-4500-ada-24gb",
@@ -12768,7 +13397,7 @@
   "process_nm": 4,
   "launch_year": 2023,
   "memory_gb": 32,
-  "memory_type": null,
+  "memory_type": "GDDR6",
   "bus_width_bits": 256,
   "bandwidth_gbs": 576,
   "form_factor": "PCIe",
@@ -12776,23 +13405,47 @@
   "segment": "workstation",
   "availability": "Available",
   "sparsity": true,
-  "boost_clock_mhz": null,
-  "pcie": null,
-  "power_connector": null,
+  "boost_clock_mhz": 2550,
+  "pcie": "PCIe 4.0 x16",
+  "power_connector": "1x 16-pin 12VHPWR",
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 1.02,
    "fp32": 65,
-   "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "tf32": 130.5,
+   "bf16": 261,
+   "fp16": 261,
    "fp8": 522,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 522
   },
   "tflops_sparse": {},
-  "datasheet": "https://nvidia.com/en-us/design-visualization/rtx-5000"
+  "datasheet": "https://nvidia.com/en-us/design-visualization/rtx-5000",
+  "na": [
+   "tflops.fp4"
+  ],
+  "spec_sources": {
+   "tflops.fp4": "https://en.wikipedia.org/wiki/GeForce_40_series",
+   "memory_type": "https://www.techpowerup.com/gpu-specs/rtx-5000-ada-generation.c4152",
+   "boost_clock_mhz": "https://www.techpowerup.com/gpu-specs/rtx-5000-ada-generation.c4152",
+   "pcie": "https://www.nvidia.com/en-us/design-visualization/rtx-5000/",
+   "power_connector": "https://www.techpowerup.com/gpu-specs/rtx-5000-ada-generation.c4152",
+   "tflops.fp64": "https://www.nvidia.com/en-us/design-visualization/rtx-5000/",
+   "tflops.fp16": "https://www.nvidia.com/en-us/design-visualization/rtx-5000/",
+   "tflops.bf16": "https://www.nvidia.com/en-us/design-visualization/rtx-5000/",
+   "tflops.tf32": "https://www.nvidia.com/en-us/design-visualization/rtx-5000/",
+   "tflops.int8": "https://www.nvidia.com/en-us/design-visualization/rtx-5000/"
+  },
+  "spec_notes": {
+   "tflops.fp4": "Ada Lovelace 4th-gen Tensor Cores support FP8/FP16/BF16/TF32/INT8 only; FP4 arrives with Blackwell",
+   "memory_type": "32 GB GDDR6, 256-bit",
+   "tflops.fp64": "Computed: Ada FP64 is 1/64 of FP32; 65.3/64",
+   "tflops.fp16": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
+   "tflops.bf16": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
+   "tflops.tf32": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32",
+   "tflops.int8": "Derived from the card's published tensor figure (NVIDIA lists FP8 with sparsity; known fp8 is the dense half). Ada tensor dense ratios: FP8=INT8 = 2x FP16/BF16 = 4x TF32"
+  }
  },
  {
   "slug": "nvidia-rtx-5880-ada-48gb",
@@ -14398,7 +15051,25 @@
    "int4": 522
   },
   "tflops_sparse": {},
-  "datasheet": "https://web.archive.org/web/20190202213216if_/https://www.nvidia.com/en-us/titan/titan-rtx"
+  "datasheet": "https://web.archive.org/web/20190202213216if_/https://www.nvidia.com/en-us/titan/titan-rtx",
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_sources": {
+   "tflops.tf32": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.bf16": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  },
+  "spec_notes": {
+   "tflops.tf32": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.bf16": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.fp8": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.fp4": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)"
+  }
  },
  {
   "slug": "nvidia-titan-v-12gb",
@@ -14430,10 +15101,30 @@
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 59.6
   },
   "tflops_sparse": {},
-  "datasheet": "https://web.archive.org/web/20180226161515if_/https://www.nvidia.com/en-us/titan/titan-v"
+  "datasheet": "https://web.archive.org/web/20180226161515if_/https://www.nvidia.com/en-us/titan/titan-v",
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_sources": {
+   "tflops.tf32": "https://en.wikipedia.org/wiki/Volta_(microarchitecture)",
+   "tflops.bf16": "https://en.wikipedia.org/wiki/Volta_(microarchitecture)",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/Volta_(microarchitecture)",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Volta_(microarchitecture)",
+   "tflops.int8": "https://en.wikipedia.org/wiki/Volta_(microarchitecture)"
+  },
+  "spec_notes": {
+   "tflops.tf32": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.bf16": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.fp8": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.fp4": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.int8": "DP4A on CUDA cores = 4x FP32 (14.9 -> 59.6); Volta tensor cores have no INT8. Anandtech quotes 55.2 TOPS (https://forums.developer.nvidia.com/t/titan-v-white-paper-and-int8-tops/72776)"
+  }
  },
  {
   "slug": "nvidia-titan-xp-12gb",
@@ -14461,17 +15152,40 @@
    "fp32": 12,
    "tf32": null,
    "bf16": null,
-   "fp16": null,
+   "fp16": 0.19,
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 48.6
   },
   "tflops_sparse": {},
   "datasheet": "https://web.archive.org/web/20180215210825if_/https://www.nvidia.com/en-us/titan/titan-xp",
   "spec_sources": {
-   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
-  }
+   "tflops.fp64": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.tf32": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.bf16": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.fp8": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.fp4": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units",
+   "tflops.fp16": "https://en.wikipedia.org/wiki/Pascal_(microarchitecture)",
+   "tflops.int8": "https://en.wikipedia.org/wiki/List_of_Nvidia_graphics_processing_units"
+  },
+  "na": [
+   "tflops.tf32",
+   "tflops.bf16",
+   "tflops.fp8",
+   "tflops.fp4"
+  ],
+  "spec_notes": {
+   "tflops.tf32": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.bf16": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.fp8": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.fp4": "Architecture predates support (TF32/BF16 need Ampere, FP8 Ada, FP4 Blackwell)",
+   "tflops.fp16": "Computed: consumer Pascal FP16 is 1/64 of FP32 (12.15/64); Wikipedia states 1/64 for GP104-GP108, GP102 assumed same",
+   "tflops.int8": "Computed: DP4A = 4x FP32 (12.15 TFLOPS from Wikipedia list x4); matches Tesla P40 ratio (47 TOPS at 11.8 TFLOPS)"
+  },
+  "est": [
+   "tflops.fp16"
+  ]
  },
  {
   "slug": "nvidia-v100-pcie-16gb",
