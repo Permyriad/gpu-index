@@ -2520,3 +2520,8 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,nvidia-rtx-a3000,used,609.99,USD,private,ebay.com,https://www.ebay.com/itm/287701035783,Dell Precision 5760 17 Gray FHD+ i7-11850H 2.50GHz 32GB 256GB SSD RTX A3000
 2026-12-18,nvidia-quadro-rtx-3000,used,429,USD,private,ebay.com,https://www.ebay.com/itm/820490944090,HP Zbook Fury 15 G7 i7-10850H | Quadro RTX 3000 | 16GB RAM | 512GB SSD | Win11
 2026-12-18,nvidia-quadro-rtx-3000,used,479.99,USD,private,ebay.com,https://www.ebay.com/itm/860239762752,"Microsoft Surface Book 3 15"" i7-1065G7 32GB 512GB SSD Quadro RTX 3000 No OS"
+2026-12-18,nvidia-t400-2gb,used,104.99,USD,private,ebay.com,https://www.ebay.com/itm/128254963115,Nvidia Quadro T400 Low Profile 2GB GDDR6 3xMini DP #2
+2026-12-18,nvidia-t400-2gb,used,114.95,USD,private,ebay.com,https://www.ebay.com/itm/237252596213,NVIDIA T400 2GB GDDR6 PCIe Video Card
+2026-12-18,nvidia-titan-v-12gb,used,404.79,USD,private,ebay.com,https://www.ebay.com/itm/198260153628,"NVIDIA TITAN V Volta 12GB HBM2 GPU - 5120 CUDA Cores, 640 Tensor Cores"
+2026-12-18,nvidia-titan-v-12gb,used,424.56,USD,private,ebay.com,https://www.ebay.com/itm/820400603404,NVIDIA Titan V 12GB HBM2 CUDA Professional Graphics Card GPU 900-1G500-0000-RF2
+2026-12-18,nvidia-titan-v-12gb,used,425,USD,private,ebay.com,https://www.ebay.com/itm/820454692355,NVIDIA TITAN V Volta 12GB Mining Rig Video Graphic Card passive cooling
