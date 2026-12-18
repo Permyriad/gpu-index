@@ -54,7 +54,7 @@ const out = gpus.map((g) => {
   // Modded cards are sold under their stock memory size (CMP 170HX "8GB" unlocks to 64GB), so they're exempt.
   const memOk = (x) => {
     const sizes = [...x.title.matchAll(/(\d+)\s*gb?(?![a-z])/gi)].map((m) => Number(m[1]));
-    return !sizes.length || g.memory_gb == null || g.mod != null || sizes.includes(g.memory_gb) || (g.card_memory_gb != null && sizes.includes(g.card_memory_gb));
+    return !sizes.length || g.memory_gb == null || g.mod != null || sizes.includes(g.memory_gb) || (g.card_memory_gb != null && sizes.includes(g.card_memory_gb)) || g.sold_in === "laptop";
   };
   const o = Object.fromEntries(Object.entries(offers[g.slug] || {}).map(([k, v]) => [k, v.filter(memOk)]));
   // Reference median across new+used, so a lone junk listing can't define a price.

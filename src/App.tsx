@@ -325,7 +325,7 @@ function OfferCell({ offers }: { offers?: { usd: number; url: string; title: str
 }
 
 function NameCell({ g }: { g: Gpu }) {
-  if (g.sold_as) return <>{g.name} <span className="badge" title={g.sold_as}>board</span></>;
+  if (g.sold_as) return <>{g.name} <span className="badge" title={g.sold_as}>{g.sold_in ?? "board"}</span></>;
   if (!g.mod) return <>{g.name}</>;
   const tip = `Method: ${g.mod.method}\nStock: ${g.mod.stock_state}\nUnlocked: ${g.mod.unlocked_state}\nCaveats: ${g.mod.caveats}`;
   return <>{g.name} <span className="badge" title={tip}>mod</span></>;

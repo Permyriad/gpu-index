@@ -39,6 +39,7 @@ export interface Gpu {
   est?: string[];
   card_memory_gb?: number;
   sold_as?: string;
+  sold_in?: "board" | "laptop" | "system";
   availability: string | null;
   sparsity: boolean | null;
   tflops: Partial<Record<Precision, number | null>>;

@@ -3050,7 +3050,9 @@
   "est": [
    "tflops.fp64",
    "tflops.int8"
-  ]
+  ],
+  "sold_as": "Only sold inside complete systems: price is the cheapest system with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "amd-ryzen-ai-max-plus-395-128gb",
@@ -3118,7 +3120,9 @@
   "est": [
    "tflops.fp64",
    "tflops.int8"
-  ]
+  ],
+  "sold_as": "Only sold inside complete systems: price is the cheapest system with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "amd-ryzen-ai-max-plus-pro-495",
@@ -3197,7 +3201,9 @@
   "est": [
    "tflops.fp64",
    "tflops.int8"
-  ]
+  ],
+  "sold_as": "Only sold inside complete systems: price is the cheapest system with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m1",
@@ -3272,7 +3278,9 @@
    "tflops.bf16",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m1-max",
@@ -3345,7 +3353,9 @@
    "tflops.bf16",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m1-pro",
@@ -3418,7 +3428,9 @@
    "tflops.bf16",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m1-ultra",
@@ -3491,7 +3503,9 @@
    "tflops.bf16",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m2",
@@ -3566,7 +3580,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m2-max",
@@ -3639,7 +3655,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m2-pro",
@@ -3712,7 +3730,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m2-ultra",
@@ -3785,7 +3805,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m3",
@@ -3859,7 +3881,9 @@
   ],
   "est": [
    "tflops.bf16"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m3-max",
@@ -3931,7 +3955,9 @@
   ],
   "est": [
    "tflops.bf16"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m3-pro",
@@ -4003,7 +4029,9 @@
   ],
   "est": [
    "tflops.bf16"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m3-ultra",
@@ -4078,7 +4106,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m4",
@@ -4153,7 +4183,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m4-max",
@@ -4226,7 +4258,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m4-pro",
@@ -4299,7 +4333,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m5",
@@ -4374,7 +4410,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m5-max",
@@ -4449,7 +4487,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m5-pro",
@@ -4524,7 +4564,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m5-ultra",
@@ -4599,7 +4641,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "apple-m6",
@@ -4668,7 +4712,9 @@
    "tflops.tf32",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Only sold inside Macs: price is the cheapest Mac with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "aws-inferentia",
@@ -10563,7 +10609,8 @@
    "tflops.fp4"
   ],
   "card_memory_gb": 64,
-  "sold_as": "Sold as a 4-GPU board (4x16GB = 64GB); prices are per board"
+  "sold_as": "Sold as a 4-GPU board (4x16GB = 64GB); prices are per board",
+  "sold_in": "board"
  },
  {
   "slug": "nvidia-a2-16gb",
@@ -11164,7 +11211,9 @@
    "tflops.bf16",
    "tflops.fp16",
    "tflops.fp8"
-  ]
+  ],
+  "sold_as": "Only sold inside complete systems: price is the cheapest system with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "nvidia-gb10-grace-blackwell",
@@ -11238,7 +11287,9 @@
   ],
   "na": [
    "power_connector"
-  ]
+  ],
+  "sold_as": "Only sold inside complete systems: price is the cheapest system with this chip and memory",
+  "sold_in": "system"
  },
  {
   "slug": "nvidia-gb200-grace-blackwell-superchip-372gb",
@@ -11772,7 +11823,9 @@
   ],
   "est": [
    "tflops.int8"
-  ]
+  ],
+  "sold_as": "Laptop-only GPU: price is the cheapest working laptop with this GPU",
+  "sold_in": "laptop"
  },
  {
   "slug": "nvidia-geforce-gtx-1660-6gb",
@@ -12558,7 +12611,9 @@
    "tflops.fp4": "Ampere 3rd-gen Tensor cores: FP16, BF16, TF32, INT8/4/1 only; no FP8/FP4.",
    "bandwidth_gbs": "128-bit GDDR6",
    "power_connector": "Laptop GPU, no board power connector"
-  }
+  },
+  "sold_as": "Laptop-only GPU: price is the cheapest working laptop with this GPU",
+  "sold_in": "laptop"
  },
  {
   "slug": "nvidia-geforce-rtx-3060-12gb",
@@ -13183,7 +13238,9 @@
   "na": [
    "power_connector",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Laptop-only GPU: price is the cheapest working laptop with this GPU",
+  "sold_in": "laptop"
  },
  {
   "slug": "nvidia-geforce-rtx-4060-8gb",
@@ -15936,7 +15993,9 @@
    "tflops.bf16",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Laptop-only GPU: price is the cheapest working laptop with this GPU",
+  "sold_in": "laptop"
  },
  {
   "slug": "nvidia-quadro-rtx-4000-8gb",
@@ -16239,7 +16298,9 @@
   ],
   "est": [
    "tflops.int8"
-  ]
+  ],
+  "sold_as": "Laptop-only GPU: price is the cheapest working laptop with this GPU",
+  "sold_in": "laptop"
  },
  {
   "slug": "nvidia-rtx-2000-ada-16gb",
@@ -16870,7 +16931,9 @@
    "power_connector",
    "tflops.fp8",
    "tflops.fp4"
-  ]
+  ],
+  "sold_as": "Laptop-only GPU: price is the cheapest working laptop with this GPU",
+  "sold_in": "laptop"
  },
  {
   "slug": "nvidia-rtx-a4000-16gb",
@@ -18207,7 +18270,9 @@
    "tflops.fp8",
    "tflops.fp4",
    "tflops.int8"
-  ]
+  ],
+  "sold_as": "Laptop-only GPU: price is the cheapest working laptop with this GPU",
+  "sold_in": "laptop"
  },
  {
   "slug": "nvidia-t4-16gb",
@@ -18472,7 +18537,9 @@
    "tflops.fp8",
    "tflops.fp4",
    "tflops.int8"
-  ]
+  ],
+  "sold_as": "Laptop-only GPU: price is the cheapest working laptop with this GPU",
+  "sold_in": "laptop"
  },
  {
   "slug": "nvidia-t600-4gb",

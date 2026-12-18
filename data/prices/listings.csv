@@ -2496,3 +2496,27 @@ date,slug,condition,price,currency,seller_type,source,url,title
 2026-12-18,nvidia-geforce-rtx-4050-laptop-gpu-6gb,used,750,USD,private,ebay.com,https://www.ebay.com/itm/860190799342,Lenovo IdeaPad Pro 5i i7-13700H NVIDIA GeForce RTX 4050 Laptop 6GB GDDR6 512GB
 2026-12-18,nvidia-geforce-gtx-1650-ti,used,449.99,USD,private,ebay.com,https://www.ebay.com/itm/177667018271,"Dell - XPS 15.6"" i7-10750H - 16GB RAM - 256GB SSD - NVIDIA GeForce GTX 1650 Ti"
 2026-12-18,nvidia-geforce-gtx-1650-ti,used,474.99,USD,private,ebay.com,https://www.ebay.com/itm/407427958629,"Lenovo Yoga 9i 2-in-1 15.6"" i7-10750H 16GB RAM 1TB SSD GeForce GTX 1650 Ti"
+2026-12-18,nvidia-l2,new,2440,USD,private,ebay.com,https://www.ebay.com/itm/287728830984,NVIDIA L2 24GB Tensor Core GPU Ada Lovelace 900-2G193-A930-000 PCIe Gen4 x8
+2026-12-18,nvidia-l2,used,5215.21,USD,private,ebay.com,https://www.ebay.com/itm/920161219980,NVIDIA L2 24GB Tensor Core GPU Ada Lovelace 900-2G193-A930-000 PCIe
+2026-12-18,nvidia-quadro-p600-2gb,used,20.99,USD,private,ebay.com,https://www.ebay.com/itm/820463667070,Nvidia Quadro P600 2GB GPU x4 Mini DP 01MN287
+2026-12-18,nvidia-quadro-p600-2gb,used,22.95,USD,private,ebay.com,https://www.ebay.com/itm/820482007039,NVIDIA Quadro P600 2GB GDDR5 Graphics Card 4x mini-Display Port Full Profile
+2026-12-18,nvidia-quadro-p600-2gb,used,24.97,USD,private,ebay.com,https://www.ebay.com/itm/376784681290,Nvidia Quadro P600 2GB 4x Mini DP Graphic Card for Lenovo P320 Tiny FRU 01MN287
+2026-12-18,nvidia-rtx-5880-ada-48gb,new,8588,USD,private,ebay.com,https://www.ebay.com/itm/365283724007,NVIDIA RTX 5880 Ada 48GB GDDR6 ECC PCIe 4.0 Graphics Card GPU Tensor
+2026-12-18,nvidia-rtx-5880-ada-48gb,new,9574.9,USD,private,ebay.com,https://www.ebay.com/itm/257358443403,Nvidia RTX PRO 5880 Ada 48GB GDDR6 384bit Bulk Graphics Card 900-5G133-2240-000
+2026-12-18,nvidia-rtx-5880-ada-48gb,new,10000,USD,private,ebay.com,https://www.ebay.com/itm/227210172034,NVIDIA RTX 5880 Ada 48GB DP x4 GDDR6 Graphics Card. Sealed Box! 4X61Q52726
+2026-12-18,nvidia-rtx-a3000,new,442.88,USD,private,ebay.com,https://www.ebay.com/itm/198866726183,NVIDIA RTX A3000LP 12GB GPU LP Single Slot SFF CAD AI Gaming Video Card A3000LP
+2026-12-18,nvidia-rtx-a3000,new,443,USD,private,ebay.com,https://www.ebay.com/itm/960211163302,FOR NVIDIA RTX A3000LP 12GB LP Single Slot SFF GPU CAD AI Gaming Video Card OEM
+2026-12-18,nvidia-rtx-a3000,new,448,USD,private,ebay.com,https://www.ebay.com/itm/900024773119,1Pcs NVIDIA RTX A3000LP 12GB LP Single Slot SFF GPU CAD AI Gaming Video Card OEM
+2026-12-18,nvidia-t600-4gb,used,175,USD,private,ebay.com,https://www.ebay.com/itm/900177604819,NVIDIA T600 4GB GDDR6 PCIe GPU Low Profile 4x Mini DP Excellent
+2026-12-18,nvidia-t600-4gb,used,179.99,USD,private,ebay.com,https://www.ebay.com/itm/940176597796,Dell NVIDIA Quadro T600 4GB GDDR6 4 x Mini DisplayPort LP Graphics Card VV8T3
+2026-12-18,nvidia-t600-4gb,new,175,USD,private,ebay.com,https://www.ebay.com/itm/237248563990,HP brand new (fresh pull) NVIDIA Quadro T600 4GB GDDR6 Graphics Card
+2026-12-18,nvidia-tesla-k80-24gb,used,59.99,USD,private,ebay.com,https://www.ebay.com/itm/128173559925,(NO SHELL) NVIDIA Tesla K80 24GB GDDR5 Kepler GPU Accelerator 699-22080-0200-510
+2026-12-18,nvidia-quadro-t2000,used,199.95,USD,private,ebay.com,https://www.ebay.com/itm/307340600954,Dell Precision 5540 Laptop i9-9880H 128GB SSD Quadro T2000 4K Screen Burn
+2026-12-18,nvidia-quadro-t2000,used,299.99,USD,private,ebay.com,https://www.ebay.com/itm/860239399286,"Dell Precision 5550 15.6"" i9-10885H vPro 8GB Quadro T2000 No SSD"
+2026-12-18,nvidia-t500,used,359.99,USD,private,ebay.com,https://www.ebay.com/itm/287798658360,Lenovo ThinkPad P15s Gen 2 Black FHD i5-1135G7 2.40GHz 16GB 256GB Quadro T500
+2026-12-18,nvidia-t1200,used,349.99,USD,private,ebay.com,https://www.ebay.com/itm/840223698094,"Dell Precision 3561 with Core i7, NVIDIA T1200"
+2026-12-18,nvidia-t1200,used,379.99,USD,private,ebay.com,https://www.ebay.com/itm/940173978179,Dell Precision 3561 15.6 FHD i7-11800H 2.30GHz 8GB 512GB SSD NVIDIA T1200 Good
+2026-12-18,nvidia-rtx-a3000,used,600,USD,private,ebay.com,https://www.ebay.com/itm/920247874209,"Dell Precision 7760 17.3"" FHD i7-11850H 32GB 1TB SSD RTX A3000 Gray"
+2026-12-18,nvidia-rtx-a3000,used,609.99,USD,private,ebay.com,https://www.ebay.com/itm/287701035783,Dell Precision 5760 17 Gray FHD+ i7-11850H 2.50GHz 32GB 256GB SSD RTX A3000
+2026-12-18,nvidia-quadro-rtx-3000,used,429,USD,private,ebay.com,https://www.ebay.com/itm/820490944090,HP Zbook Fury 15 G7 i7-10850H | Quadro RTX 3000 | 16GB RAM | 512GB SSD | Win11
+2026-12-18,nvidia-quadro-rtx-3000,used,479.99,USD,private,ebay.com,https://www.ebay.com/itm/860239762752,"Microsoft Surface Book 3 15"" i7-1065G7 32GB 512GB SSD Quadro RTX 3000 No OS"
