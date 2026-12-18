@@ -36,6 +36,7 @@ export interface Gpu {
   spec_sources?: Record<string, string>;
   spec_notes?: Record<string, string>;
   na?: string[];
+  est?: string[];
   availability: string | null;
   sparsity: boolean | null;
   tflops: Partial<Record<Precision, number | null>>;

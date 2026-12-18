@@ -66,6 +66,7 @@ function cell(c: Column, g: Gpu, basis: PriceBasis) {
     return <span className="na">—</span>;
   }
   const txt = typeof v === "number" && c.fmt ? c.fmt(v, basis) : String(v);
+  if (g.est?.includes(f)) return <span className="est" title={`Estimate: ${tip ?? ""}`}>≈{txt}</span>;
   return tip ? <span title={tip}>{txt}</span> : txt;
 }
 
