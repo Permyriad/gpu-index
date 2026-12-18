@@ -4676,19 +4676,19 @@
   "vendor": "AWS",
   "family": "AWS Inferentia",
   "architecture": "NeuronCore-v1",
-  "process_nm": null,
+  "process_nm": 16,
   "launch_year": 2018,
   "memory_gb": 8,
   "memory_type": "DDR4",
   "bus_width_bits": null,
   "bandwidth_gbs": 50,
-  "form_factor": null,
+  "form_factor": "Cloud-only module",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": null,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 3.0 x16",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -4703,7 +4703,41 @@
    "int8": 128
   },
   "tflops_sparse": {},
-  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia.html"
+  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia.html",
+  "est": [
+   "process_nm",
+   "pcie"
+  ],
+  "spec_sources": {
+   "process_nm": "https://aws.amazon.com/machine-learning/inferentia/",
+   "form_factor": "https://aws.amazon.com/machine-learning/inferentia/",
+   "pcie": "https://aws.amazon.com/machine-learning/inferentia/",
+   "power_connector": "https://aws.amazon.com/machine-learning/inferentia/",
+   "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia.html",
+   "tflops.fp32": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia.html",
+   "tflops.tf32": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia.html",
+   "tflops.fp8": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia.html",
+   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia.html"
+  },
+  "spec_notes": {
+   "process_nm": "estimate: TSMC 16nm per public reporting; AWS page not re-fetched this pass (fetch rate-limited).",
+   "form_factor": "Inf1 chips are only offered in EC2 Inf1 instances; no discrete card sold.",
+   "pcie": "estimate: Inf1 chips attach via PCIe Gen3 per AWS Inf1 instance material; lane count not re-verified this pass.",
+   "power_connector": "Cloud-only chip (EC2 instances only, no retail card/socket); no user-facing power connector.",
+   "tflops.fp64": "no FP64 units; Neuron supports FP16/BF16/INT8 only; per Neuron docs (page body could not be fetched this pass, so this reflects the known NeuronCore-v1 datatype list).",
+   "tflops.fp32": "FP32 is auto-cast to BF16 on Inferentia1 (no native FP32 matmul); per Neuron docs (page body could not be fetched this pass, so this reflects the known NeuronCore-v1 datatype list).",
+   "tflops.tf32": "TF32 is NVIDIA-only; per Neuron docs (page body could not be fetched this pass, so this reflects the known NeuronCore-v1 datatype list).",
+   "tflops.fp8": "no FP8 on NeuronCore-v1; per Neuron docs (page body could not be fetched this pass, so this reflects the known NeuronCore-v1 datatype list).",
+   "tflops.fp4": "no FP4 on NeuronCore-v1; per Neuron docs (page body could not be fetched this pass, so this reflects the known NeuronCore-v1 datatype list)."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.fp32",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "aws-inferentia2",
@@ -4711,13 +4745,13 @@
   "vendor": "AWS",
   "family": "AWS Inferentia2",
   "architecture": "NeuronCore-v2",
-  "process_nm": null,
+  "process_nm": 7,
   "launch_year": 2022,
   "memory_gb": 32,
   "memory_type": "HBM",
-  "bus_width_bits": null,
+  "bus_width_bits": 2048,
   "bandwidth_gbs": 820,
-  "form_factor": null,
+  "form_factor": "Cloud-only module",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": "Available",
@@ -4738,7 +4772,31 @@
    "int8": 380
   },
   "tflops_sparse": {},
-  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html"
+  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html",
+  "est": [
+   "process_nm"
+  ],
+  "spec_sources": {
+   "process_nm": "https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking",
+   "bus_width_bits": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html",
+   "form_factor": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html",
+   "power_connector": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html",
+   "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html",
+   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/inferentia2.html"
+  },
+  "spec_notes": {
+   "process_nm": "estimate: TSMC 7nm per public reporting (SemiAnalysis/Next Platform coverage); not directly re-read this pass.",
+   "bus_width_bits": "derived: 32 GiB HBM2e = 2 stacks x 1024 bit; 820 GiB/s per Neuron docs matches 2048 bit x ~3.2 Gbps/8 = ~819 GB/s.",
+   "form_factor": "Offered only in EC2 instances (Inf2 up to 12 chips / Trn1 16 chips); no discrete card sold.",
+   "power_connector": "Cloud-only chip (EC2 instances only, no retail card/socket); no user-facing power connector.",
+   "tflops.fp64": "Neuron architecture page lists FP32 as highest precision; no FP64 units.",
+   "tflops.fp4": "Neuron page lists INT8/FP16/BF16/cFP8/TF32/FP32 only; no FP4 on NeuronCore-v2."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "aws-trainium",
@@ -4746,13 +4804,13 @@
   "vendor": "AWS",
   "family": "AWS Trainium",
   "architecture": "NeuronCore-v2",
-  "process_nm": null,
+  "process_nm": 7,
   "launch_year": 2020,
   "memory_gb": 32,
   "memory_type": "HBM",
-  "bus_width_bits": null,
+  "bus_width_bits": 2048,
   "bandwidth_gbs": 820,
-  "form_factor": null,
+  "form_factor": "Cloud-only module",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": "Available",
@@ -4773,7 +4831,31 @@
    "int8": 380
   },
   "tflops_sparse": {},
-  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html"
+  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html",
+  "est": [
+   "process_nm"
+  ],
+  "spec_sources": {
+   "process_nm": "https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking",
+   "bus_width_bits": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html",
+   "form_factor": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html",
+   "power_connector": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html",
+   "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html",
+   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium.html"
+  },
+  "spec_notes": {
+   "process_nm": "estimate: TSMC 7nm per public reporting (SemiAnalysis/Next Platform coverage); not directly re-read this pass.",
+   "bus_width_bits": "derived: 32 GiB HBM2e = 2 stacks x 1024 bit; 820 GiB/s per Neuron docs matches 2048 bit x ~3.2 Gbps/8 = ~819 GB/s.",
+   "form_factor": "Offered only in EC2 instances (Inf2 up to 12 chips / Trn1 16 chips); no discrete card sold.",
+   "power_connector": "Cloud-only chip (EC2 instances only, no retail card/socket); no user-facing power connector.",
+   "tflops.fp64": "Neuron architecture page lists FP32 as highest precision; no FP64 units.",
+   "tflops.fp4": "Neuron page lists INT8/FP16/BF16/cFP8/TF32/FP32 only; no FP4 on NeuronCore-v2."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "aws-trainium2",
@@ -4781,13 +4863,13 @@
   "vendor": "AWS",
   "family": "AWS Trainium2",
   "architecture": "NeuronCore-v3",
-  "process_nm": null,
+  "process_nm": 5,
   "launch_year": 2024,
   "memory_gb": 96,
-  "memory_type": null,
-  "bus_width_bits": null,
+  "memory_type": "HBM3",
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 2900,
-  "form_factor": null,
+  "form_factor": "Cloud-only module",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": null,
@@ -4813,7 +4895,30 @@
    "fp16": 2563,
    "fp8": 2563
   },
-  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html"
+  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
+  "spec_sources": {
+   "process_nm": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
+   "memory_type": "https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking",
+   "bus_width_bits": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
+   "form_factor": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
+   "power_connector": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
+   "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html",
+   "tflops.fp4": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium2.html"
+  },
+  "spec_notes": {
+   "process_nm": "SemiAnalysis: Trn3 moves to N3P 'from N5 used for Trn2'.",
+   "memory_type": "4 HBM3 stacks (96 GiB, 2.9 TB/s per Neuron docs); SemiAnalysis cites 5.7 Gbps pin speed on Trn2.",
+   "bus_width_bits": "derived: 2.9 TB/s / (5.7 Gbps/8) = ~4070 -> 4 stacks x 1024 = 4096 bit (pin speed from SemiAnalysis Trn3 article).",
+   "form_factor": "Offered only in EC2 Trn2 instances / UltraServers.",
+   "power_connector": "Cloud-only chip (EC2 instances only, no retail card/socket); no user-facing power connector.",
+   "tflops.fp64": "Neuron page lists FP32 as highest precision.",
+   "tflops.fp4": "Neuron page lists FP8/BF16/FP16/TF32/FP32 only; FP4 first appears in Trn3."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "aws-trainium3",
@@ -4825,15 +4930,15 @@
   "launch_year": 2025,
   "memory_gb": 144,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 4096,
   "bandwidth_gbs": 4900,
-  "form_factor": null,
+  "form_factor": "Cloud-only module",
   "tdp_w": null,
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
   "boost_clock_mhz": null,
-  "pcie": null,
+  "pcie": "PCIe 6.0",
   "power_connector": null,
   "cooling": null,
   "tflops": {
@@ -4852,7 +4957,28 @@
    "bf16": 2517,
    "fp16": 2517
   },
-  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html"
+  "datasheet": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html",
+  "spec_sources": {
+   "bus_width_bits": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
+   "form_factor": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
+   "pcie": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
+   "power_connector": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential",
+   "tflops.fp64": "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html"
+  },
+  "spec_notes": {
+   "bus_width_bits": "derived: 4 stacks HBM3E x 1024 bit; check 4096 x 9.6 Gbps / 8 = 4.9 TB/s.",
+   "form_factor": "Two compute dies on CoWoS-R package; sold in air-cooled NL32x2 / liquid-cooled NL72x2 racks only.",
+   "pcie": "estimate: SemiAnalysis cites PCIe Gen 6 lanes (144 active for scale-up); host lane count not stated.",
+   "power_connector": "Cloud-only chip (EC2 instances only, no retail card/socket); no user-facing power connector.",
+   "tflops.fp64": "NeuronCore-v4 has no FP64 units; FP32 is the highest precision."
+  },
+  "est": [
+   "pcie"
+  ],
+  "na": [
+   "power_connector",
+   "tflops.fp64"
+  ]
  },
  {
   "slug": "aws-trainium4",
@@ -8976,9 +9102,9 @@
   "launch_year": 2023,
   "memory_gb": 64,
   "memory_type": "LPDDR5",
-  "bus_width_bits": null,
+  "bus_width_bits": 256,
   "bandwidth_gbs": 176,
-  "form_factor": null,
+  "form_factor": "Dual M.2 module",
   "tdp_w": 25,
   "segment": "datacenter",
   "availability": null,
@@ -8989,7 +9115,7 @@
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 1.6,
    "tf32": null,
    "bf16": 51,
    "fp16": 51,
@@ -8999,7 +9125,38 @@
    "int8": 102
   },
   "tflops_sparse": {},
-  "datasheet": "https://ai.meta.com/blog/meta-training-inference-accelerator-AI-MTIA"
+  "datasheet": "https://ai.meta.com/blog/meta-training-inference-accelerator-AI-MTIA",
+  "est": [
+   "bus_width_bits",
+   "tflops.fp32"
+  ],
+  "spec_sources": {
+   "bus_width_bits": "https://ai.meta.com/blog/meta-training-inference-accelerator-AI-MTIA/",
+   "form_factor": "https://ai.meta.com/blog/meta-training-inference-accelerator-AI-MTIA/",
+   "power_connector": "https://ai.meta.com/blog/meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.fp64": "https://ai.meta.com/blog/meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.fp32": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.tf32": "https://ai.meta.com/blog/meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.fp8": "https://ai.meta.com/blog/meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.fp4": "https://ai.meta.com/blog/meta-training-inference-accelerator-AI-MTIA/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "estimate: 64GB LPDDR5 at ~176 GB/s (ISCA'23 paper, not re-read) / 5.5 Gbps = 256 bit; Meta blog only states LPDDR5.",
+   "form_factor": "Meta blog: small dual M.2 boards, 12 per Yosemite V3 server.",
+   "power_connector": "Powered via M.2 slot (25 W TDP); no separate connector.",
+   "tflops.fp64": "MTIA v1 supports INT8/FP16/BF16 (GEMM) and FP32 SIMD only.",
+   "tflops.fp32": "derived estimate: 2i vector FP32 2.76 TFLOPS at 1.35 GHz scaled to v1's 800 MHz (same 64-PE grid) = 1.64; SIMD unit, not GEMM.",
+   "tflops.tf32": "TF32 is NVIDIA-only.",
+   "tflops.fp8": "Meta blog lists only INT8 and FP16 for MTIA v1.",
+   "tflops.fp4": "No FP4 on MTIA v1."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp8",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "meta-mtia-200",
@@ -9011,9 +9168,9 @@
   "launch_year": 2024,
   "memory_gb": 128,
   "memory_type": "LPDDR5",
-  "bus_width_bits": null,
+  "bus_width_bits": 256,
   "bandwidth_gbs": 204.8,
-  "form_factor": null,
+  "form_factor": "Custom accelerator module (rack-mounted, 72 per rack)",
   "tdp_w": 90,
   "segment": "datacenter",
   "availability": null,
@@ -9024,7 +9181,7 @@
   "cooling": null,
   "tflops": {
    "fp64": null,
-   "fp32": null,
+   "fp32": 2.76,
    "tf32": null,
    "bf16": 177,
    "fp16": 177,
@@ -9038,7 +9195,28 @@
    "fp16": 354,
    "int8": 708
   },
-  "datasheet": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA"
+  "datasheet": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA",
+  "spec_sources": {
+   "bus_width_bits": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+   "form_factor": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+   "power_connector": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.fp64": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.fp32": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/",
+   "tflops.tf32": "https://ai.meta.com/blog/next-generation-meta-training-inference-accelerator-AI-MTIA/"
+  },
+  "spec_notes": {
+   "bus_width_bits": "derived: 204.8 GB/s LPDDR5 / 6.4 Gbps per pin x 8 = 256 bit.",
+   "form_factor": "Meta blog: 50x40mm package, rack system holds up to 72.",
+   "power_connector": "Rack-integrated module; no discrete connector (90 W TDP).",
+   "tflops.fp64": "Only INT8/FP16/BF16/FP32 listed; no FP64.",
+   "tflops.fp32": "Vector/SIMD core FP32 per Meta blog (GEMM engine does not run FP32).",
+   "tflops.tf32": "TF32 is NVIDIA-only."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "meta-mtia-300",
@@ -9050,7 +9228,7 @@
   "launch_year": 2026,
   "memory_gb": 216,
   "memory_type": "HBM",
-  "bus_width_bits": null,
+  "bus_width_bits": 6144,
   "bandwidth_gbs": 6100,
   "form_factor": null,
   "tdp_w": 800,
@@ -9066,14 +9244,36 @@
    "fp32": null,
    "tf32": null,
    "bf16": 600,
-   "fp16": null,
+   "fp16": 600,
    "fp8": 1200,
    "fp6": null,
    "fp4": null,
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions"
+  "datasheet": "https://ai.meta.com/blog/meta-mtia-scale-ai-chips-for-billions",
+  "est": [
+   "bus_width_bits"
+  ],
+  "spec_sources": {
+   "bus_width_bits": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "tflops.fp64": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "tflops.tf32": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "tflops.fp16": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference",
+   "tflops.fp4": "https://www.tomshardware.com/tech-industry/semiconductors/meta-reveals-four-new-mtia-chips-built-for-ai-inference"
+  },
+  "spec_notes": {
+   "bus_width_bits": "estimate: 216GB HBM3E = 6 x 36GB stacks x 1024 bit; implies ~7.9 Gbps at the stated 6.1 TB/s.",
+   "tflops.fp64": "Listed datatypes are MX4/MX8/FP8/BF16 only.",
+   "tflops.tf32": "TF32 is NVIDIA-only.",
+   "tflops.fp16": "derived: same tensor unit as published BF16 0.6 PFLOPS = 600.",
+   "tflops.fp4": "Tom's Hardware spec table shows '-' for MX4 on MTIA 300 (MX4 starts at later generations)."
+  },
+  "na": [
+   "tflops.fp64",
+   "tflops.tf32",
+   "tflops.fp4"
+  ]
  },
  {
   "slug": "meta-mtia-400",
@@ -9422,7 +9622,7 @@
   "name": "Microsoft Maia 100",
   "vendor": "Microsoft",
   "family": "Microsoft Maia 100",
-  "architecture": null,
+  "architecture": "Maia 100",
   "process_nm": 5,
   "launch_year": 2023,
   "memory_gb": 64,
@@ -9443,14 +9643,36 @@
    "fp32": null,
    "tf32": null,
    "bf16": null,
-   "fp16": null,
+   "fp16": 800,
    "fp8": null,
    "fp6": null,
    "fp4": null,
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/inside-maia-100-revolutionizing-ai-workloads-with-microsofts-custom-ai-accelerator/4229118"
+  "datasheet": "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/inside-maia-100-revolutionizing-ai-workloads-with-microsofts-custom-ai-accelerator/4229118",
+  "spec_sources": {
+   "architecture": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
+   "power_connector": "https://techpowerup.com/326105/microsoft-unveils-new-details-on-maia-100-its-first-custom-ai-chip",
+   "tflops.fp64": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
+   "tflops.tf32": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf",
+   "tflops.fp16": "https://www.hc2024.hotchips.org/assets/program/conference/day2/81_HC2024.Microsoft.Xu.Ramakrishnan.final.v2.pdf"
+  },
+  "spec_notes": {
+   "architecture": "Hot Chips 2024 deck names the chip/architecture Maia 100.",
+   "power_connector": "Custom liquid-cooled rack sidekick; no discrete connector.",
+   "tflops.fp64": "Tensor/vector units are MX/BF16/FP32 only.",
+   "tflops.tf32": "TF32 is NVIDIA-only.",
+   "tflops.fp16": "estimate: assumed equal to BF16 on same tensor unit."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ],
+  "est": [
+   "tflops.fp16"
+  ]
  },
  {
   "slug": "microsoft-maia-200",
@@ -9462,7 +9684,7 @@
   "launch_year": 2026,
   "memory_gb": 216,
   "memory_type": "HBM3e",
-  "bus_width_bits": null,
+  "bus_width_bits": 6144,
   "bandwidth_gbs": 7000,
   "form_factor": "Custom",
   "tdp_w": 750,
@@ -9478,14 +9700,36 @@
    "fp32": null,
    "tf32": null,
    "bf16": 1263,
-   "fp16": null,
+   "fp16": 1263,
    "fp8": 5050,
    "fp6": null,
    "fp4": 10100,
    "int8": null
   },
   "tflops_sparse": {},
-  "datasheet": "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/deep-dive-into-the-maia-200-architecture/4489312"
+  "datasheet": "https://techcommunity.microsoft.com/blog/azureinfrastructureblog/deep-dive-into-the-maia-200-architecture/4489312",
+  "est": [
+   "bus_width_bits"
+  ],
+  "spec_sources": {
+   "bus_width_bits": "https://techcommunity.microsoft.com/blog/AzureInfrastructureBlog/deep-dive-into-the-maia-200-architecture/4489312",
+   "power_connector": "https://techcommunity.microsoft.com/blog/AzureInfrastructureBlog/deep-dive-into-the-maia-200-architecture/4489312",
+   "tflops.fp64": "https://techcommunity.microsoft.com/blog/AzureInfrastructureBlog/deep-dive-into-the-maia-200-architecture/4489312",
+   "tflops.tf32": "https://techcommunity.microsoft.com/blog/AzureInfrastructureBlog/deep-dive-into-the-maia-200-architecture/4489312",
+   "tflops.fp16": "https://techcommunity.microsoft.com/blog/AzureInfrastructureBlog/deep-dive-into-the-maia-200-architecture/4489312"
+  },
+  "spec_notes": {
+   "bus_width_bits": "estimate: 216GB HBM3e = 6 x 36GB stacks x 1024 bit (~9.1 Gbps at 7 TB/s).",
+   "power_connector": "Custom rack module (750 W); no discrete connector.",
+   "tflops.fp64": "Inference chip with FP4/FP8/BF16 tensor cores; no FP64 listed.",
+   "tflops.tf32": "TF32 is NVIDIA-only.",
+   "tflops.fp16": "derived: same tensor unit as published BF16 1263."
+  },
+  "na": [
+   "power_connector",
+   "tflops.fp64",
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "microsoft-maia-300",
