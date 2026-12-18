@@ -626,7 +626,7 @@
   "tflops": {
    "fp64": 5,
    "fp32": 315,
-   "tf32": null,
+   "tf32": 2516.5,
    "bf16": 5033,
    "fp16": 5033,
    "fp8": 20133,
@@ -643,13 +643,18 @@
   "spec_sources": {
    "bus_width_bits": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf",
    "pcie": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi450x.html",
-   "power_connector": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi450x.html"
+   "power_connector": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi450x.html",
+   "tflops.tf32": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf"
   },
   "spec_notes": {
    "bus_width_bits": "Computed: 8 HBM4 stacks (AMD MI450X page) x 2048-bit per stack (CDNA5 whitepaper)",
    "pcie": "AMD brochure lists 256 GB/s CPU-to-GPU; CDNA5 whitepaper specifies PCIe Gen 6 x16 for scale-out interfaces on MI455X",
-   "power_connector": "Enhanced Accelerator Module, direct liquid cooling; no discrete connector"
-  }
+   "power_connector": "Enhanced Accelerator Module, direct liquid cooling; no discrete connector",
+   "tflops.tf32": "estimate: whitepaper peak table has no TF32 row; assumed TF32 = bf16/2 (5033/2) as on CDNA3/CDNA4; TF32 may be unsupported"
+  },
+  "est": [
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "amd-instinct-mi455x",
@@ -675,7 +680,7 @@
   "tflops": {
    "fp64": 5,
    "fp32": 315,
-   "tf32": null,
+   "tf32": 2516.5,
    "bf16": 5033,
    "fp16": 5033,
    "fp8": 20133,
@@ -693,14 +698,19 @@
    "boost_clock_mhz": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
    "pcie": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf",
    "power_connector": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
-   "bus_width_bits": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf"
+   "bus_width_bits": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf",
+   "tflops.tf32": "https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf"
   },
   "spec_notes": {
    "boost_clock_mhz": "peak engine clock",
    "pcie": "Whitepaper: scale-out interfaces use PCIe Gen 6 x16; scale-up UALoE",
    "power_connector": "Enhanced Accelerator Module, direct liquid cooling; no discrete connector",
-   "bus_width_bits": "12 HBM4 stacks x 2048-bit per stack"
-  }
+   "bus_width_bits": "12 HBM4 stacks x 2048-bit per stack",
+   "tflops.tf32": "estimate: whitepaper peak table has no TF32 row; assumed TF32 = bf16/2 (5033/2) as on CDNA3/CDNA4; TF32 may be unsupported"
+  },
+  "est": [
+   "tflops.tf32"
+  ]
  },
  {
   "slug": "amd-instinct-mi500",
@@ -2959,7 +2969,7 @@
    "fp8": null,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 53.8
   },
   "tflops_sparse": {},
   "datasheet": "https://web.archive.org/web/20190725174437/https://www.amd.com/en/products/graphics/amd-radeon-vii",
@@ -2975,13 +2985,15 @@
    "tflops.fp8": "https://en.wikipedia.org/wiki/Radeon_RX_Vega_series",
    "tflops.fp4": "https://en.wikipedia.org/wiki/Radeon_RX_Vega_series",
    "pcie": "https://www.techpowerup.com/gpu-specs/radeon-vii.c3358",
-   "power_connector": "https://www.techpowerup.com/gpu-specs/radeon-vii.c3358"
+   "power_connector": "https://www.techpowerup.com/gpu-specs/radeon-vii.c3358",
+   "tflops.int8": "https://www.techpowerup.com/gpu-specs/radeon-vii.c3358"
   },
   "spec_notes": {
    "tflops.tf32": "Vega/GCN5 has no TF32 hardware",
    "tflops.bf16": "Vega has Rapid Packed Math FP16 only; no BF16 support (BF16 first in RDNA3 WMMA / CDNA)",
    "tflops.fp8": "No FP8 hardware on GCN5",
-   "tflops.fp4": "No FP4 hardware on GCN5"
+   "tflops.fp4": "No FP4 hardware on GCN5",
+   "tflops.int8": "derived: Vega 20 (gfx906) has DP4A-style dot4; 3840 ALUs x 8 ops (4 MAC) x 1.75 GHz = 53.8 TOPS (4x fp32)"
   }
  },
  {
@@ -8765,7 +8777,7 @@
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": null,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1650,
   "pcie": "OAM (PCIe 4.0 x16 host)",
   "power_connector": "Board power via OAM socket",
   "cooling": null,
@@ -8788,13 +8800,15 @@
    "pcie": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf",
    "power_connector": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf",
    "tflops.fp64": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf",
-   "tflops.fp4": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf"
+   "tflops.fp4": "https://habana.ai/wp-content/uploads/2023/10/HL-225H_Datasheet_10_23.pdf",
+   "boost_clock_mhz": "https://habana.ai/wp-content/uploads/pdf/2022/gaudi2-whitepaper.pdf"
   },
   "spec_notes": {
    "bus_width_bits": "Computed: 6 HBM2E stacks x 1024-bit (96 GB = 6 x 16 GB stacks); stack count not stated explicitly in datasheet",
    "power_connector": "OCP OAM v1.1 module, 600 W",
    "tflops.fp64": "Supported data types FP8/BF16/FP16/TF32/FP32 only; no FP64",
-   "tflops.fp4": "No FP4"
+   "tflops.fp4": "No FP4",
+   "boost_clock_mhz": "derived: 2 MMEs x 256x256 MACs x 2 ops x f = 432 TFLOPS bf16 -> f = 1.65 GHz"
   },
   "na": [
    "tflops.fp64",
@@ -8818,7 +8832,7 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1600,
   "pcie": "OAM (PCIe 5.0 x16 host)",
   "power_connector": "Board power via OAM socket",
   "cooling": null,
@@ -8831,7 +8845,7 @@
    "fp8": 1678,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 1678
   },
   "tflops_sparse": {},
   "datasheet": "https://intel.com/content/www/us/en/products/docs/processors/ai-accelerators/gaudi3-ai-accelerator-datasheet.html",
@@ -8840,18 +8854,25 @@
    "pcie": "https://cdrdv2-public.intel.com/817488/Gaudi%203%20PCIe%20Product%20Brief_RB_1_V6.pdf",
    "power_connector": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
    "tflops.fp64": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
-   "tflops.fp4": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf"
+   "tflops.fp4": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
+   "boost_clock_mhz": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
+   "tflops.int8": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf"
   },
   "spec_notes": {
    "bus_width_bits": "Computed: 8 HBM2e stacks x 1024-bit (STH: eight 16 GB stacks)",
    "pcie": "Host interface per Gaudi 3 PCIe brief (same chip); OAM module 900 W",
    "power_connector": "OAM HL-325L module, up to 900 W via 54V/12V/3.3V",
    "tflops.fp64": "Whitepaper lists FP32 as lowest-precision float; no FP64",
-   "tflops.fp4": "No FP4"
+   "tflops.fp4": "No FP4",
+   "boost_clock_mhz": "derived: 8 MMEs x 256x256 MACs x 2 ops x f = 1678 TFLOPS bf16 (this entry's figure) -> f = 1.6 GHz (OAM 1835 TFLOPS corresponds to 1.75 GHz)",
+   "tflops.int8": "estimate: Gaudi 3 INT8 matches FP8 rate as on Gaudi 2 (865 = fp8 865)"
   },
   "na": [
    "tflops.fp64",
    "tflops.fp4"
+  ],
+  "est": [
+   "tflops.int8"
   ]
  },
  {
@@ -8871,7 +8892,7 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": false,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1600,
   "pcie": "Gen 5 x16",
   "power_connector": null,
   "cooling": null,
@@ -8884,24 +8905,29 @@
    "fp8": 1678,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 1678
   },
   "tflops_sparse": {},
   "datasheet": "https://intel.com/content/www/us/en/content-details/817488/content-details.html",
   "est": [
-   "launch_year"
+   "launch_year",
+   "tflops.int8"
   ],
   "spec_sources": {
    "launch_year": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-launches-gaudi-3-accelerator-for-ai-slower-than-h100-but-also-cheaper",
    "bus_width_bits": "https://www.servethehome.com/this-is-intel-gaudi-3-the-new-128gb-hbm2e-ai-chip-in-the-wild-intel-vision-2024/",
    "tflops.fp64": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
-   "tflops.fp4": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf"
+   "tflops.fp4": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
+   "boost_clock_mhz": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf",
+   "tflops.int8": "https://www.presidio.com/wp-content/uploads/2025/06/gaudi-3-ai-accelerator-white-paper.pdf"
   },
   "spec_notes": {
    "launch_year": "Gaudi 3 formally introduced Sept 24 2024; HL-338 PCIe card follows the same generation",
    "bus_width_bits": "Computed: 8 HBM2e stacks x 1024-bit",
    "tflops.fp64": "No FP64 support listed",
-   "tflops.fp4": "No FP4"
+   "tflops.fp4": "No FP4",
+   "boost_clock_mhz": "derived: 8 MMEs x 256x256 MACs x 2 ops x f = 1678 TFLOPS bf16 (this entry's figure) -> f = 1.6 GHz (OAM 1835 TFLOPS corresponds to 1.75 GHz)",
+   "tflops.int8": "estimate: Gaudi 3 INT8 matches FP8 rate as on Gaudi 2 (865 = fp8 865)"
   },
   "na": [
    "tflops.fp64",
@@ -14387,12 +14413,12 @@
    "fp64": null,
    "fp32": null,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 600,
+   "fp16": 600,
    "fp8": 1200,
    "fp6": null,
    "fp4": null,
-   "int8": null
+   "int8": 1200
   },
   "tflops_sparse": {},
   "datasheet": null,
@@ -14418,7 +14444,10 @@
    "tflops.tf32": "Not a NVIDIA-tensor-core design; no TF32 format listed",
    "tflops.fp4": "Register/STH: 4-bit formats (MX, NVFP4) not supported until the LP35",
    "memory_gb": "500 MB on-die SRAM per LPU, no HBM/DRAM",
-   "bandwidth_gbs": "150 TB/s SRAM bandwidth"
+   "bandwidth_gbs": "150 TB/s SRAM bandwidth",
+   "tflops.int8": "estimate: assumed equal to FP8 1200 TFLOPS dense",
+   "tflops.fp16": "estimate: fp8/2",
+   "tflops.bf16": "estimate: fp8/2"
   },
   "na": [
    "bus_width_bits",
@@ -14427,6 +14456,11 @@
    "tflops.fp64",
    "tflops.tf32",
    "tflops.fp4"
+  ],
+  "est": [
+   "tflops.int8",
+   "tflops.fp16",
+   "tflops.bf16"
   ]
  },
  {
@@ -14961,7 +14995,7 @@
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.073,
    "fp32": 4.7,
    "tf32": 75,
    "bf16": 150,
@@ -14983,7 +15017,8 @@
    "power_connector": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor.md",
    "tflops.fp16": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
    "tflops.bf16": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
-   "tflops.tf32": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md"
+   "tflops.tf32": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
+   "tflops.fp64": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai/"
   },
   "spec_notes": {
    "process_nm": "Wikipedia lists Thor at 4 nm (TSMC 4N)",
@@ -14991,14 +15026,16 @@
    "power_connector": "Module; power via module connector on carrier/devkit",
    "tflops.fp16": "Dense FP16 = sparse FP16 (=dense FP8 300) / 2",
    "tflops.bf16": "BF16 assumed same rate as FP16 on Blackwell tensor cores",
-   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense; not published. Estimate"
+   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense; not published. Estimate",
+   "tflops.fp64": "derived/estimate: Blackwell GPU FP64 at 1/64 of FP32 (4.7/64)"
   },
   "na": [
    "power_connector"
   ],
   "est": [
    "tflops.bf16",
-   "tflops.tf32"
+   "tflops.tf32",
+   "tflops.fp64"
   ]
  },
  {
@@ -15023,7 +15060,7 @@
   "power_connector": null,
   "cooling": null,
   "tflops": {
-   "fp64": null,
+   "fp64": 0.127,
    "fp32": 8.1,
    "tf32": 129.2,
    "bf16": 258.5,
@@ -15045,7 +15082,8 @@
    "power_connector": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor.md",
    "tflops.fp16": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
    "tflops.bf16": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
-   "tflops.tf32": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md"
+   "tflops.tf32": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai.md",
+   "tflops.fp64": "https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai/"
   },
   "spec_notes": {
    "process_nm": "Wikipedia lists Thor at 4 nm (TSMC 4N)",
@@ -15053,14 +15091,16 @@
    "power_connector": "Module; power via module connector on carrier/devkit",
    "tflops.fp16": "Dense FP16 = sparse FP16 (=dense FP8 517) / 2",
    "tflops.bf16": "BF16 assumed same rate as FP16 on Blackwell tensor cores",
-   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense; not published. Estimate"
+   "tflops.tf32": "derived: TF32 dense = 1/2 FP16 dense; not published. Estimate",
+   "tflops.fp64": "derived/estimate: Blackwell GPU FP64 at 1/64 of FP32 (8.1/64)"
   },
   "na": [
    "power_connector"
   ],
   "est": [
    "tflops.bf16",
-   "tflops.tf32"
+   "tflops.tf32",
+   "tflops.fp64"
   ]
  },
  {
@@ -15284,9 +15324,9 @@
   "segment": "datacenter",
   "availability": null,
   "sparsity": true,
-  "boost_clock_mhz": null,
+  "boost_clock_mhz": 1620,
   "pcie": "PCIe 4.0 x16",
-  "power_connector": null,
+  "power_connector": "None (PCIe slot powered)",
   "cooling": null,
   "tflops": {
    "fp64": 0.375,
@@ -15306,17 +15346,25 @@
    "pcie": "https://www.viperatech.com/product/nvidia-l2-pcie/",
    "tflops.fp64": "https://hmc-tech.com/gpus/nvidia-l4",
    "tflops.fp8": "https://www.viperatech.com/product/nvidia-l2-pcie/",
-   "tflops.fp4": "https://www.nvidia.com/en-eu/data-center/l40s.md"
+   "tflops.fp4": "https://www.nvidia.com/en-eu/data-center/l40s.md",
+   "boost_clock_mhz": "https://www.nvidia.com/en-us/data-center/l4/",
+   "power_connector": "https://www.nvidia.com/en-us/data-center/l4/"
   },
   "spec_notes": {
    "bus_width_bits": "Derived: 24 GB GDDR6 at 300 GB/s equals L4's 192-bit x 12.5 Gbps config (hmc-tech L4: 192-bit); not directly published",
    "pcie": "Listed as PCIe Gen4 x16 64 GB/s, 1-slot low profile",
    "tflops.fp64": "Computed: Ada FP64 is 1:64 of FP32 (hmc-tech L4: 489.6 GFLOPS); 24 TFLOPS FP32 / 64 = 0.375",
    "tflops.fp8": "Dense FP8 equals INT8 rate on Ada (L40: FP8 362 = INT8 362 per Lenovo L40 guide); ViperaTech lists 193 for INT8 tensor",
-   "tflops.fp4": "Ada Lovelace has no FP4 hardware (FP8 is lowest float format)"
+   "tflops.fp4": "Ada Lovelace has no FP4 hardware (FP8 is lowest float format)",
+   "boost_clock_mhz": "derived estimate: assumes L4-class 7424 CUDA cores; 24 TFLOPS / (7424 x 2) = 1.62 GHz",
+   "power_connector": "estimate: 72 W low-profile card, slot-powered like L4"
   },
   "na": [
    "tflops.fp4"
+  ],
+  "est": [
+   "boost_clock_mhz",
+   "power_connector"
   ]
  },
  {
@@ -19283,7 +19331,7 @@
   "bus_width_bits": 32768,
   "bandwidth_gbs": 44000,
   "form_factor": "Superchip",
-  "tdp_w": null,
+  "tdp_w": 3800,
   "segment": "datacenter",
   "availability": "Available",
   "sparsity": true,
@@ -19310,15 +19358,20 @@
    "bus_width_bits": "https://servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives",
    "pcie": "https://developer.nvidia.com/blog/inside-the-NVIDIA-rubin-platform-six-new-chips-one-ai-supercomputer",
    "power_connector": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72",
-   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72"
+   "tflops.fp4": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72",
+   "tdp_w": "https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/"
   },
   "spec_notes": {
    "process_nm": "TSMC 3nm-class (3NP)",
    "bus_width_bits": "2 Rubin GPUs x 8 HBM4 stacks x 2048-bit (aggregate)",
    "pcie": "2 Rubin GPUs + Vera CPU linked via NVLink-C2C; NVLink 6 scale-up",
    "power_connector": "Rack-scale liquid-cooled tray, no discrete connector",
-   "tflops.fp4": "2 GPUs x 35 PFLOPS NVFP4 training dense (NVIDIA headline 100 PFLOPS NVFP4 inference per superchip)"
-  }
+   "tflops.fp4": "2 GPUs x 35 PFLOPS NVFP4 training dense (NVIDIA headline 100 PFLOPS NVFP4 inference per superchip)",
+   "tdp_w": "estimate: 2 x ~1800 W Rubin GPU + Vera CPU ~200 W; no superchip TDP published"
+  },
+  "est": [
+   "tdp_w"
+  ]
  },
  {
   "slug": "openai-jalapeno",
@@ -20599,7 +20652,8 @@
   "tflops": {
    "fp64": 0.342,
    "fp32": 21.89,
-   "fp16": 21.89
+   "fp16": 21.89,
+   "int8": 87.6
   },
   "mod": {
    "method": "patched NVIDIA driver (dartraiden/NVIDIA-patcher) enables CUDA",
@@ -20617,7 +20671,8 @@
    "tflops.fp32": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-90hx",
    "tflops.fp16": "https://sysrqmts.com/gpus/nvidia/mining-gpus/cmp-90hx",
    "tflops.fp8": "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)",
-   "tflops.fp4": "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)"
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Ampere_(microarchitecture)",
+   "tflops.int8": "https://www.techpowerup.com/gpu-specs/cmp-90hx.c3705"
   },
   "spec_notes": {
    "bandwidth_gbs": "Computed: 320-bit x 19 Gbps / 8 = 760 GB/s (sysrqmts: 760.3)",
@@ -20625,11 +20680,15 @@
    "tflops.fp32": "6400 shaders x 2 x 1.71 GHz",
    "tflops.fp16": "1:1 of FP32 (vector); tensor-core rate not published",
    "tflops.fp8": "Ampere has no FP8/FP4",
-   "tflops.fp4": "Ampere has no FP8/FP4"
+   "tflops.fp4": "Ampere has no FP8/FP4",
+   "tflops.int8": "estimate: DP4A at 4x fp32 (21.89 x 4); tensor path limited on CMP"
   },
   "na": [
    "tflops.fp8",
    "tflops.fp4"
+  ],
+  "est": [
+   "tflops.int8"
   ]
  },
  {
@@ -20658,7 +20717,8 @@
   "tflops": {
    "fp64": 0.346,
    "fp32": 11.07,
-   "fp16": 22.15
+   "fp16": 22.15,
+   "int8": 44.3
   },
   "mod": {
    "method": "patched NVIDIA driver enables CUDA/Vulkan",
@@ -20678,7 +20738,8 @@
    "tflops.tf32": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
    "tflops.bf16": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
    "tflops.fp8": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
-   "tflops.fp4": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)"
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
+   "tflops.int8": "https://www.techpowerup.com/gpu-specs/cmp-50hx.c3721"
   },
   "spec_notes": {
    "bandwidth_gbs": "320-bit; sysrqmts agrees",
@@ -20688,13 +20749,17 @@
    "tflops.tf32": "Turing has no TF32/BF16/FP8/FP4",
    "tflops.bf16": "Turing has no TF32/BF16/FP8/FP4",
    "tflops.fp8": "Turing has no TF32/BF16/FP8/FP4",
-   "tflops.fp4": "Turing has no TF32/BF16/FP8/FP4"
+   "tflops.fp4": "Turing has no TF32/BF16/FP8/FP4",
+   "tflops.int8": "estimate: DP4A 4x fp32 (11.07 x 4)"
   },
   "na": [
    "tflops.tf32",
    "tflops.bf16",
    "tflops.fp8",
    "tflops.fp4"
+  ],
+  "est": [
+   "tflops.int8"
   ]
  },
  {
@@ -20723,7 +20788,8 @@
   "tflops": {
    "fp64": 0.238,
    "fp32": 7.603,
-   "fp16": 15.21
+   "fp16": 15.21,
+   "int8": 30.4
   },
   "mod": {
    "method": "patched NVIDIA driver enables CUDA/Vulkan",
@@ -20743,7 +20809,8 @@
    "tflops.tf32": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
    "tflops.bf16": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
    "tflops.fp8": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
-   "tflops.fp4": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)"
+   "tflops.fp4": "https://en.wikipedia.org/wiki/Turing_(microarchitecture)",
+   "tflops.int8": "https://www.techpowerup.com/gpu-specs/cmp-40hx.c3722"
   },
   "spec_notes": {
    "bandwidth_gbs": "256-bit GDDR6 14 Gbps; sysrqmts agrees",
@@ -20753,13 +20820,17 @@
    "tflops.tf32": "Turing has no TF32/BF16/FP8/FP4",
    "tflops.bf16": "Turing has no TF32/BF16/FP8/FP4",
    "tflops.fp8": "Turing has no TF32/BF16/FP8/FP4",
-   "tflops.fp4": "Turing has no TF32/BF16/FP8/FP4"
+   "tflops.fp4": "Turing has no TF32/BF16/FP8/FP4",
+   "tflops.int8": "estimate: DP4A 4x fp32 (7.603 x 4)"
   },
   "na": [
    "tflops.tf32",
    "tflops.bf16",
    "tflops.fp8",
    "tflops.fp4"
+  ],
+  "est": [
+   "tflops.int8"
   ]
  }
 ]
