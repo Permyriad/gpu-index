@@ -5250,9 +5250,9 @@
   "memory_gb": 44,
   "memory_type": "On-die SRAM",
   "bus_width_bits": null,
-  "bandwidth_gbs": null,
+  "bandwidth_gbs": 21000000,
   "form_factor": "Wafer-Scale",
-  "tdp_w": null,
+  "tdp_w": 23000,
   "segment": "datacenter",
   "availability": null,
   "sparsity": null,
@@ -5264,8 +5264,8 @@
    "fp64": null,
    "fp32": null,
    "tf32": null,
-   "bf16": null,
-   "fp16": null,
+   "bf16": 125000,
+   "fp16": 125000,
    "fp8": null,
    "fp6": null,
    "fp4": null,
@@ -5282,7 +5282,11 @@
    "tflops.tf32": "https://arxiv.org/html/2503.11698v1",
    "tflops.fp8": "https://arxiv.org/html/2503.11698v1",
    "tflops.fp4": "https://arxiv.org/html/2503.11698v1",
-   "tflops.int8": "https://arxiv.org/html/2503.11698v1"
+   "tflops.int8": "https://arxiv.org/html/2503.11698v1",
+   "bandwidth_gbs": "https://arxiv.org/html/2503.11698v1",
+   "tdp_w": "https://arxiv.org/html/2503.11698v1",
+   "tflops.bf16": "https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine",
+   "tflops.fp16": "https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine"
   },
   "spec_notes": {
    "memory_gb": "44 GB on-chip SRAM; external MemoryX 1.2-1200 TB not counted",
@@ -5293,7 +5297,11 @@
    "tflops.tf32": "TF32 is NVIDIA-only",
    "tflops.fp8": "no native fp8 matrix datapath on WSE-3 (FP16/CB16/FP32)",
    "tflops.fp4": "no native fp4 matrix datapath on WSE-3 (FP16/CB16/FP32)",
-   "tflops.int8": "no native int8 matrix datapath on WSE-3 (FP16/CB16/FP32)"
+   "tflops.int8": "no native int8 matrix datapath on WSE-3 (FP16/CB16/FP32)",
+   "bandwidth_gbs": "21 PB/s on-chip SRAM bandwidth (vendor)",
+   "tdp_w": "CS-3 system draw ~23 kW (wafer alone not published)",
+   "tflops.bf16": "estimate: cbfloat16/bf16 share the FP16 datapath; 125 PFLOPS vendor peak (sparse-enabled)",
+   "tflops.fp16": "125 PFLOPS vendor peak AI compute (sparse-enabled; dense likely ~half, estimate); arXiv table lists 250 PFLOPS, conflicting"
   },
   "na": [
    "bus_width_bits",
@@ -5304,6 +5312,12 @@
    "tflops.fp8",
    "tflops.fp4",
    "tflops.int8"
+  ],
+  "est": [
+   "bandwidth_gbs",
+   "tdp_w",
+   "tflops.bf16",
+   "tflops.fp16"
   ]
  },
  {
